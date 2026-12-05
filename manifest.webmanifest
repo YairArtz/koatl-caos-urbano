@@ -1,11 +1,13 @@
 {
  "name": "Koatl el Defensor: Caos Urbano",
  "short_name": "Koatl",
- "id": "./",
- "start_url": "./",
+ "description": "Juego de acción 16-bit: Koatl el Defensor",
+ "start_url": "./index.html",
  "scope": "./",
- "display": "fullscreen",
- "orientation": "landscape",
+ "display": "standalone",
+ "categories": [
+  "games"
+ ],
  "background_color": "#08040e",
  "theme_color": "#140a22",
  "lang": "es-MX",
