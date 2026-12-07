@@ -408,7 +408,21 @@ let opc=leerOpc();function guardarOpc(){try{localStorage.setItem(OPC_CLAVE,JSON.
 const musicaTitulo=new Audio(window.CAOS_MUSICA_TITULO);musicaTitulo.loop=true;musicaTitulo.preload='auto';musicaTitulo.volume=.6*opc.musica/10;window.CaosVolMusica=()=>opc.musica/10;window.CaosVolEfectos=()=>opc.efectos/10;
 let musicaQuiere=false;function musicaMenu(on){musicaQuiere=on;if(on&&!document.hidden){if(musicaTitulo.paused)musicaTitulo.play().catch(()=>{});}else musicaTitulo.pause();}
 window.addEventListener('pointerdown',()=>musicaMenu(musicaQuiere),true);window.addEventListener('keydown',()=>musicaMenu(musicaQuiere),true);document.addEventListener('visibilitychange',()=>musicaMenu(musicaQuiere));
-/* R98 · arte de Koatl y Julián (ilustración pixelada a 2x) en lugar de los sprites de R64 */const heroesMenu=new Image();{const k=window.CaosR13Shared['ui/menu-arte-r98.webp']?'ui/menu-arte-r98.webp':'ui/menu-heroes-r64.webp';if(window.CaosR13Shared[k])heroesMenu.src=window.CaosR13Shared[k];}
+/* R98 · arte de Koatl y Julián (ilustración pixelada a 2x) en lugar de los sprites de R64 */const heroesMenu=new Image();if(window.CaosR13Shared['ui/menu-arte-r98.webp'])heroesMenu.src=window.CaosR13Shared['ui/menu-arte-r98.webp'];
+/* R98d · el arte se pixela aquí para cada pantalla: mide lo mismo respecto a la altura VISIBLE (como en 16:9) y cada
+   pixel del arte es un cuadro entero de pixeles físicos (≈ medio pixel del juego), así se ve igual en cualquier equipo */
+let arteCache={clave:'',c:null,P:1};
+function artePixelado(){const v=window.CaosVista,im=heroesMenu;if(!v||!im.complete||!im.naturalWidth)return null;
+ const f=Math.max(1,v.height/180),hl=183*f,P=Math.max(1,Math.round(v.k*.5*f)),filas=Math.max(1,Math.round(hl*v.k/P)),cols=Math.max(1,Math.round(filas*im.naturalWidth/im.naturalHeight)),clave=filas+'x'+P;
+ if(arteCache.clave!==clave){const c=document.createElement('canvas');c.width=cols;c.height=filas;const x=c.getContext('2d');x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(im,0,0,cols,filas);
+  try{const d=x.getImageData(0,0,cols,filas),a=d.data;for(let i=3;i<a.length;i+=4){if(a[i]<128)a[i]=0;else{const k=255/a[i];a[i-3]=Math.min(255,a[i-3]*k);a[i-2]=Math.min(255,a[i-2]*k);a[i-1]=Math.min(255,a[i-1]*k);a[i]=255}}x.putImageData(d,0,0)}catch(_){}
+  arteCache={clave,c,P,hl,wl:hl*cols/filas};}
+ return arteCache}
+/* R98c · pantallas anchas (celular): logo más grande y la lista baja lo que crece el logo */
+function princAncho(){/* por proporción de la pantalla (celulares ~2.2:1), no por el margen de la ventana */const v=window.CaosVista;return v?Math.max(0,Math.min(1,(v.width/v.height-1.95)/.2)):0}
+function princLogoEsc(){return .48+.12*princAncho()}
+function princY0(){return 64+Math.round(113*(princLogoEsc()-.48))}
+function princPaso(){return princAncho()>0?14:15}
 const PRINC=['HISTORIA','CÓMO JUGAR','OPCIONES','CRÉDITOS','SALIR'];
 const PRINC_DESC=['ELIGE O CREA UNA PARTIDA','CONTROLES Y CONSEJOS','VOLUMEN Y VIBRACIÓN','QUIÉN HIZO ESTE JUEGO','VOLVER AL TÍTULO'];
 let princSel=0,opcSel=0;
@@ -435,7 +449,7 @@ function accionPrincipal(a){
  return false;}
 /* toques: devuelve true si los atendió */
 function tocarPrincipal(x,y){
- if(screen==='principal'){for(let i=0;i<PRINC.length;i++){const yy=64+i*15;if(y>=yy-4&&y<=yy+10&&x>=160){if(princSel===i)accionPrincipal('ok');else{princSel=i;window.CaosMenuAudio.note('select');}return true}}if(y>=158&&x>=240&&x<300){accionPrincipal('back');return true}return true}
+ if(screen==='principal'){for(let i=0;i<PRINC.length;i++){const yy=princY0()+i*princPaso();if(y>=yy-4&&y<=yy+10&&x>=160){if(princSel===i)accionPrincipal('ok');else{princSel=i;window.CaosMenuAudio.note('select');}return true}}if(y>=158&&x>=240&&x<300){accionPrincipal('back');return true}return true}
  if(screen==='comojugar'||screen==='creditos'){accionPrincipal('back');return true}
  if(screen==='opciones'){for(let i=0;i<OPC_FILAS.length;i++){const yy=50+i*18;if(y>=yy-3&&y<=yy+13){opcSel=i;if(i<2&&x<175)accionPrincipal('left');else if(i<2&&x>=175)accionPrincipal('right');else accionPrincipal('ok');return true}}return true}
  return false}
@@ -450,20 +464,23 @@ function dibujarPrincipal(){const s=(clock-desde)/1000,v=window.CaosVista,ent=q=
  ctx.fillStyle='#ffcc00';ctx.beginPath();ctx.moveTo(178,v.top);ctx.lineTo(184,v.top);ctx.lineTo(102,180);ctx.lineTo(96,180);ctx.fill();
  ctx.fillStyle='#e000aa';ctx.beginPath();ctx.moveTo(186,v.top);ctx.lineTo(189,v.top);ctx.lineTo(107,180);ctx.lineTo(104,180);ctx.fill();
  /* héroes */
- if(heroesMenu.complete&&heroesMenu.naturalWidth){/* R98 · ilustración grande: entra desde la izquierda, la cresta casi toca el borde de arriba
-   y las piernas se cortan abajo de la pantalla; el puño derecho de Koatl monta sobre la banda dorada */const w=heroesMenu.naturalWidth/2,h=heroesMenu.naturalHeight/2,x0=8,e=ent(.05),bob=Math.round(Math.sin(clock/420)*1.5*2)/2;/* R98b · arte pixelado a 2x: medio pixel del juego por pixel del arte, sin suavizar */ctx.save();ctx.imageSmoothingEnabled=false;ctx.globalAlpha=e;ctx.drawImage(heroesMenu,Math.round((x0-(1-e)*60)*2)/2,180-h+4+bob,w,h);ctx.restore();}
+ {/* R98d · tamaño de la captura en 16:9 (puño derecho de Koatl en x=156, cresta arriba); en ventanas con margen
+   crece con la altura visible. Se dibuja en pixeles físicos para que la cuadrícula del arte quede pareja. */
+  const A=artePixelado();if(A){const e=ent(.05),bob=Math.sin(clock/420)*1.5,xl=156-A.wl*897/909-(1-e)*60,yl=v.top+1+bob;
+   ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.imageSmoothingEnabled=false;ctx.globalAlpha=e;
+   ctx.drawImage(A.c,Math.round((v.x+xl*v.k)/A.P)*A.P,Math.round((v.y+yl*v.k)/A.P)*A.P,A.c.width*A.P,A.c.height*A.P);ctx.restore();}}
  if(screen!=='principal'){dibujarSubPrincipal(s,ent);return}
- /* logo chico */
- {const e=ent(0);ctx.globalAlpha=e;ctx.drawImage(logo,200,Math.round(6-(1-e)*8),Math.round(logo.width*.48),Math.round(logo.height*.48));ctx.globalAlpha=1;}
+ /* logo chico (R98c: crece en pantallas anchas y se centra sobre la lista) */
+ {const e=ent(0),es=princLogoEsc(),lw=Math.round(logo.width*es),lh=Math.round(logo.height*es),cx=(174+v.left+v.width)/2,lx=Math.max(200,Math.round(cx-lw/2));ctx.globalAlpha=e;ctx.drawImage(logo,lx,Math.round(6-(1-e)*8),lw,lh);ctx.globalAlpha=1;}
  /* opciones (R64b: letra de 1x, filas de 15 px; barra dorada con flecha en la elegida, barras tenues en las demás) */
  const X0=164,RW=v.left+v.width-X0;
- for(let i=0;i<PRINC.length;i++){const y=64+i*15,on=princSel===i,e=ent(.12+i*.05),x=X0+Math.round((1-e)*120);ctx.globalAlpha=e;
+ for(let i=0;i<PRINC.length;i++){const y=princY0()+i*princPaso(),on=princSel===i,e=ent(.12+i*.05),x=X0+Math.round((1-e)*120);ctx.globalAlpha=e;
   if(on){const gr=ctx.createLinearGradient(x,0,x+30,0);gr.addColorStop(0,'rgba(255,204,0,0)');gr.addColorStop(1,'#ffcc00');ctx.fillStyle=gr;ctx.fillRect(x,y-3,30,13);ctx.fillStyle='#ffcc00';ctx.fillRect(x+30,y-3,RW-30,13);ctx.fillStyle='#fff3a0';ctx.fillRect(x+30,y-3,RW-30,1);ctx.fillStyle='#b07a00';ctx.fillRect(x+30,y+9,RW-30,1);flechaM(x+12+Math.round(Math.sin(clock/160)),y,1,'#10051e');}
   else{ctx.fillStyle='rgba(16,5,30,.55)';ctx.fillRect(x+10,y-2,RW-10,11);ctx.fillStyle='#e000aa';ctx.fillRect(x+10,y-2,2,11);}
   tx(PRINC[i],x+20,y,{color:on?'#ffffff':'#e6d5f5',align:'left'});ctx.globalAlpha=1;}
  /* descripción de la opción elegida, junto a la lista */
- tx(PRINC_DESC[princSel],X0+20,142,{cmp:true,color:'#ffe24f',align:'left'});
- botonPad(X0+26,166,'A','#ffcc00');tx('ACEPTAR',X0+36,163,{cmp:true,color:'#fff4df',align:'left'});botonPad(X0+86,166,'B','#ff4fd8');tx('VOLVER',X0+96,163,{cmp:true,color:'#fff4df',align:'left'});
+ tx(PRINC_DESC[princSel],X0+20,Math.max(142,princY0()+PRINC.length*princPaso()+4),{cmp:true,color:'#ffe24f',align:'left'});
+ {const by=166+Math.round(3*princAncho());botonPad(X0+26,by,'A','#ffcc00');tx('ACEPTAR',X0+36,by-3,{cmp:true,color:'#fff4df',align:'left'});botonPad(X0+86,by,'B','#ff4fd8');tx('VOLVER',X0+96,by-3,{cmp:true,color:'#fff4df',align:'left'});}
  tx('R98',v.left+4,v.top+3,{cmp:true,color:'#8a6aa8',align:'left'});
 }
 function dibujarSubPrincipal(s,ent){const x0=128,y0=14,w=184,h=150;ctx.globalAlpha=ent(0);panel(x0,y0,w,h,true);ctx.globalAlpha=1;
