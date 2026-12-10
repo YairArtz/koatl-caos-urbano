@@ -1,0 +1,52 @@
+<!doctype html><html lang="es-MX"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Comprar · Koatl el Defensor: Caos Urbano</title>
+<meta name="theme-color" content="#140a22"><link rel="icon" href="iconos/favicon.png">
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:14px;background:radial-gradient(ellipse at 50% 20%,#3a1550,#10051e 70%);color:#fff4df;font:700 14px/1.5 ui-monospace,Consolas,monospace}
+.c{width:min(96vw,480px);background:#10051e;border:3px solid #e000aa;box-shadow:0 0 0 3px #160c10,0 0 26px rgba(224,0,170,.45);padding:18px 20px;text-align:center}
+img.l{max-width:70%;height:auto;image-rendering:pixelated;margin-bottom:6px}h1{margin:4px 0 8px;font-size:clamp(17px,5vw,23px);letter-spacing:.08em;color:#ffe24f;text-shadow:3px 3px 0 #160c10}
+.p{font-size:30px;color:#79f7ff;margin:8px 0 2px}.t{color:#b99bd0;text-decoration:line-through;font-size:14px}.e{display:inline-block;background:#e000aa;color:#fff;padding:2px 8px;margin:4px 0;letter-spacing:.1em;font-size:12px}
+ul{text-align:left;margin:10px auto;padding-left:20px;color:#e3c4ff;font-size:13px}input{width:100%;padding:11px;font:inherit;font-size:16px;text-align:center;background:#1d0a30;color:#fff4df;border:2px solid #8760a7;outline:none;margin-top:8px}input:focus{border-color:#ffe24f}
+button,a.b{display:block;width:100%;margin-top:10px;min-height:46px;padding:10px;font:inherit;letter-spacing:.08em;cursor:pointer;color:#160c10;background:#ffe24f;border:2px solid #f5a623;box-shadow:0 3px 0 #160c10;text-decoration:none;text-align:center}
+button:disabled{opacity:.5;cursor:wait}a.b.s,button.s{background:#3a1458;color:#fff4df;border-color:#e000aa}.m{min-height:20px;margin-top:10px;font-size:13px;color:#ff9ab0}.m.ok{color:#43d6a5}
+.cod{font-size:clamp(18px,6vw,26px);letter-spacing:.1em;color:#43d6a5;background:#1d0a30;border:2px dashed #43d6a5;padding:14px 6px;margin:10px 0;user-select:all}.n{font-size:11px;color:#b99bd0;margin-top:12px}
+</style></head><body><div class="c" id="app"><h1>CARGANDO…</h1></div>
+<script>
+'use strict';
+const API=(window.CHH_CONFIG||{}).heroPesos||'https://script.google.com/macros/s/AKfycbwSrBH7yJiyTlPabzJ_WiXQDWPe7RpATmuTTWAe3uVRy6wuGh15QpuOMzSiZVixJK_S/exec';
+const SKU='caos_urbano',$=document.getElementById('app'),q=new URLSearchParams(location.search);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mxn=n=>'$'+Number(n).toLocaleString('es-MX',{minimumFractionDigits:Number.isInteger(+n)?0:2,maximumFractionDigits:2})+' MXN';
+const fecha=iso=>{const m=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'],t=String(iso||'').split('-');return t.length===3?(+t[2])+' de '+m[+t[1]-1]+' de '+t[0]:''};
+async function api(a,x){const u=new URL(API);u.searchParams.set('action',a);for(const k in x)u.searchParams.set(k,x[k]);
+ try{return await (await fetch(u)).json()}catch(_){return{status:'error',message:'Sin conexión con el servidor. Revisa tu internet e inténtalo de nuevo.'}}}
+const jugar=()=>{const u=location.href.replace(/comprar\.html.*$/,'');return u};
+/* ---- regreso de Mercado Pago ---- */
+async function regreso(){const ref=q.get('external_reference')||q.get('ref')||'',pid=q.get('payment_id')||q.get('collection_id')||'';
+ if(q.get('mp')==='error'||q.get('status')==='failure'){$.innerHTML='<h1>PAGO NO COMPLETADO</h1><p>No se hizo ningún cargo. Puedes intentarlo de nuevo.</p><a class="b" href="comprar.html">VOLVER A INTENTAR</a>';return}
+ $.innerHTML='<h1>CONFIRMANDO TU PAGO…</h1><p id="s">Esto tarda unos segundos.</p>';
+ for(let i=0;i<12;i++){const d=await api('mp_estado_invitado',{ref,payment_id:pid});
+  if(d.status!=='ok'){$.innerHTML='<h1>NO PUDIMOS CONFIRMAR</h1><p>'+esc(d.message||'Error')+'</p><p class="n">Si ya pagaste, tu código llegará a tu correo en unos minutos.</p>';return}
+  if(d.estado==='entregado'&&d.codigo){const cod=esc(d.codigo);
+   $.innerHTML='<h1>¡GRACIAS POR TU COMPRA!</h1><p>Tu código de activación:</p><div class="cod" id="cod">'+cod+'</div><button id="cp">COPIAR CÓDIGO</button><p class="n">También lo enviamos a '+esc(d.correo||'tu correo')+'. Guárdalo: sirve hasta en 3 dispositivos. En el juego: MENÚ → JUEGO COMPLETO → escribe el código.</p><a class="b s" href="'+esc(jugar())+'">IR AL JUEGO</a>';
+   document.getElementById('cp').onclick=async e=>{try{await navigator.clipboard.writeText(d.codigo);e.target.textContent='¡COPIADO!'}catch(_){const r=document.createRange();r.selectNodeContents(document.getElementById('cod'));getSelection().removeAllRanges();getSelection().addRange(r)}};return}
+  if(d.estado==='revisar'){$.innerHTML='<h1>PAGO EN REVISIÓN</h1><p>Recibimos tu pago, pero hay que revisarlo a mano. Te escribiremos al correo que usaste.</p>';return}
+  await new Promise(r=>setTimeout(r,4000))}
+ $.innerHTML='<h1>PAGO PENDIENTE</h1><p>Mercado Pago aún no confirma tu pago (con efectivo o transferencia puede tardar). Cuando se acredite te llegará el código por correo.</p>'}
+/* ---- pantalla de compra ---- */
+async function compra(){const d=await api('productos_digitales',{});
+ const p=d.status==='ok'&&(d.productos||[]).find(x=>x.sku===SKU);
+ if(!p||!d.mp){$.innerHTML='<h1>PRÓXIMAMENTE</h1><p>La venta en línea de Koatl el Defensor: Caos Urbano todavía no está abierta. Mientras tanto, prueba la demo.</p><a class="b s" href="'+esc(jugar())+'">JUGAR LA DEMO</a>';return}
+ const pre=p.preventa&&p.lanzamiento;
+ $.innerHTML='<img class="l" src="assets/ui/logo.webp" alt="" onerror="this.remove()"><h1>CAOS URBANO</h1>'+(pre?'<div class="e">'+esc(p.etiqueta||'PREVENTA')+' −'+esc(p.preventa_pct)+'%</div>':'')+
+ (pre&&p.precio_lista?'<div class="t">'+mxn(p.precio_lista)+'</div>':'')+'<div class="p">'+mxn(p.precio_mxn)+'</div>'+
+ (pre?'<div style="color:#ffe24f;font-size:12px">Se desbloquea el '+esc(fecha(p.lanzamiento))+'</div>':'')+
+ '<ul><li>Juego completo: todos los niveles y jefes</li><li>Un código por correo, hasta en 3 dispositivos</li><li>Respaldo de partida en la nube, gratis</li><li>Pago con Mercado Pago: tarjeta, efectivo o transferencia</li></ul>'+
+ '<input id="em" type="email" inputmode="email" autocomplete="email" placeholder="tu correo (ahí llega tu código)" maxlength="120" aria-label="Correo"><div class="m" id="ms" role="status"></div><button id="go">PAGAR CON MERCADO PAGO</button><a class="b s" href="'+esc(jugar())+'">VOLVER AL JUEGO</a>'+
+ '<p class="n">Codex Studio · Si ya tienes un código, escríbelo en el juego: MENÚ → JUEGO COMPLETO.</p>';
+ const go=document.getElementById('go'),em=document.getElementById('em'),ms=document.getElementById('ms');
+ go.onclick=async()=>{const c=em.value.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(c)){ms.className='m';ms.textContent='Escribe un correo válido.';return}
+  go.disabled=true;ms.className='m ok';ms.textContent='Preparando el pago…';
+  const r=await api('mp_crear_invitado',{sku:SKU,correo:c,volver:location.origin+location.pathname});
+  if(r.status==='ok'&&r.url){location.href=r.url}else{go.disabled=false;ms.className='m';ms.textContent=r.message||'No se pudo iniciar el pago.'}}}
+(q.get('external_reference')||q.get('payment_id')||q.get('mp'))?regreso():compra();
+</script></body></html>
