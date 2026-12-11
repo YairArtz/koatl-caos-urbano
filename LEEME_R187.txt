@@ -1,0 +1,76 @@
+KOATL EL DEFENSOR: CAOS URBANO · R187
+Fecha: 11 de diciembre de 2026
+Base: R186 tal como está en el repositorio koatl-caos-urbano (commit cc63251).
+
+=====================================================================
+POR QUÉ SALÍA "FIN DE LA DEMO" EN EL NIVEL 9
+=====================================================================
+   El candado de demo de R186 sí funciona: con CANDADO_DEMO=true solo quedan abiertos los niveles 1 y 2,
+   así que una partida guardada en el nivel 4 o en el 9 muestra FIN DE LA DEMO y pide el código.
+   Lo que faltaba: el juego no decía en ningún lado que era la demo, y la opción para comprar o meter el
+   código estaba escondida desde R171 (MOSTRAR_LICENCIA=false). R187 resuelve eso.
+
+=====================================================================
+CAMBIOS DE R187
+=====================================================================
+1. ETIQUETA DEMO EN EL TÍTULO
+   - Debajo del logo sale un recuadro DEMO (amarillo) o PREVENTA (celeste), con el mismo borde y letra
+     pixel del menú. Con la versión completa activada no se dibuja nada.
+   - El recuadro PRESIONA UNA TECLA bajó 3 px para dejarle aire; el botón táctil lo sigue.
+2. ETIQUETA JUNTO A LA VERSIÓN (esquina superior izquierda)
+   - R187 · DEMO (amarillo), R187 · PREVENTA (celeste) o R187 · VERSIÓN COMPLETA (verde),
+     sobre una franja oscura para que se lea encima del arte.
+3. MENÚ TIENDA (nuevo, en el menú principal entre OPCIONES y CRÉDITOS)
+   - En la demo: COMPRAR JUEGO COMPLETO (abre la página de compra), ACTIVAR CÓDIGO, EXTRAS Y DLC (PRONTO), VOLVER.
+   - Con licencia: JUEGO COMPLETO (ACTIVADO o PREVENTA), MI LICENCIA (ver aparatos o quitarla), EXTRAS Y DLC, VOLVER.
+   - Abajo dice qué tienes: DEMO NIVELES 1 Y 2 / EL JUEGO COMPLETO TRAE 10 NIVELES, o la fecha de apertura
+     en preventa. EXTRAS Y DLC queda listo como lugar para DLC futuros.
+   - Funciona con teclado (flechas, Enter, Esc), control (cruceta, A, B) y toque (toca una fila para
+     elegirla, toca de nuevo para abrirla). La descripción del menú principal cambia a
+     COMPRA O ACTIVA TU CÓDIGO / JUEGO COMPLETO ACTIVADO / PREVENTA ACTIVADA.
+4. VENTANA DE CÓDIGO Y FIN DE LA DEMO EN PIXEL ART
+   - Antes era una ventana HTML con letra normal. Ahora se dibuja en un lienzo pixelado con el mismo estilo del
+     menú: marco crema, borde magenta, fondo morado, franja dorada, trama en la esquina, letra pixel con contorno
+     y botones como los del menú (el que tiene el foco se pinta dorado).
+   - Se escala en múltiplos enteros para que el pixel quede nítido en celular y en monitor.
+   - Campo del código con formato automático CDH-XXXX-XXXX-XXXX y cursor parpadeante.
+   - Botones: ACTIVAR, COMPRAR y CERRAR (o VOLVER AL MENÚ en fin de la demo); con licencia, CERRAR y
+     QUITAR LA LICENCIA DE ESTE APARATO.
+   - Se maneja con teclado (flechas, Enter, Esc), control (cruceta, A, B) y toque.
+   - Los textos van partidos a mano para que ningún renglón toque el marco.
+   - Un solo temporizador para el cursor y el control; se apaga al cerrar la ventana.
+5. VERSIÓN
+   - Etiqueta del menú: R187. sw.js: VERSION='koatl-caos-r187-2528aeb2a9' (la caché se renueva sola).
+
+=====================================================================
+ARCHIVOS QUE CAMBIAN (los que subes)
+=====================================================================
+   index.html
+   sw.js
+   No hay imágenes ni sonidos nuevos: todo se dibuja con la letra pixel que ya trae el juego.
+
+=====================================================================
+ARCHIVOS QUE PUEDES BORRAR DEL REPOSITORIO
+=====================================================================
+   Los mismos 26 de la lista de R186 (LEEME_R186.txt), si aún no los borraste.
+
+=====================================================================
+PRUEBAS (solo de lo que cambió)
+=====================================================================
+   - Sintaxis de los 13 scripts de index.html y de los 10 del juego: sin errores.
+   - Candado: con una partida del nivel 4 en el simulador, el juego muestra FIN DE LA DEMO.
+   - Capturas del simulador en los 3 estados (demo, preventa, completo) del título, menú principal,
+     TIENDA y las ventanas de código: ningún texto toca ni sale de su recuadro (van en capturas/).
+     El simulador no dibuja el arte de fondo; el logo se encimó aparte para revisar el recuadro DEMO.
+   - No se pudo probar en un navegador real: conviene abrir TIENDA, la ventana de código y el título en tu
+     celular y en la computadora.
+
+=====================================================================
+HISTORIAL
+=====================================================================
+   R187 · etiqueta DEMO bajo el logo y junto a la versión, menú TIENDA (comprar, activar código, extras y DLC),
+          ventana de código y fin de la demo en pixel art.
+   R186 · memoria por zonas, ruedas de la carretera optimizadas, textos dentro de sus cuadros, botón Instalar
+          solo en el menú principal, candado de demo encendido, sprites koatl-r78/r126 fuera, retrato de
+          El Lumbres volteado.
+   R185 · filtro nocturno, halo y cono de las farolas, arreglo del tirón con la primera farola.
