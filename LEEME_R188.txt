@@ -1,0 +1,93 @@
+KOATL EL DEFENSOR: CAOS URBANO · R188
+Fecha: 11 de diciembre de 2026
+Base: R187 tal como se entregó (index.html con versión koatl-caos-r187-c091f80272).
+Nota: el index.html que está ahora en el repositorio es una compilación de R187 a la que le falta la
+carga bajo pedido de las escenas (cinemática). El index.html de R188 ya la trae, así que al subirlo
+queda corregido.
+
+=====================================================================
+CAMBIOS DE R188
+=====================================================================
+1. NIVEL 11 NUEVO: ZONA INDUSTRIAL · LA FÁBRICA (segundo nivel de la zona industrial)
+   - Nivel original. Del mapa de referencia solo se tomó la estructura: orden de plataformas,
+     barrancos, subidas y dónde quedan las zonas con premio. Ningún sprite, personaje ni arte de ese juego.
+   - Largo 10240 px. Sólidos por bloques (no terreno), con barrancos, escaleras llenas y escaleras de
+     puente, tanques horizontales que se pisan, pozos con elevador, montacargas hidráulico y grúas.
+   - Zonas con premio respetando el mapa:
+       · Sala 1 (abajo del inicio, por el pozo con elevador): 1UP y monedas en columnas.
+       · Sala 2 (abajo, por dos pozos): 1UP, monedas en línea, cura y cofre de chocolate.
+       · Sala 3 (galería sobre el foso de lava): cofre de amuleto, cura y la luz roja de alarma.
+     Las monedas ya no se enciman con los 1UP.
+   - Peligros: tambos en llamas, quemadores colgantes, fosos de metal fundido y caídas.
+     El fuego quita 1 de vida y respeta la invencibilidad.
+   - 3 arenas (la última con capitán y Primos del Sur), tienda a media fábrica, 8 gemas, 10 curas,
+     4 cofres, 187 monedas, 28 enemigos.
+   - Termina en SALIDA (continúa al nivel 12 de la zona, que aún no existe: después sale
+     "ZONA INDUSTRIAL: PRÓXIMAMENTE", igual que antes).
+   - Generado con fuentes/construir_fabrica_r188.py (no editar nivel11.js a mano).
+
+2. ARTE DE LA FÁBRICA (todo pixel art, sin superficies lisas)
+   - Bloques con la textura de metal nueva (assets/fondos/fabrica_metal_r188.webp, 99×99), anclada al
+     mundo para que no "nade" al mover la cámara.
+   - Cubiertas con orilla clara, chapa antiderrapante, raya de seguridad solo en las orillas abiertas y
+     desgaste fijo (orilla mellada, óxido y rayones).
+   - Fondo en 4 capas con paralaje: cielo, muro con ventanales y armaduras, calderas y tuberías, columnas
+     y tolva. Pasada de grano y desgaste sobre las capas.
+   - Ya no hay degradados lisos hechos por código: cielo, haces de luz, brillos, sombra de profundidad,
+     resplandor del abismo, vaho de la lava y viñeta se construyen con tramado ordenado (Bayer 4×4) en
+     pocos tonos. Los brillos se generan a su tamaño real y se guardan en caché.
+   - Tanque horizontal rehecho: paleta corta, sombreado tramado, ruido, abolladuras, juntas soldadas con
+     remaches y parches de óxido con orilla irregular.
+   - Fosos de lava con paredes de lámina, guías y escurrimientos de óxido (antes eran un rectángulo negro).
+   - Las pasarelas colgantes ya no se dibujan con la tabla roja genérica: solo la rejilla de la fábrica.
+
+3. LAVA CON LA TEXTURA DE LA ENERGÍA DEL TÚNEL
+   - Usa los cuadros de la energía negativa del túnel (sprites/tuneles-r69.webp) recoloreados a naranja,
+     con el mismo movimiento, burbujas, línea caliente arriba y vaho tramado.
+
+4. TAMBOS EN LLAMAS
+   - Se reusa el tambo abierto de las alcantarillas (atlas cloaca, pieza barril_abierto) recoloreado a
+     gris con hollín en la boca. Las llamas salen de arriba. La zona que quema se ajustó al nuevo tamaño.
+
+5. PANTALLA PREVIA AL NIVEL 10 (rediseño)
+   - Antes salía la ciudad en llamas. Ahora es la carretera 57 al atardecer con las capas de la zona:
+     nubes, cerros, fábricas a lo lejos, orilla y asfalto.
+   - Tráfico en el carril del fondo, más chico que el héroe, y un letrero verde "57 · QUERÉTARO ·
+     ZONA IND. 2 KM" que avanza despacio.
+   - Piso desde el primer cuadro: el héroe ya no flota mientras carga la zona.
+   - Sombra tramada a la izquierda para que los textos se lean sobre el paisaje.
+
+6. PANTALLA PREVIA AL NIVEL 11 (nueva)
+   - Pasarela con el metal del nivel, tambo gris en llamas junto al héroe, gancho de grúa y el foso de
+     lava a la derecha, con el fondo de la fábrica en movimiento.
+
+7. LOGO CON MARGEN EN LAS PANTALLAS PREVIAS
+   - El logo KOATL bajó 4 px y se movió 2 px a la derecha en todas las pantallas previas: ya no toca el
+     borde de arriba. "PRESIONA ENTER O ESPACIO" sigue igual (parpadea).
+
+8. DEMO Y TIENDA
+   - El nivel 11 queda cerrado en la demo con el mismo candado (solo niveles 1 y 2 abiertos).
+   - El texto de la TIENDA cuenta los niveles solo: ahora dice 11 NIVELES.
+
+9. VERSIÓN
+   - Etiqueta R188 en el título. sw.js: VERSION koatl-caos-r188-…, con la textura nueva en la lista.
+   - La textura de metal se carga solo al entrar a la zona industrial (carga bajo pedido de R186) y se
+     suelta al salir.
+
+=====================================================================
+ARCHIVOS CAMBIADOS
+=====================================================================
+   index.html
+   sw.js
+   assets/fondos/fabrica_metal_r188.webp   (nuevo)
+   LEEME_R188.txt                          (nuevo)
+
+=====================================================================
+PRUEBAS (solo lo que toca R188, por código y capturas)
+=====================================================================
+   - Nivel 11 completo recorrido por posiciones (inicio, salas 1 a 3, tanques, fosos, galería, arenas,
+     salida) sin errores de JavaScript.
+   - Pantallas previas de los niveles 10 y 11 durante la carga y ya cargadas.
+   - Arranque de los niveles 1, 4, 7, 9 y 10 sin errores (la condición nueva de pasarelas solo aplica a
+     la fábrica).
+   - HTML único: la textura nueva va incrustada (216 recursos, ninguno faltante).
