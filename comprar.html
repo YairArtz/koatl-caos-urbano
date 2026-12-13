@@ -1,52 +1,208 @@
 <!doctype html><html lang="es-MX"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Comprar · Koatl el Defensor: Caos Urbano</title>
 <meta name="theme-color" content="#140a22"><link rel="icon" href="iconos/favicon.png">
+<!-- R197 · página de compra en pixel art con la letra del juego, textos más claros (compra segura y apoyo a Koatl)
+     y manejo completo con mando (cruceta o palanca para elegir, A para aceptar, B para volver, teclado en pantalla para el correo). -->
 <style>
-*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:14px;background:radial-gradient(ellipse at 50% 20%,#3a1550,#10051e 70%);color:#fff4df;font:700 14px/1.5 ui-monospace,Consolas,monospace}
-.c{width:min(96vw,480px);background:#10051e;border:3px solid #e000aa;box-shadow:0 0 0 3px #160c10,0 0 26px rgba(224,0,170,.45);padding:18px 20px;text-align:center}
-img.l{max-width:70%;height:auto;image-rendering:pixelated;margin-bottom:6px}h1{margin:4px 0 8px;font-size:clamp(17px,5vw,23px);letter-spacing:.08em;color:#ffe24f;text-shadow:3px 3px 0 #160c10}
-.p{font-size:30px;color:#79f7ff;margin:8px 0 2px}.t{color:#b99bd0;text-decoration:line-through;font-size:14px}.e{display:inline-block;background:#e000aa;color:#fff;padding:2px 8px;margin:4px 0;letter-spacing:.1em;font-size:12px}
-ul{text-align:left;margin:10px auto;padding-left:20px;color:#e3c4ff;font-size:13px}input{width:100%;padding:11px;font:inherit;font-size:16px;text-align:center;background:#1d0a30;color:#fff4df;border:2px solid #8760a7;outline:none;margin-top:8px}input:focus{border-color:#ffe24f}
-button,a.b{display:block;width:100%;margin-top:10px;min-height:46px;padding:10px;font:inherit;letter-spacing:.08em;cursor:pointer;color:#160c10;background:#ffe24f;border:2px solid #f5a623;box-shadow:0 3px 0 #160c10;text-decoration:none;text-align:center}
-button:disabled{opacity:.5;cursor:wait}a.b.s,button.s{background:#3a1458;color:#fff4df;border-color:#e000aa}.m{min-height:20px;margin-top:10px;font-size:13px;color:#ff9ab0}.m.ok{color:#43d6a5}
-.cod{font-size:clamp(18px,6vw,26px);letter-spacing:.1em;color:#43d6a5;background:#1d0a30;border:2px dashed #43d6a5;padding:14px 6px;margin:10px 0;user-select:all}.n{font-size:11px;color:#b99bd0;margin-top:12px}
-</style></head><body><div class="c" id="app"><h1>CARGANDO…</h1></div>
+*{box-sizing:border-box}
+html{--s:2px;background:#10051e}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:calc(var(--s)*6) calc(var(--s)*3);color:#fff4df;font:700 16px/1.4 ui-monospace,Consolas,monospace;
+ background:#10051e var(--fondo,none) repeat;background-size:calc(var(--s)*64) calc(var(--s)*64);image-rendering:pixelated;image-rendering:crisp-edges}
+body.con-teclado{padding-bottom:calc(var(--s)*120)}
+canvas{display:block;image-rendering:pixelated;image-rendering:crisp-edges}
+.c{position:relative;width:min(100%,calc(var(--s)*260));background:#35134d;border:calc(var(--s)*2) solid #d900a9;
+ box-shadow:0 0 0 calc(var(--s)*2) #fff3dc,calc(var(--s)*5) calc(var(--s)*6) 0 calc(var(--s)*2) #10051e;padding:calc(var(--s)*9) calc(var(--s)*7) calc(var(--s)*7)}
+.c::before{content:'';position:absolute;left:0;right:0;top:0;height:calc(var(--s)*3);background:#ffcc00}
+.px{position:relative;margin:calc(var(--s)*2) 0}.px.sep{margin-top:calc(var(--s)*6)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+img.l{display:block;width:231px;max-width:100%;height:auto;margin:0 auto calc(var(--s)*2)}
+.caja{display:flex;gap:calc(var(--s)*4);align-items:flex-start;margin:calc(var(--s)*5) 0;padding:calc(var(--s)*4);background:#24093a;
+ border:var(--s) solid #43d6a5;box-shadow:0 0 0 var(--s) #0c0712,calc(var(--s)*2) calc(var(--s)*2) 0 var(--s) #160c10}
+.caja.apoyo{border-color:#ffcc00}.caja .t{flex:1;min-width:0}.caja .px{margin:0 0 calc(var(--s)*2)}
+canvas.ico{flex:none;margin-top:var(--s)}
+.campo{display:block;width:100%;margin:calc(var(--s)*2) 0 0;padding:calc(var(--s)*3) calc(var(--s)*3);font:700 16px/1.2 ui-monospace,Consolas,monospace;text-align:center;
+ background:#10051e;color:#fff4df;border:var(--s) solid #e000aa;box-shadow:0 0 0 var(--s) #0c0712;border-radius:0;outline:none}
+.campo:focus{border-color:#ffcc00;box-shadow:0 0 0 var(--s) #0c0712,0 0 0 calc(var(--s)*2) #ffcc00}.campo::placeholder{color:#5a4570}
+.b{position:relative;display:block;width:100%;margin:calc(var(--s)*5) 0 0;padding:calc(var(--s)*3) calc(var(--s)*2) calc(var(--s)*4);background:#3a1458;
+ border:var(--s) solid #ff4fd8;box-shadow:0 0 0 var(--s) #160c10,inset 0 calc(var(--s)*-2) 0 #1d0a30,inset 0 var(--s) 0 rgba(255,255,255,.18);
+ cursor:pointer;border-radius:0;color:transparent;font-size:0;-webkit-tap-highlight-color:transparent;outline:none}
+.b.pri{background:#17694a;border-color:#43d6a5;box-shadow:0 0 0 var(--s) #160c10,inset 0 calc(var(--s)*-2) 0 #0d4430,inset 0 var(--s) 0 rgba(255,255,255,.18)}
+.b:hover{border-color:#ffe24f}
+.b:focus,.b.foco{background:#ffcc00;border-color:#fff3a0;box-shadow:0 0 0 var(--s) #160c10,0 0 0 calc(var(--s)*2) #fff3a0,inset 0 calc(var(--s)*-2) 0 #b07a00}
+.b:active{transform:translateY(var(--s))}.b:disabled{opacity:.6;cursor:wait}.b .px{margin:0;pointer-events:none}
+.cod{position:relative;margin:calc(var(--s)*4) 0;padding:calc(var(--s)*4) calc(var(--s)*2);background:#10051e;border:var(--s) dashed #43d6a5}
+.cod .px{margin:0}.cod input{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;background:transparent;color:transparent;-webkit-text-fill-color:transparent;caret-color:transparent;font-size:16px;text-align:center;outline:none}
+.cod input::selection{background:rgba(67,214,165,.35)}
+.pista-mando[hidden]{display:none!important}
+#osk{position:fixed;z-index:9;left:50%;bottom:calc(var(--s)*3);transform:translateX(-50%);width:min(calc(100% - var(--s)*6),calc(var(--s)*260));background:#35134d;
+ border:calc(var(--s)*2) solid #d900a9;box-shadow:0 0 0 calc(var(--s)*2) #fff3dc,calc(var(--s)*4) calc(var(--s)*5) 0 calc(var(--s)*2) #10051e;padding:calc(var(--s)*4) calc(var(--s)*3) calc(var(--s)*3)}
+#osk{max-height:calc(100vh - var(--s)*6);overflow:auto}#osk[hidden]{display:none}#osk .fila{display:flex;gap:calc(var(--s)*2);margin-top:calc(var(--s)*2)}
+#osk .b{flex:1 1 0;min-width:0;margin:0;padding:var(--s) 0 calc(var(--s)*2)}#osk .px{margin:0 0 calc(var(--s)*2)}
+</style></head><body><main class="c" id="app"></main><div id="osk" hidden role="group" aria-label="Teclado en pantalla"></div>
 <script>
 'use strict';
 const API=(window.CHH_CONFIG||{}).heroPesos||'https://script.google.com/macros/s/AKfycbwSrBH7yJiyTlPabzJ_WiXQDWPe7RpATmuTTWAe3uVRy6wuGh15QpuOMzSiZVixJK_S/exec';
 const SKU='caos_urbano',$=document.getElementById('app'),q=new URLSearchParams(location.search);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const mxn=n=>'$'+Number(n).toLocaleString('es-MX',{minimumFractionDigits:Number.isInteger(+n)?0:2,maximumFractionDigits:2})+' MXN';
 const fecha=iso=>{const m=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'],t=String(iso||'').split('-');return t.length===3?(+t[2])+' de '+m[+t[1]-1]+' de '+t[0]:''};
 async function api(a,x){const u=new URL(API);u.searchParams.set('action',a);for(const k in x)u.searchParams.set(k,x[k]);
  try{return await (await fetch(u)).json()}catch(_){return{status:'error',message:'Sin conexión con el servidor. Revisa tu internet e inténtalo de nuevo.'}}}
 const jugar=()=>{const u=location.href.replace(/comprar\.html.*$/,'');return u};
+
+/* ---------- letra del juego (la misma tabla del menú) + los signos que solo usa esta página ---------- */
+const FU={retro:{"A":["01110","10001","10001","11111","10001","10001","10001"],"B":["11110","10001","10001","11110","10001","10001","11110"],"C":["01111","10000","10000","10000","10000","10000","01111"],"D":["11110","10001","10001","10001","10001","10001","11110"],"E":["11111","10000","10000","11110","10000","10000","11111"],"F":["11111","10000","10000","11110","10000","10000","10000"],"G":["01111","10000","10000","10111","10001","10001","01111"],"H":["10001","10001","10001","11111","10001","10001","10001"],"I":["11111","00100","00100","00100","00100","00100","11111"],"J":["00111","00010","00010","00010","10010","10010","01100"],"K":["10001","10010","10100","11000","10100","10010","10001"],"L":["10000","10000","10000","10000","10000","10000","11111"],"M":["10001","11011","10101","10101","10001","10001","10001"],"N":["10001","11001","10101","10011","10001","10001","10001"],"O":["01110","10001","10001","10001","10001","10001","01110"],"P":["11110","10001","10001","11110","10000","10000","10000"],"Q":["01110","10001","10001","10001","10101","10010","01101"],"R":["11110","10001","10001","11110","10100","10010","10001"],"S":["01111","10000","10000","01110","00001","00001","11110"],"T":["11111","00100","00100","00100","00100","00100","00100"],"U":["10001","10001","10001","10001","10001","10001","01110"],"V":["10001","10001","10001","10001","10001","01010","00100"],"W":["10001","10001","10001","10101","10101","11011","10001"],"X":["10001","10001","01010","00100","01010","10001","10001"],"Y":["10001","10001","01010","00100","00100","00100","00100"],"Z":["11111","00001","00010","00100","01000","10000","11111"],"0":["01110","10001","10011","10101","11001","10001","01110"],"1":["00100","01100","00100","00100","00100","00100","01110"],"2":["01110","10001","00001","00010","00100","01000","11111"],"3":["11110","00001","00001","01110","00001","00001","11110"],"4":["00010","00110","01010","10010","11111","00010","00010"],"5":["11111","10000","10000","11110","00001","00001","11110"],"6":["01110","10000","10000","11110","10001","10001","01110"],"7":["11111","00001","00010","00100","01000","01000","01000"],"8":["01110","10001","10001","01110","10001","10001","01110"],"9":["01110","10001","10001","01111","00001","00001","01110"],"-":["00000","00000","00000","11111","00000","00000","00000"],":":["00000","00100","00100","00000","00100","00100","00000"],"/":["00001","00001","00010","00100","01000","10000","10000"],"!":["00100","00100","00100","00100","00100","00000","00100"],"¡":["00100","00000","00100","00100","00100","00100","00100"],"?":["01110","10001","00001","00110","00100","00000","00100"],"\"":["1010","1010","0000","0000","0000","0000"],"¿":["00100","00000","00100","01100","10000","10001","01110"],".":["0","0","0","0","0","0","1"],",":["00","00","00","00","00","01","10"]},compacta:{"A":["0110","1001","1001","1111","1001","1001"],"B":["1110","1001","1110","1001","1001","1110"],"C":["0111","1000","1000","1000","1000","0111"],"D":["1110","1001","1001","1001","1001","1110"],"E":["1111","1000","1110","1000","1000","1111"],"F":["1111","1000","1110","1000","1000","1000"],"G":["0111","1000","1000","1011","1001","0111"],"H":["1001","1001","1111","1001","1001","1001"],"I":["111","010","010","010","010","111"],"J":["0011","0001","0001","0001","1001","0110"],"K":["1001","1010","1100","1010","1001","1001"],"L":["1000","1000","1000","1000","1000","1111"],"M":["10001","11011","10101","10001","10001","10001"],"N":["1001","1101","1011","1001","1001","1001"],"O":["0110","1001","1001","1001","1001","0110"],"P":["1110","1001","1110","1000","1000","1000"],"Q":["0110","1001","1001","1001","1010","0101"],"R":["1110","1001","1110","1010","1001","1001"],"S":["0111","1000","0110","0001","0001","1110"],"T":["1111","0110","0110","0110","0110","0110"],"U":["1001","1001","1001","1001","1001","0110"],"V":["1001","1001","1001","1001","0110","0110"],"W":["10001","10001","10001","10101","11011","10001"],"X":["1001","1001","0110","0110","1001","1001"],"Y":["1001","1001","0110","0010","0010","0010"],"Z":["1111","0001","0010","0100","1000","1111"],"0":["0110","1001","1011","1101","1001","0110"],"1":["0010","0110","0010","0010","0010","0111"],"2":["0110","1001","0001","0110","1000","1111"],"3":["1110","0001","0110","0001","0001","1110"],"4":["1001","1001","1111","0001","0001","0001"],"5":["1111","1000","1110","0001","0001","1110"],"6":["0110","1000","1110","1001","1001","0110"],"7":["1111","0001","0010","0010","0100","0100"],"8":["0110","1001","0110","1001","1001","0110"],"9":["0110","1001","1001","0111","0001","0110"],"-":["0000","0000","1111","0000","0000","0000"],":":["00","10","10","00","10","10"],"/":["0001","0001","0010","0100","1000","1000"],"!":["1","1","1","1","0","1"],"¡":["1","0","1","1","1","1"],"?":["0110","1001","0010","0010","0000","0010"],"\"":["1010","1010","0000","0000","0000","0000"],"¿":["0010","0000","0010","0100","1001","0110"],"+":["0000","0010","1111","0010","0000","0000"],"·":["0","0","1","0","0","0"],".":["0","0","0","0","0","1"],'←':['00100','01000','11111','01000','00100','00000'],'↑':['00100','01110','10101','00100','00100','00000'],'↓':['00100','00100','10101','01110','00100','00000'],"→":["00100","00010","11111","00010","00100","00000"],",":["00","00","00","00","01","10"]}};
+Object.assign(FU.retro,{'@':['01110','10001','10111','10101','10111','10000','01111'],'$':['00100','01111','10100','01110','00101','11110','00100'],
+ '%':['11001','11010','00010','00100','01000','01011','10011'],'_':['00000','00000','00000','00000','00000','00000','11111'],'(':['001','010','100','100','100','010','001'],
+ ')':['100','010','001','001','001','010','100'],'&':['01100','10010','10100','01000','10101','10010','01101'],"'":['1','1','0','0','0','0','0'],'+':['00000','00100','00100','11111','00100','00100','00000']});
+Object.assign(FU.compacta,{'@':['0110','1001','1011','1011','1000','0111'],'$':['0010','0111','1100','0011','1110','0100'],'%':['1001','0001','0010','0100','1000','1001'],
+ '_':['0000','0000','0000','0000','0000','1111'],'(':['01','10','10','10','10','01'],')':['10','01','01','01','01','10'],'&':['0100','1010','0100','1010','1001','0110'],"'":['1','1','0','0','0','0']});
+let S=2;
+const norm=s=>String(s==null?'':s).normalize('NFC').replace(/…/g,'...').replace(/[−–—]/g,'-').replace(/[“”«»]/g,'"').replace(/[‘’]/g,"'").toUpperCase();
+const gl=(c,cmp)=>{const f=cmp?FU.compacta:FU.retro,b=c.normalize('NFD').replace(/[̀-ͯ]/g,'');return f[c]||f[b]||null};
+const anchoC=(c,cmp)=>{const q=gl(c,cmp);return q?q[0].length:(cmp?3:4)};
+const tw=(s,cmp,k=1)=>Math.max(0,[...s].reduce((n,c)=>n+(anchoC(c,cmp)+1)*k,0)-k);
+/* pinta un renglón con contorno oscuro de 1 px y sombra abajo, como en el juego */
+function dib(g,s,x,y,o){const k=o.k||1,cmp=!!o.cmp;
+ const pix=(fill,dx,dy)=>{g.fillStyle=fill;let xx=x;for(const c of s){const q=gl(c,cmp),w=anchoC(c,cmp),m=Math.floor(w/2),p=(a,b)=>g.fillRect(xx+a*k+dx,y+b*k+dy,k,k);
+  if(q)q.forEach((row,j)=>{for(let i=0;i<row.length;i++)if(row[i]==='1')p(i,j)});
+  if(/[ÁÉÍÓÚ]/.test(c)){p(m,-1);p(m+1,-2)}
+  else if(c==='Ñ'){(w>=5?[[1,-3],[2,-3],[4,-3],[0,-2],[3,-2]]:[[1,-3],[3,-3],[0,-2],[2,-2]]).forEach(([a,b])=>p(a,b))}
+  else if(c==='Ü'){p(m-1,-2);p(m+1,-2)}
+  xx+=(w+1)*k}};
+ for(const [dx,dy] of [[-1,-1],[0,-1],[1,-1],[-1,0],[1,0],[-1,1],[0,1],[1,1],[0,2],[1,2]])pix('#0c0712',dx,dy);pix(o.color||'#fff4df',0,0)}
+/* corta en renglones que quepan (y parte palabras muy largas, como un correo) */
+function partir(s,ancho,cmp,k){const out=[];for(const par of s.split('\n')){let l='';for(let w of par.split(' ')){
+  while(w.length>1&&tw(w,cmp,k)>ancho){if(l){out.push(l);l=''}let n=w.length;while(n>1&&tw(w.slice(0,n),cmp,k)>ancho)n--;out.push(w.slice(0,n));w=w.slice(n)}
+  const t=l?l+' '+w:w;if(!l||tw(t,cmp,k)<=ancho)l=t;else{out.push(l);l=w}}out.push(l)}return out}
+/* elemento de texto en pixel art: el texto real queda oculto para lectores de pantalla */
+function px(t,o={}){const el=document.createElement('div');el.className='px'+(o.sep?' sep':'');el._o=o;const sr=document.createElement('span');sr.className='sr';el.appendChild(sr);ponTexto(el,t,o.color,true);return el}
+function ponTexto(el,t,color,sinPintar){el._t=String(t==null?'':t);if(color)el._o.color=color;el.firstChild.textContent=el._t;if(!sinPintar&&el.isConnected)pintaPx(el)}
+function pintaPx(el){const o=el._o,s=norm(el._t),cmp=!!o.cmp,ind=o.bala?(cmp?7:8):0,W=Math.max(8,Math.floor(el.clientWidth/S));
+ let k=o.k||1;if(o.kAuto)k=tw(s,cmp,2)<=W-4?2:1;
+ const h=(cmp?6:7)*k,L=s?partir(s,W-3-ind,cmp,k):[],top=3*k+1,lh=h+3*k+3,H=L.length?top+(L.length-1)*lh+h+3:1;
+ let cv=el.querySelector('canvas');if(!cv){cv=document.createElement('canvas');cv.setAttribute('aria-hidden','true');el.appendChild(cv)}
+ cv.width=W;cv.height=H;cv.style.width=W*S+'px';cv.style.height=H*S+'px';const g=cv.getContext('2d');g.imageSmoothingEnabled=false;g.clearRect(0,0,W,H);
+ if(o.fondo&&L.length===1){const w=tw(L[0],cmp,k),x=Math.floor((W-w)/2);g.fillStyle='#160c10';g.fillRect(x-6,0,w+12,H);g.fillStyle=o.fondo;g.fillRect(x-5,1,w+10,H-2)}
+ L.forEach((l,i)=>{const w=tw(l,cmp,k),y=top+i*lh,x=o.align==='left'?1+ind:o.align==='right'?W-2-w:Math.floor((W-w)/2);
+  if(i===0&&o.bala){const by=y+Math.floor(h/2)-2;g.fillStyle='#0c0712';g.fillRect(x-ind,by,5,5);g.fillStyle=o.bala;g.fillRect(x-ind+1,by+1,3,3)}
+  dib(g,l,x,y,{k,cmp,color:o.color});
+  if(o.tachado){g.fillStyle='#ff4f7a';g.fillRect(x-2,y+Math.floor(h/2),w+4,k)}})}
+/* iconos pequeños en pixel art */
+const ICOS={candado:{p:{X:'#0c0712',G:'#d7d0e6',Y:'#ffcc00',y:'#b07a00',K:'#0c0712'},m:['..XXXXX..','.XGGGGGX.','.XGXXXGX.','.XGX.XGX.','XXXXXXXXX','XYYYYYYYX','XYYYKYYYX','XYYYKYYYX','XyyyyyyyX','XXXXXXXXX']},
+ corazon:{p:{X:'#0c0712',R:'#ff4f7a',W:'#fff4df',r:'#c4285a'},m:['.XXX.XXX.','XRRRXRRRX','XRWRRRRRX','XRRRRRRRX','XrRRRRRrX','.XrRRRrX.','..XrRrX..','...XrX...','....X....']}};
+function icono(n){const c=document.createElement('canvas');c.className='ico';c.setAttribute('aria-hidden','true');c._i=n;return c}
+function pintaIco(c){const I=ICOS[c._i],m=I.m;c.width=m[0].length;c.height=m.length;c.style.width=m[0].length*S*2+'px';c.style.height=m.length*S*2+'px';
+ const g=c.getContext('2d');g.clearRect(0,0,c.width,c.height);m.forEach((r,y)=>[...r].forEach((ch,x)=>{if(I.p[ch]){g.fillStyle=I.p[ch];g.fillRect(x,y,1,1)}}))}
+function ponerEscala(){S=innerWidth>=720&&innerHeight>=620?3:2;document.documentElement.style.setProperty('--s',S+'px')}
+function pintarTodo(){document.querySelectorAll('.px').forEach(pintaPx);document.querySelectorAll('canvas.ico').forEach(pintaIco)}
+/* fondo de la página: puntos sueltos en morados oscuros (nada liso) */
+(function(){const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');let s=97;const r=()=>(s=s*16807%2147483647)/2147483647;
+ g.fillStyle='#10051e';g.fillRect(0,0,64,64);for(let y=0;y<64;y++)for(let x=0;x<64;x++){const v=r();if(v<.09){g.fillStyle='#1b0a30';g.fillRect(x,y,1,1)}else if(v<.115){g.fillStyle='#271040';g.fillRect(x,y,1,1)}else if(v<.118){g.fillStyle='#4a1a66';g.fillRect(x,y,1,1)}}
+ try{document.documentElement.style.setProperty('--fondo','url('+c.toDataURL()+')')}catch(_){}})();
+ponerEscala();
+let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{ponerEscala();pintarTodo()},120)});
+
+/* ---------- piezas de las pantallas ---------- */
+const C={ama:'#ffe24f',cre:'#fff4df',lil:'#e3c4ff',gris:'#b99bd0',ver:'#43d6a5',cia:'#79f7ff',ros:'#ff9ab0'};
+function boton(t,fn,o={}){const b=document.createElement('button');b.type='button';b.className='b'+(o.pri?' pri':'');b.setAttribute('aria-label',t);if(o.volver)b.dataset.volver='1';if(o.id)b.id=o.id;
+ b.appendChild(px(t,{cmp:true}));b.addEventListener('click',fn);return b}
+const volverJuego=t=>boton(t||'VOLVER AL JUEGO',()=>{location.href=jugar()},{volver:true});
+function caja(clase,ico,titulo,colorT,texto){const d=document.createElement('div');d.className='caja '+clase;const t=document.createElement('div');t.className='t';
+ t.append(px(titulo,{cmp:true,align:'left',color:colorT}),px(texto,{cmp:true,align:'left',color:C.cre}));d.append(icono(ico),t);return d}
+const pistaMando=()=>{const p=px('MANDO: ↑↓ ELEGIR · A ACEPTAR · B VOLVER',{cmp:true,color:C.gris,sep:true});p.classList.add('pista-mando');p.hidden=!hayPad;return p};
+function mostrar(...nodos){cerrarTeclado(true);$.replaceChildren(...nodos.filter(Boolean),pistaMando());pintarTodo();scrollTo(0,0)}
+const titulo=t=>px(t,{k:2,color:C.ama});
+const parrafo=(t,c)=>px(t,{cmp:true,color:c||C.cre});
+
 /* ---- regreso de Mercado Pago ---- */
 async function regreso(){const ref=q.get('external_reference')||q.get('ref')||'',pid=q.get('payment_id')||q.get('collection_id')||'';
- if(q.get('mp')==='error'||q.get('status')==='failure'){$.innerHTML='<h1>PAGO NO COMPLETADO</h1><p>No se hizo ningún cargo. Puedes intentarlo de nuevo.</p><a class="b" href="comprar.html">VOLVER A INTENTAR</a>';return}
- $.innerHTML='<h1>CONFIRMANDO TU PAGO…</h1><p id="s">Esto tarda unos segundos.</p>';
+ if(q.get('mp')==='error'||q.get('status')==='failure'){mostrar(titulo('PAGO NO COMPLETADO'),parrafo('No se hizo ningún cargo. Puedes intentarlo de nuevo.'),boton('VOLVER A INTENTAR',()=>{location.href='comprar.html'},{pri:true}),volverJuego());return}
+ mostrar(titulo('CONFIRMANDO TU PAGO...'),parrafo('Esto tarda unos segundos.'));
  for(let i=0;i<12;i++){const d=await api('mp_estado_invitado',{ref,payment_id:pid});
-  if(d.status!=='ok'){$.innerHTML='<h1>NO PUDIMOS CONFIRMAR</h1><p>'+esc(d.message||'Error')+'</p><p class="n">Si ya pagaste, tu código llegará a tu correo en unos minutos.</p>';return}
-  if(d.estado==='entregado'&&d.codigo){const cod=esc(d.codigo);
-   $.innerHTML='<h1>¡GRACIAS POR TU COMPRA!</h1><p>Tu código de activación:</p><div class="cod" id="cod">'+cod+'</div><button id="cp">COPIAR CÓDIGO</button><p class="n">También lo enviamos a '+esc(d.correo||'tu correo')+'. Guárdalo: sirve hasta en 3 dispositivos. En el juego: MENÚ → JUEGO COMPLETO → escribe el código.</p><a class="b s" href="'+esc(jugar())+'">IR AL JUEGO</a>';
-   document.getElementById('cp').onclick=async e=>{try{await navigator.clipboard.writeText(d.codigo);e.target.textContent='¡COPIADO!'}catch(_){const r=document.createRange();r.selectNodeContents(document.getElementById('cod'));getSelection().removeAllRanges();getSelection().addRange(r)}};return}
-  if(d.estado==='revisar'){$.innerHTML='<h1>PAGO EN REVISIÓN</h1><p>Recibimos tu pago, pero hay que revisarlo a mano. Te escribiremos al correo que usaste.</p>';return}
+  if(d.status!=='ok'){mostrar(titulo('NO PUDIMOS CONFIRMAR'),parrafo(d.message||'Error',C.ros),parrafo('Si ya pagaste, tu código llegará a tu correo en unos minutos.',C.gris),volverJuego());return}
+  if(d.estado==='entregado'&&d.codigo){
+   const box=document.createElement('div');box.className='cod';box.appendChild(px(d.codigo,{kAuto:true,color:C.ver}));
+   const sel=document.createElement('input');sel.readOnly=true;sel.value=d.codigo;sel.tabIndex=-1;sel.setAttribute('aria-label','Código de activación');box.appendChild(sel);
+   const msg=parrafo('',C.ver);msg.setAttribute('role','status');
+   const cp=boton('COPIAR CÓDIGO',async()=>{try{await navigator.clipboard.writeText(d.codigo);ponTexto(msg,'¡COPIADO!',C.ver)}catch(_){try{sel.focus({preventScroll:true});sel.select()}catch(__){}ponTexto(msg,'Código seleccionado: cópialo o anótalo tal como se ve.',C.ama)}},{pri:true});
+   mostrar(titulo('¡GRACIAS POR TU COMPRA!'),caja('apoyo','corazon','GRACIAS A TI',C.ama,'Koatl seguirá con sus aventuras. Tu apoyo hace posibles nuevos niveles, personajes e historias.'),
+    parrafo('Tu código de activación:',C.lil),box,cp,msg,
+    parrafo('También lo enviamos a '+(d.correo||'tu correo')+'. Guárdalo: sirve hasta en 3 aparatos. En el juego: TIENDA → ACTIVAR CÓDIGO.',C.gris),
+    volverJuego('IR AL JUEGO'));return}
+  if(d.estado==='revisar'){mostrar(titulo('PAGO EN REVISIÓN'),parrafo('Recibimos tu pago, pero hay que revisarlo a mano. Te escribiremos al correo que usaste.'),volverJuego());return}
   await new Promise(r=>setTimeout(r,4000))}
- $.innerHTML='<h1>PAGO PENDIENTE</h1><p>Mercado Pago aún no confirma tu pago (con efectivo o transferencia puede tardar). Cuando se acredite te llegará el código por correo.</p>'}
+ mostrar(titulo('PAGO PENDIENTE'),parrafo('Mercado Pago aún no confirma tu pago (con efectivo o transferencia puede tardar). Cuando se acredite te llegará el código por correo.'),volverJuego())}
+
 /* ---- pantalla de compra ---- */
-async function compra(){const d=await api('productos_digitales',{});
+let em=null;
+async function compra(){mostrar(titulo('CARGANDO...'));const d=await api('productos_digitales',{});
  const p=d.status==='ok'&&(d.productos||[]).find(x=>x.sku===SKU);
- if(!p||!d.mp){$.innerHTML='<h1>PRÓXIMAMENTE</h1><p>La venta en línea de Koatl el Defensor: Caos Urbano todavía no está abierta. Mientras tanto, prueba la demo.</p><a class="b s" href="'+esc(jugar())+'">JUGAR LA DEMO</a>';return}
+ if(!p||!d.mp){mostrar(titulo('PRÓXIMAMENTE'),parrafo('La venta en línea de Koatl el Defensor: Caos Urbano todavía no está abierta. Mientras tanto, prueba la demo.'),volverJuego('JUGAR LA DEMO'));return}
  const pre=p.preventa&&p.lanzamiento;
- $.innerHTML='<img class="l" src="assets/ui/logo.webp" alt="" onerror="this.remove()"><h1>CAOS URBANO</h1>'+(pre?'<div class="e">'+esc(p.etiqueta||'PREVENTA')+' −'+esc(p.preventa_pct)+'%</div>':'')+
- (pre&&p.precio_lista?'<div class="t">'+mxn(p.precio_lista)+'</div>':'')+'<div class="p">'+mxn(p.precio_mxn)+'</div>'+
- (pre?'<div style="color:#ffe24f;font-size:12px">Se desbloquea el '+esc(fecha(p.lanzamiento))+'</div>':'')+
- '<ul><li>Juego completo: todos los niveles y jefes</li><li>Un código por correo, hasta en 3 dispositivos</li><li>Respaldo de partida en la nube, gratis</li><li>Pago con Mercado Pago: tarjeta, efectivo o transferencia</li></ul>'+
- '<input id="em" type="email" inputmode="email" autocomplete="email" placeholder="tu correo (ahí llega tu código)" maxlength="120" aria-label="Correo"><div class="m" id="ms" role="status"></div><button id="go">PAGAR CON MERCADO PAGO</button><a class="b s" href="'+esc(jugar())+'">VOLVER AL JUEGO</a>'+
- '<p class="n">Codex Studio · Si ya tienes un código, escríbelo en el juego: MENÚ → JUEGO COMPLETO.</p>';
- const go=document.getElementById('go'),em=document.getElementById('em'),ms=document.getElementById('ms');
- go.onclick=async()=>{const c=em.value.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(c)){ms.className='m';ms.textContent='Escribe un correo válido.';return}
-  go.disabled=true;ms.className='m ok';ms.textContent='Preparando el pago…';
+ const logo=document.createElement('img');logo.className='l';logo.src='assets/ui/logo-titulo.webp';logo.alt='Koatl el Defensor: Caos Urbano';logo.onerror=()=>logo.remove();
+ const etq=pre?px((p.etiqueta||'PREVENTA')+' -'+p.preventa_pct+'%',{cmp:true,color:'#ffffff',fondo:'#e000aa'}):null;
+ em=document.createElement('input');em.className='campo';em.id='em';em.type='email';em.inputMode='email';em.autocomplete='email';em.placeholder='tu@correo.com';em.maxLength=120;em.setAttribute('aria-label','Tu correo: ahí llega tu código');
+ const ms=parrafo('',C.ros);ms.setAttribute('role','status');
+ const go=boton('PAGAR SEGURO CON MERCADO PAGO',async()=>{const c=em.value.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(c)){ponTexto(ms,'Escribe un correo válido.',C.ros);return}
+  go.disabled=true;ponTexto(ms,'Preparando tu pago seguro...',C.ver);
   const r=await api('mp_crear_invitado',{sku:SKU,correo:c,volver:location.origin+location.pathname});
-  if(r.status==='ok'&&r.url){location.href=r.url}else{go.disabled=false;ms.className='m';ms.textContent=r.message||'No se pudo iniciar el pago.'}}}
+  if(r.status==='ok'&&r.url){location.href=r.url}else{go.disabled=false;ponTexto(ms,r.message||'No se pudo iniciar el pago.',C.ros)}},{pri:true,id:'go'});
+ em.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();go.click()}});em.addEventListener('pointerdown',()=>{em.inputMode='email'});
+ mostrar(logo,titulo('JUEGO COMPLETO'),etq,
+  pre&&p.precio_lista?px(mxn(p.precio_lista),{color:C.gris,tachado:true}):null,
+  px(mxn(p.precio_mxn),{k:2,color:C.cia}),
+  pre?parrafo('Se desbloquea el '+fecha(p.lanzamiento)+'.',C.ama):null,
+  px('INCLUYE:',{cmp:true,align:'left',color:C.ama,sep:true}),
+  px('Todos los niveles y jefes de Caos Urbano.',{cmp:true,align:'left',color:C.lil,bala:C.ver}),
+  px('Un código para hasta 3 aparatos.',{cmp:true,align:'left',color:C.lil,bala:C.ver}),
+  px('Respaldo de partida en la nube, gratis.',{cmp:true,align:'left',color:C.lil,bala:C.ver}),
+  px('Pago único con tarjeta, efectivo o transferencia.',{cmp:true,align:'left',color:C.lil,bala:C.ver}),
+  caja('segura','candado','COMPRA SEGURA',C.ver,'Pagas en la página oficial de Mercado Pago. Este juego nunca ve ni guarda los datos de tu tarjeta. Si el pago no se completa, no se hace ningún cargo.'),
+  caja('apoyo','corazon','KOATL CUENTA CONTIGO',C.ama,'Gracias a tu compra, Koatl seguirá con sus aventuras: tu apoyo hace posibles nuevos niveles, personajes e historias.'),
+  px('ASÍ DE FÁCIL:',{cmp:true,align:'left',color:C.ama}),
+  px('1. Escribe tu correo.',{cmp:true,align:'left',color:C.cre}),
+  px('2. Paga en Mercado Pago.',{cmp:true,align:'left',color:C.cre}),
+  px('3. Tu código llega a tu correo. Escríbelo en el juego: TIENDA → ACTIVAR CÓDIGO.',{cmp:true,align:'left',color:C.cre}),
+  px('TU CORREO (AHÍ LLEGA TU CÓDIGO):',{cmp:true,align:'left',color:C.lil,sep:true}),em,ms,go,volverJuego(),
+  px('¿Ya tienes un código? Escríbelo en el juego: TIENDA → ACTIVAR CÓDIGO.',{cmp:true,color:C.gris,sep:true}),px('CODEX STUDIO',{cmp:true,color:C.gris}))}
+
+/* ---------- teclado en pantalla para escribir el correo con el mando ---------- */
+const osk=document.getElementById('osk');let tecOn=false,tecF=0,tecC=0,tecPrev=null;
+const FILAS=[['1','2','3','4','5','6','7','8','9','0'],['q','w','e','r','t','y','u','i','o','p'],['a','s','d','f','g','h','j','k','l','@'],['z','x','c','v','b','n','m','.','_','-'],
+ ['@gmail.com','@hotmail.com'],['@outlook.com','@yahoo.com'],['BORRAR','LISTO']];
+function teclaPulsar(v){if(!em)return;let s=em.value;if(v==='BORRAR')s=s.slice(0,-1);else if(v==='LISTO'){cerrarTeclado();const g=document.getElementById('go');if(g)g.focus();return}
+ else if(v[0]==='@'&&v.length>1)s=(s.includes('@')?s.slice(0,s.indexOf('@')):s)+v;else s+=v;em.value=s.slice(0,120);em.dispatchEvent(new Event('input'));ponTexto(tecPrev,em.value||' ',C.cre)}
+function abrirTeclado(){if(!em)return;tecOn=true;tecPrev=px(em.value||' ',{cmp:true,color:C.cre});osk.replaceChildren(px('ESCRIBE TU CORREO',{cmp:true,color:C.ama}),tecPrev);
+ FILAS.forEach((f,i)=>{const r=document.createElement('div');r.className='fila';f.forEach((v,j)=>{const b=boton(v==='BORRAR'?'BORRAR (X)':v==='LISTO'?'LISTO':v,()=>{tecF=i;tecC=j;teclaPulsar(v);marcaTecla()},{pri:v==='LISTO'});b.tabIndex=-1;b._f=i;b._c=j;r.appendChild(b)});osk.appendChild(r)});
+ osk.hidden=false;document.body.classList.add('con-teclado');tecF=1;tecC=0;pintarTodo();marcaTecla();try{em.scrollIntoView({block:'center'})}catch(_){}}
+function cerrarTeclado(silencio){if(!tecOn)return;tecOn=false;osk.hidden=true;osk.replaceChildren();document.body.classList.remove('con-teclado');if(!silencio&&em&&em.isConnected){try{em.focus({preventScroll:true})}catch(_){}}}
+const teclas=()=>[...osk.querySelectorAll('.b')];
+function marcaTecla(){for(const b of teclas())b.classList.toggle('foco',b._f===tecF&&b._c===tecC)}
+function moverTecla(d){const T=teclas(),act=T.find(b=>b._f===tecF&&b._c===tecC);
+ if(d==='left'||d==='right'){const n=FILAS[tecF].length;tecC=(tecC+(d==='left'?n-1:1))%n}
+ else{const cx=act?act.getBoundingClientRect().left+act.offsetWidth/2:0;tecF=(tecF+(d==='up'?FILAS.length-1:1))%FILAS.length;
+  let best=0,bd=1e9;T.filter(b=>b._f===tecF).forEach(b=>{const x=b.getBoundingClientRect().left+b.offsetWidth/2,dd=Math.abs(x-cx);if(dd<bd){bd=dd;best=b._c}});tecC=best}
+ marcaTecla()}
+
+/* ---------- mando: cruceta o palanca para elegir, A acepta, B vuelve (en el teclado: X borra, START = listo) ---------- */
+let hayPad=false,pPrev=[],repDir=null,repT=0;
+const focos=()=>[...$.querySelectorAll('button:not([disabled]),input.campo')].filter(e=>e.offsetParent!==null);
+function moverFoco(d){const f=focos();if(!f.length)return;let i=f.indexOf(document.activeElement);i=i<0?(d>0?0:f.length-1):(i+d+f.length)%f.length;
+ /* con el mando el campo del correo no abre el teclado del celular: se usa el teclado en pantalla (A) */if(f[i]===em)em.inputMode='none';
+ try{f[i].focus({preventScroll:true});f[i].scrollIntoView({block:'nearest'})}catch(_){}}
+function navegar(d){if(tecOn)moverTecla(d);else moverFoco(d==='up'||d==='left'?-1:1)}
+function aceptar(){if(tecOn){const b=teclas().find(b=>b._f===tecF&&b._c===tecC);if(b)b.click();return}
+ const a=document.activeElement;if(em&&a===em){abrirTeclado();return}
+ if(a&&a.tagName==='BUTTON'&&$.contains(a)&&!a.disabled){a.click();return}moverFoco(1)}
+function atras(){if(tecOn){cerrarTeclado();return}const v=$.querySelector('[data-volver]');if(v)v.click()}
+function verPista(){document.querySelectorAll('.pista-mando').forEach(e=>{const antes=e.hidden;e.hidden=!hayPad;if(antes&&!e.hidden)pintaPx(e)})}
+function tickPad(){let ps=[];try{ps=[...(navigator.getGamepads?.()||[])].filter(p=>p&&p.connected!==false)}catch(_){}
+ const on=ps.length>0;if(on!==hayPad){hayPad=on;verPista()}if(!on){pPrev=[];repDir=null;return}
+ const p=ps[0],now=performance.now(),b=p.buttons.map(x=>!!x.pressed),ax=p.axes||[],nuevo=i=>b[i]&&!pPrev[i];
+ const d=b[12]||ax[1]<-.55?'up':b[13]||ax[1]>.55?'down':b[14]||ax[0]<-.55?'left':b[15]||ax[0]>.55?'right':null;
+ if(pPrev.length){if(d){if(d!==repDir){repDir=d;repT=now+380;navegar(d)}else if(now>=repT){repT=now+130;navegar(d)}}else repDir=null;
+  if(nuevo(0))aceptar();else if(nuevo(1))atras();else if(nuevo(2)&&tecOn){teclaPulsar('BORRAR')}else if(nuevo(9)&&tecOn)teclaPulsar('LISTO')}
+ pPrev=b}
+if(navigator.getGamepads)setInterval(tickPad,50);
+
 (q.get('external_reference')||q.get('payment_id')||q.get('mp'))?regreso():compra();
 </script></body></html>
