@@ -1,0 +1,95 @@
+KOATL EL DEFENSOR: CAOS URBANO · R207 (base R206)
+Fecha: 14 dic 2026
+
+El juego se ve y se juega igual que R206, pero en cada cuadro le pide al navegador muchos menos dibujos.
+Además OPCIONES empieza en volumen 10 y el menú principal dice R207.
+
+ARCHIVOS
+- Cambian: index.html, sw.js y este LEEME.
+- No hay imágenes ni sonidos nuevos; manifest.webmanifest no cambia.
+
+1) DIBUJOS AGRUPADOS EN LOS 12 NIVELES
+- Muchos elementos se dibujaban como cientos de rectángulos sueltos, uno por orden. Ahora los rectángulos seguidos del
+  mismo color se juntan en una sola orden (lote) y se pintan de una vez.
+- Dónde: flamas, orilla y pasto del Lago, terreno y cerca de la Carretera, banqueta del parque, estrellas del Teatro,
+  escaleras, cubiertas, plataformas y cadenas de La Fábrica, barra de vida y orbes del HUD, flechas de los reos, gemas
+  y partículas.
+- Los rectángulos que llevan la textura pixelada (R200) se siguen pintando uno por uno para que la textura no cambie.
+- Un lote solo junta piezas que no se enciman con otro color de por medio, así que el orden de pintado queda igual.
+- Textos del HUD que se repiten (letreros, nombres): se arma una imagen de todo el texto la segunda vez que aparece y
+  desde ahí se dibuja de una sola vez. Los números que cambian a cada rato se siguen dibujando letra por letra.
+  Guarda 600 textos como máximo y luego vacía la memoria.
+- En modo cómic y en un lienzo de otro tamaño los lotes se apagan solos y todo se dibuja como antes.
+
+Órdenes de dibujo por cuadro (promedio, Koatl recorriendo el nivel):
+  Nivel           R198   R206   R207
+  Centro           183    219    128
+  Penal            362    433    346
+  Azoteas          171    196     99
+  Carranza         254    253    151
+  Alcantarillas    827    874    294
+  Túneles         1374   1412    328
+  Ríos             475    517    202
+  Tangamanga       249    250     96
+  Lago             708    762    445
+  Teatro           322    319    125
+  Carretera        365    365    121
+  Fábrica          383    383    100
+- Ahora todos los niveles piden menos dibujos que R198.
+- Los píxeles pintados no cambian contra R206. Siguen más altos que R198 en Centro, Azoteas, Lago, Ríos,
+  Alcantarillas y Túneles por el cielo de R201 y la neblina de R199; el Penal pinta menos que en R198.
+
+2) VOLUMEN INICIAL 10
+- Si nunca se guardó nada, OPCIONES mostraba 8 pero el juego sonaba a 10. Ahora OPCIONES también empieza en 10
+  (música y efectos). Quien ya guardó su volumen lo conserva.
+
+3) VERSIÓN EN EL MENÚ
+- La etiqueta dice R207.
+
+REVISIÓN DE PIXELFX (R199)
+- De los efectos de pixelfx solo pesa la neblina: 9 a 12 % de los píxeles en Penal, Alcantarillas, Túneles, Ríos y Lago.
+- Los demás (fuego, chispas, gotas, polvo, explosión, chapuzón, rayos, luciérnagas) casi no cuentan y tienen tope
+  (16 a la vez).
+
+FALLOS REVISADOS
+- Corregido: volumen inicial de OPCIONES (punto 2).
+- Riesgo conocido, sin tocar: el juego carga todas las imágenes de todos los niveles, unos 109 MB ya decodificadas
+  (97 MB en R198; los efectos de R199 suman 12). En celulares con poca memoria podría ser un problema. Cargarlas por nivel
+  es un cambio grande que podría romper cosas, así que queda para cuando tú lo decidas.
+- Sin fallo: un solo ciclo de dibujo; ninguna lectura de lienzo por cuadro en modo normal; la consulta de mando en el
+  menú (10 veces por segundo) y la revisión de actualización cada 30 minutos son a propósito; los ganchos del modo cómic
+  se quedan quietos al volver a normal.
+
+PRUEBAS (solo lo que se tocó)
+- Los scripts de index.html y del juego pasan la revisión de sintaxis (también los del HTML único).
+- Modo normal, 12 niveles, 40 cuadros con la cámara del juego: 0 píxeles distintos contra R206.
+- Modo cómic y Game Boy en Centro, Penal, Túneles y Fábrica: 0 píxeles distintos contra R206.
+- Menú: la etiqueta es R207 y OPCIONES lee 10 si no hay nada guardado.
+- Muestras: caos-urbano-R207-muestras (8 niveles, R206 y R207 lado a lado).
+
+LO QUE NO SE PUDO MEDIR AQUÍ
+- FPS en un navegador real. Sin navegador el juego cuesta poco por cuadro, así que si tu PC sigue en 16-22 FPS con
+  MS bajos en el medidor, la causa está en el navegador o la tarjeta gráfica (revisa la aceleración por hardware).
+
+PARA NIVELES NUEVOS
+- Muchos rectángulos pequeños: envolverlos en lt207ini(); ... rl207(x,y,w,h,color) ... lt207fin();
+- Marcar con fjMarca205 los lienzos fijos y nunca leer con getImageData un lienzo que se dibuja.
+- Toda superficie hecha con código lleva la textura pixelada (paso obligatorio).
+
+PENDIENTE DE TI
+- FPS y MS en el Centro con el medidor, navegador y si cambia con la aceleración por hardware.
+- Si quieres la neblina en 2 capas.
+- Si el modo visual será un desbloqueable de la TIENDA.
+- Demo: sigue en 2 niveles (DEMO_NIVELES=2); dime si abre 2 o 3.
+
+HISTORIAL
+- R206: caja de MS bajo los FPS; versión del menú corregida.
+- R205: lienzos fijos (cielo, nubes, texturas, halos, viñeta, neblina, letras, lago, parque, cloaca como copias de imagen); ningún lienzo dibujado se vuelve a leer; botón ✥ oculto en PC con MANDOS TÁCTILES NO.
+- R204: cómic "Centro A"; cielo y humo solo arriba del horizonte; azotea del Penal sin relleno doble; neblina por franjas; fila MANDOS TÁCTILES en OPCIONES (PC).
+- R203: MODO VISUAL normal/cómic/Game Boy (paleta B); cómic con más definición; medidor de FPS.
+- R202: Modo Cómic "tonos de tinta" con onomatopeyas blancas; pausa con AJUSTES y PUNTO DE CONTROL.
+- R201: cielo propio con humo en Centro y Azoteas; gotas de las Alcantarillas desde el techo; menú táctil en PC solo con toque; aviso F11 en OPCIONES.
+- R200: textura pixelada del Penal y La Fábrica en todo lo que los demás niveles pintaban liso con código.
+- R199: Dr. Sitho en el Penal con haz turquesa; efectos de pixelfx.
+- R198: Carranza en celular por trozos; uppercut, embestida y Onda Magenta comprables; tambos del Penal más oscuros.
+- R191-R197: Penal como nivel 2, salida del penal, música de Yair, sprites del C-427 y del C-509, controles en PC, ventana del código y compra.
