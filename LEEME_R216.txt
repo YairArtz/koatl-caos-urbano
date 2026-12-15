@@ -1,0 +1,73 @@
+KOATL CAOS URBANO · R216 (base R215)
+=====================================
+
+QUÉ CAMBIA
+1. Nivel 13 nuevo: CUARTEL OCULTO DE LA GARDUÑA (va al final, oculto bajo La Fábrica; la escena que lo explica vendrá
+   después). Recorrido NO lineal (rediseño aprobado por Yair el 15 de diciembre, tras rechazar la primera versión lineal):
+   - Claustro central alto que une todo el cuartel, con un elevador en medio.
+     Ala oeste: biblioteca de 3 pisos, campanario y galería alta (SELLO 1).
+     Ala este: refectorio, cisterna inundada, laboratorio de 2 pisos, sala de descanso (tienda) y armería (SELLO 2);
+     de ahí un elevador sube a la capilla de las runas (SELLO 3, en una isla sobre la fosa).
+   - 3 SELLOS DE LA GARDUÑA, uno al fondo de cada ala. Se marcan en el HUD (arriba a la derecha). La GRAN PUERTA del
+     claustro pide los 3 ("LA GRAN PUERTA PIDE 3 SELLOS · n/3") y se abre sola al llegar con ellos (+1000).
+     Detrás: la torre y, arriba, el salón del trono (de oeste a este; la salida queda en el borde este).
+   - Atajos de un solo sentido: 3 muros con el emblema que solo ceden golpeados desde el lado de la galería
+     ("ESTE MURO SOLO CEDE DEL OTRO LADO"); al abrirlos se vuelve rápido al claustro.
+   - Secretos: un librero falso lleva a la cámara de reliquias y una pared con grietas del campanario al osario;
+     los dos tienen cofre.
+   - Agua: la cisterna se nada (mismo nado de Ríos Subterráneos), con agua violeta, reflejos y burbujas.
+   - Palancas (4) que mueven elevadores de cadenas; 2 elevadores más son automáticos.
+   - Trampas mágicas: campanas que caen en el campanario al pasar debajo (daño 1, vuelven a colgarse), 2 plataformas
+     fantasma que desaparecen y parpadean antes, e incensario en péndulo que sirve de plataforma.
+   - 18 enemigos (monjes, espectros y Cyber Reos hechizados), 6 cofres, 2 vidas, 11 puntos de control.
+   - Todo el escenario está hecho con código y en caché, con la textura pixelada obligatoria (tramado Bayer 4x4, ruido
+     fijo, paleta corta), también el agua, el horno, las campanas, los sellos y los muros nuevos. Arcada con plano
+     lejano (parallax a 0.55) que se ve por cada arco.
+   - Emblema de La Garduña (trazo de Yair) en estandartes, banderines del fondo, copete del retrato, muros y tapiz.
+     Siempre cabe dentro de la orla de cada banderín.
+   - Muebles recortados de la referencia de Yair (assets/sprites/cuartel-props-r216.webp). Ningún mueble queda sobre una
+     fosa. Candiles, antorchas y candelabros de pie de 3 velas.
+   - Salón del trono: pared sólida detrás del retrato (tapiz rojo con rombos y el emblema), retrato de Mexía
+     (assets/sprites/cuartel-retrato-r216.webp) con marco, copete, cortinajes, altar, candelabros y alfombra.
+   - Diálogo frente al retrato, con las palabras de Yair: Koatl reconoce a Mexía, una voz "???" responde
+     "El Legado de la Garduña es perpetuo" y Koatl pregunta "¿Quién habla?...".
+   - Jefe: el lugar queda listo para el Monje de alto rango que Yair está diseñando. Mientras tanto, al final del nivel
+     sale el aviso de CONTINUARÁ.
+   - Miniatura del nivel en el selector y nombre corto CUARTEL GARDUÑA.
+   - Chispas de golpe y salpicaduras en morado de la zona.
+2. Enemigo nuevo: CYBER HECHIZADO (assets/sprites/cyber-hechizado-r216.webp, solo se carga en el Cuartel).
+   Cyber amarillo con jumper morado y la cabeza que mandó Yair (mandíbula recortada para que el hombro quede al frente),
+   1.35 veces más grande. Más fuerte que el azul y el rojo: 26 de vida, golpe de 3 que no se interrumpe, orbe de la
+   Garduña (2) a media distancia y humo con el que reaparece a la espalda de Koatl. Aura de chispas moradas.
+3. Julián: caminata corregida (4 cuadros, cada 9 px). assets/sprites/julian-r217.webp sustituye a julian-r216.webp.
+4. Versión del menú: R216.
+
+RENDIMIENTO (medido en CLÁSICO con el arnés propio, rejilla de cámaras por todo el nivel)
+- Llamadas de dibujo por cuadro (promedio / máximo):
+    Cuartel (13)      drawImage 140 / 212   fillRect 239 / 444   área pintada 5.8 / 8.3 pantallas
+    (primera versión lineal, ya descartada: 148 / 190, 210 / 334, 5.6 / 8.0)
+    Túneles (6)       drawImage 146 / 238   fillRect 342 / 451   área pintada 7.6 / 8.4
+    Penal (2)         drawImage 203 / 316   fillRect 298 / 864   área pintada 4.5 / 5.9
+    Carretera (11)    drawImage 136 / 160   fillRect  77 / 124   área pintada 10.5 / 10.9
+    Fábrica (12)      drawImage  46 /  82   fillRect  83 / 277   área pintada 8.7 / 11.8
+- Las cadenas de los elevadores se dibujaban con ~800 rectángulos por cuadro; ahora son un relleno con patrón en caché
+  por lado, recortado a la pantalla.
+- Llamas de candiles, antorchas y candelabros se pintan en lote (lt207): menos rellenos sueltos en CLÁSICO.
+- Todo lo fino (arcos, estandartes, libreros, candelabros, tapiz, plano lejano, emblema) se pinta una vez y se reusa.
+- Nunca se lee el lienzo del juego. El dibujo WebGL y su respaldo CLÁSICO no cambian.
+
+PRUEBAS HECHAS (CLÁSICO, cámara del juego)
+- Mecánicas: atajo no cede desde el claustro y sí desde la galería; gran puerta inmune hasta tener los 3 sellos y se
+  abre con ellos; campana cae y quita 1 de vida; plataforma fantasma se oculta; incensario se mueve; nado en la
+  cisterna; palanca mueve su elevador.
+- Capturas de cada cuarto, escalinata, trono, diálogo y Cyber hechizado en caos-urbano-R216-muestras.
+- Mapa general del nivel: cuartel_v2_mapa_general.png (y cuartel_v2_mapa_grande.png, cuartel_v2_capturas_1/2/3.png).
+- Sintaxis de los scripts del juego.
+- WEBGL no se puede capturar aquí: revisar el nivel en PC y celular, en normal, cómic, RETRO BOY y 8 BITS.
+
+ARCHIVOS QUE CAMBIAN (R215 → R216)
+- index.html
+- sw.js (VERSION y HUELLAS nuevas; la actualización ligera de R210 sigue igual)
+- assets/sprites/cuartel-props-r216.webp, cuartel-retrato-r216.webp, cyber-hechizado-r216.webp, julian-r217.webp
+- LEEME_R216.txt
+- Se quita: assets/sprites/julian-r216.webp
