@@ -1,0 +1,75 @@
+KOATL EL DEFENSOR: CAOS URBANO · R213 (base R212)
+Fecha: 15 dic 2026
+
+R213 trae al Monje de la Garduña, un enemigo mediano nuevo del subsuelo, con su escena de primera aparición. También
+simplifica el modo 8 BITS, acorta la espera al entrar a Carranza y corrige los nombres del selector de niveles. El menú
+principal dice R213.
+
+ARCHIVOS
+- Cambian: index.html (juego y menú), sw.js (versión, huellas y un archivo nuevo en la lista) y este LEEME.
+- Nuevo: assets/sprites/monje-r213.webp (409 KB, atlas del monje con sus efectos).
+- manifest.webmanifest no cambia. De R212 a R213 se bajan solo index.html y monje-r213.webp.
+
+1) MONJE DE LA GARDUÑA (arte de la hoja de Yair)
+- Tiene la misma vida que el espectro morado (7) y da los mismos puntos.
+- Pelea de lejos y no se deja alcanzar:
+    ORBE     carga una esfera oscura en la mano y la lanza (lejos, 1 corazón).
+    RAYO     carga 1.3 s con aviso amarillo y rojo y suelta un rayo corto (media distancia, 2 corazones).
+             Si lo golpeas mientras carga, se aturde y pierde el rayo.
+    CONJURO  estallido corto en la mano cuando lo tienes encima y no puede huir (1 corazón).
+    HUMO     si te le pegas, se esfuma en humo morado y reaparece unos pasos atrás, dentro de su tramo de piso.
+             Mientras está en el humo no recibe golpes.
+    SELLO    pone un escudo morado a un espectro cercano. El escudo aguanta un golpe o 12 segundos.
+- Muere deshaciéndose en ceniza morada.
+- Sprites: 41 cuadros recortados de la hoja (quieto, caminar, orbe, daño, conjuro, rayo, sello), con el alto de Koatl,
+  contorno negro de 1 px y sin el texto del título. Se dibujan a la mitad, como el espectro.
+- Efectos en píxel con tramado Bayer 4x4 y pocos colores, horneados en el mismo atlas: humo (6 cuadros), orbe (3),
+  escudo (4). Al jugar solo se dibujan imágenes, sin cálculos por cuadro.
+- DÓNDE SALE
+    Alcantarillas (nivel 5): 3 juntos en el piso de la entrada (en lugar del tirador), y 2 más en lugar de 2 espectros.
+    Túneles Perdidos (nivel 6): 5, en lugar de 5 espectros.
+    Ríos Subterráneos (nivel 7): 4, en lugar de 4 espectros.
+- PRIMERA APARICIÓN (Alcantarillas): los 3 esperan quietos y juntos. Cuando Koatl llega a su piso y no hay otro enemigo cerca,
+  la cámara junta a Koatl y al grupo arriba del recuadro, y Koatl dice:
+    "¡No puede ser...! Parecen acólitos de... ¡La Garduña!"
+    "Los vi en los Túneles Perdidos. Creí que la secta había desaparecido hace siglos."
+    "Si siguen activos... ¿qué estarán planeando ahora?"
+  Usa el mismo recuadro de los diálogos del Penal. Pasa una vez por cada entrada al nivel. Si los golpeas antes de hablar,
+  no hay diálogo y pelean.
+
+2) 8 BITS MÁS SIMPLE (variante A, tramado suave, la que eligió Yair)
+- Los fondos con ruido o degradado ya no se llenan de puntos: el tramado es más suave y cambia menos de color. Los colores
+  siguen siendo los del NES. Igual en la tarjeta y en el respaldo por CPU.
+
+3) CARRANZA CARGA ANTES
+- Tardaba más que los otros niveles porque sus imágenes (las torres) solo se cargaban hasta que confirmabas la entrada.
+  Ahora se cargan en la pantalla previa, mientras lees. En celular, las torres también se parten ahí en trozos.
+
+4) SELECTOR DE NIVELES
+- Nombres cortos: 3 AZOTEAS DEL CENTRO, 6 TÚNELES PERDIDOS, 9 EL LAGO, 10 TEATRO DE LA CIUDAD.
+- Si un nombre llega al punto verde de "aquí vas", el punto pasa a una franja verde a la izquierda del renglón. Todos los
+  textos quedan dentro de su recuadro.
+
+PRUEBAS HECHAS (sin navegador: el juego en Node con WebGL de software, misma cámara del juego)
+- Monje: IA en juego libre (orbe, rayo, conjuro, humo y sello aparecen), diálogo, muerte en ceniza.
+- Monje con WEBGL contra CLÁSICO: menos de 0.3 % de píxeles distintos (redondeos). Sin errores en CÓMIC y 8 BITS.
+- Modo normal, R213 contra R212, niveles 1, 3, 9 y 12: 0 píxeles distintos con CLÁSICO; niveles 1 y 12 también con WEBGL.
+- 8 BITS: tarjeta contra CPU, 0.5 % de píxeles distintos.
+- Carranza: la zona se carga en la pantalla previa (104 trozos de torre), no en la de "próximamente" ni en el nivel 1.
+- Selector con los 12 nombres, el elegido y el actual.
+- Sintaxis de todos los scripts del juego y del menú.
+- Capturas en caos-urbano-R213-muestras-monje y caos-urbano-R213-muestras-selector.
+
+LO QUE NO SE PUDO PROBAR AQUÍ
+- Los FPS reales en el celular con varios monjes en pantalla. Prueba las Alcantarillas con el medidor.
+- El fondo negro de la pantalla previa a los Túneles Perdidos sigue pendiente: no apareció aquí y falta tu captura.
+
+PARA LAS PRÓXIMAS REVISIONES
+- Armar la PWA con armar_pwa_r213.py (agrega monje-r213.webp y calcula versión y huellas del sw.js).
+- Poner monjes en un nivel: tipo "monje" en enemigos [x,"monje",y,lo,hi]. Para una escena de grupo, "mjGrupo":[x0,x1,y].
+- Nivel nuevo: no leer con getImageData el lienzo del juego. Cambiar la etiqueta v1 del menú en cada revisión.
+
+HISTORIAL RECIENTE
+- R208 lienzo nuevo automático · R209 dibujo WebGL con respaldo CLÁSICO · R210 actualización ligera de la PWA · R211 cómic y
+  Game Boy con WebGL · R212 luces en Carretera y Fábrica, 8 BITS, RETRO BOY y salida de la pausa al selector · R213 Monje de
+  la Garduña, 8 BITS más simple, Carranza carga antes y nombres del selector.
