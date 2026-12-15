@@ -1,0 +1,52 @@
+KOATL EL DEFENSOR: CAOS URBANO · R211 (base R210)
+Fecha: 15 dic 2026
+
+R211 hace que los modos visuales CÓMIC y GAME BOY también dibujen con WebGL. En R209 y R210 esos dos modos volvían al dibujo
+clásico y en el celular quedaban en unos 3 FPS. El modo normal no cambia: es el mismo de R210. El menú principal dice R211.
+
+POR QUÉ
+- El filtro del cómic y el del Game Boy necesitaban el cuadro ya dibujado en el lienzo 2D, y la capa WebGL de R209 no lo dejaba
+  ahí. Por eso, al elegir esos modos el juego se quedaba con el dibujo clásico, que es el que en Android pinta por procesador.
+- Ahora el cuadro se dibuja con WebGL en una capa fuera de pantalla y los dos filtros (los mismos sombreadores de R202-R204)
+  la leen directo en la tarjeta de video. Nada de la imagen pasa por el procesador.
+
+ARCHIVOS
+- Cambian: index.html (juego y etiqueta R211), sw.js (solo la versión y las huellas, para la actualización ligera) y este LEEME.
+- No hay imágenes ni sonidos nuevos; manifest.webmanifest no cambia. De R210 a R211 se baja solo index.html.
+
+1) CÓMO DIBUJA AHORA (gl209.js dentro del juego)
+- En cómic y Game Boy, la capa WebGL dibuja el cuadro en una imagen fuera de pantalla del mismo tamaño que el lienzo.
+- La máscara de figuras del cómic (lo que lleva contorno y tinta) se dibuja con WebGL en otra imagen de 2x la resolución base,
+  con su propia cola de dibujo, sin cortar los lotes del cuadro.
+- Para medir la luz de la escena (cada 8 o 30 cuadros, como antes) se reduce la capa a 160x90 dentro de la tarjeta y se lee
+  esa imagen chica, con la misma regla de muestreo del clásico.
+- Después el filtro del cómic o del Game Boy pinta en pantalla, y lo que el juego dibuja encima (HUD, medidor, efectos de
+  después) se dibuja directo en pantalla como siempre.
+
+2) RESPALDO
+- Si la capa no se puede crear, si leer la imagen chica falla, si el filtro falla o si se pierde WebGL, el juego vuelve solo al
+  dibujo CLÁSICO con el filtro de siempre, y el medidor marca CLASICO. Probado simulando: capa incompleta, lectura fallida en
+  cómic y lectura fallida en Game Boy.
+- La fila DIBUJO WEBGL/CLÁSICO de OPCIONES y AJUSTES sigue igual: con CLÁSICO los tres modos dibujan como en R210.
+
+PRUEBAS HECHAS (sin navegador: el juego en Node con WebGL de software, los 12 niveles, misma cámara del juego)
+- Modo normal R211 contra R210 con WebGL: 0 píxeles distintos en los 12 niveles.
+- Cómic y Game Boy con WebGL contra el clásico, con la misma medición de luz: solo cambian píxeles sueltos a un tono vecino.
+  En el nivel 11 el tramado de las nubes sale un poco más claro (redondeos mínimos del WebGL que ya había en R209, en zonas
+  tramadas). En el nivel 5 las pocas diferencias grandes son de sprites de enemigos y ya existían en R209 en modo normal.
+- La medición de luz con WebGL da los mismos valores que la regla del clásico.
+- Revisión de sintaxis de todos los scripts del juego.
+- Capturas en la carpeta caos-urbano-R211-muestras (clásico a la izquierda, WebGL a la derecha).
+
+LO QUE NO SE PUDO PROBAR AQUÍ
+- Los FPS reales. Al subir R211, prueba en el celular el Centro en CÓMIC y en GAME BOY con el medidor: debe marcar WEBGL.
+
+PARA LAS PRÓXIMAS REVISIONES
+- Armar la PWA con armar_pwa_r211.py (calcula versión y huellas del sw.js).
+- Nivel nuevo: no leer con getImageData el lienzo del juego (ni en cómic ni en Game Boy).
+- Cambiar la etiqueta v1 del menú en cada revisión.
+
+HISTORIAL RECIENTE
+- R206 caja MS y versión del menú · R207 lotes de dibujo y textos del HUD como imagen · R208 lienzo nuevo automático y
+  CHROME MS · R209 dibujo WebGL con respaldo CLÁSICO y fila DIBUJO · R210 actualización ligera de la PWA ·
+  R211 cómic y Game Boy con WebGL.
