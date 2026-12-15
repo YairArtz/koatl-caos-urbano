@@ -1,0 +1,39 @@
+KOATL CAOS URBANO · R214 (base R213)
+=====================================
+
+QUÉ CAMBIA
+1. Koatl, movimientos nuevos con su hoja "Nuevos movimientos" (atlas assets/sprites/koatl-patadas-r214.webp, hoja 16):
+   - Combo base igual que R213 (4 golpes). Con la mejora nueva del Doctor "PATADAS DE KOATL" (150 monedas, rama patadak)
+     el combo sube a 5: jab, directo, tajo, patada alta y patada con chispa.
+   - Abajo + golpe en el piso: barrido que derriba a los enemigos chicos.
+   - Golpe justo después del dash: patada voladora.
+   - Dash también en el aire (uno por salto), sirve para ganar velocidad y alcanzar plataformas lejanas.
+   - En el aire: patada; el remate aéreo (abajo + golpe) usa sus 2 golpes hacia abajo.
+2. Monje de la Garduña: vida 10 (antes 7). Al noquearlo suena como humano (antes como espectro).
+   En 8 BITS se ve en morados claros. Sus avisos de ataque siguen con el susurro de espectro (sin tocar).
+3. 8 BITS:
+   - Espectros: el básico en morados (como el monje) y el azul en azules; el rostro encendido y los ojos quedan como en el arte.
+     Las copias recoloreadas salen del atlas al cargar, nunca del lienzo del juego.
+   - Carretera 57 de noche y oscuridad del Subsuelo: el velo oscuro va detrás de los personajes (ya no se pierden).
+   - Túnel (Subsuelo) estilo "roca cálida": cada textura del túnel pasa UNA vez a colores planos de la paleta NES
+     (roca naranja y café con contorno negro, fondo azul verdoso oscuro); sin capas oscuras, sin tinte de sala ni neblina.
+     Funciona igual en WEBGL y CLÁSICO porque son las texturas, no el filtro.
+4. RETRO BOY y 8 BITS: en el agua (Ríos subterráneos y Lago) el tinte del agua va detrás de los personajes;
+   la superficie, cascadas y burbujas siguen encima. Normal y cómic igual que R213.
+5. Pantalla previa al nivel del túnel: el muro salía negro en WEBGL modo normal. Causa: la copia de la imagen para la
+   mezcla "overlay" iba a una textura RGBA desde un lienzo RGB (la tarjeta la rechaza y quedaba en ceros).
+   Ahora la textura es RGB. Por confirmar en WEBGL en su equipo (aquí solo se puede probar CLÁSICO).
+6. Versión del menú: R214.
+
+PRUEBAS HECHAS (CLÁSICO, cámara del juego)
+- Modo normal idéntico a R213 (0 diferencias de píxel) en Centro, Penal, Alcantarillas, Túneles, Ríos y Carretera 57.
+- Agua: normal y cómic idénticos a R213.
+- Combo sin la mejora: mismas poses y mismo estado que R213 cuadro por cuadro.
+- Sintaxis de los 11 scripts del juego y del menú.
+- WEBGL no se puede capturar aquí: revisar en PC y celular la pantalla previa del túnel, el túnel en 8 BITS y el agua.
+
+ARCHIVOS QUE CAMBIAN (R213 → R214)
+- index.html
+- sw.js (VERSION y HUELLAS nuevas; la actualización ligera de R210 sigue igual)
+- assets/sprites/koatl-patadas-r214.webp (nuevo)
+- LEEME_R214.txt
