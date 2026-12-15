@@ -1,0 +1,48 @@
+KOATL CAOS URBANO · R215 (base R214)
+=====================================
+
+QUÉ CAMBIA
+1. Efectos de enemigos, subjefes y jefes rehechos con pixelfx (MIT), horneados en tiras webp -r215 y en caché.
+   Ya no salen píxeles sueltos, bloques de un color ni rectángulos. Cada efecto toma el color de su zona o del enemigo.
+   - Lumbravo: torres de fuego (grieta + columna), sismo, olas, bolas de fuego, brasas, humo, piso en llamas y efecto
+     donde pisa. Pisa 2 px más abajo (ya no parece flotar).
+   - Reos: aviso "!", bala, onda morada, onda eléctrica, bomba y su marca.
+   - C-427 (lanzallamas, ondas, humo, fogón), A-078 (ondas y corchetes), Nahual (aura, tajos, garra, anillo de puntos),
+     Cyber Reo (barra, tope, líneas, haz, carga, cañón, explosión, anillos), espectros (resplandor tramado, "!" y estocada),
+     Cyber negro chico y monje de la Garduña ("!" nuevo).
+   - Partículas de chispa y polvo de los enemigos con pixelfx. Koatl conserva sus chispas de antes.
+   - Si una tira no cargó todavía, se dibuja el efecto viejo (nunca queda un hueco).
+2. Lumbravo: las flamas de hombros, cabeza y brazos ya no tienen píxeles negros
+   (assets/sprites/lumbravo-limpio-r215.webp sustituye a lumbravo-r62.webp, que se quita de la PWA).
+3. Julián: caminata y golpes básicos con los sprites mejorados (pose de reposo sin tocar).
+   El archivo se llama julian-r216.webp porque así venía su paquete; es parte de R215.
+4. Carranza: la barra de carga espera a que la pantalla previa esté completa antes de mostrarla.
+5. Combo de Koatl con "Patadas de Koatl": la patada alta quita 1 (antes 1.5); el combo completo quita 6.5.
+6. Mejora nueva del Doctor: DESVÍO DE PROYECTILES (250 monedas, requisito 3, rama desvio, icono nuevo).
+   Golpe justo a tiempo (final del golpe) regresa balas de los reos, esferas de los espectros, orbes de los monjes y
+   bolas de fuego de Lumbravo hacia quien las lanzó; en el camino dañan enemigos. No regresa rayos, ondas ni lanzallamas.
+   Al desviar: destello pixelfx en el color de la zona (crema con Lumbravo para que no se pierda en el fuego) y pausa breve.
+   Sin la mejora todo queda igual.
+7. Iconos nuevos de la tienda del Doctor (assets/ui/mejoras-iconos-r215.webp).
+8. Rendimiento:
+   - Los colores de los efectos se tiñen al arrancar el nivel, de a poco (6 cada 40 ms), en un lienzo de trabajo único.
+   - Anillo del Nahual horneado en cuartos de elipse por color; se suelta al salir del nivel.
+   - Torre de fuego de Lumbravo partida en grieta y columna (menos memoria que la tira única).
+   - Nunca se lee el lienzo del juego; el respaldo CLÁSICO de WebGL sigue igual.
+9. Versión del menú: R215.
+
+PRUEBAS HECHAS (CLÁSICO, cámara del juego)
+- Antes/después contra R214 de cada efecto (muestras 01 a 13 en caos-urbano-R215-muestras), en normal, 8 BITS,
+  RETRO BOY y cómic.
+- Desvío: tirador (Parque) 4→2 de vida, monje (Ríos) 10→7, Lumbravo 70→64; sin la mejora no se desvía nada.
+- Tienda: el texto del desvío cabe en su recuadro.
+- Sintaxis de los 11 scripts del juego y los 14 del index.
+- WEBGL no se puede capturar aquí: revisar en PC y celular los efectos nuevos y el destello del desvío.
+
+ARCHIVOS QUE CAMBIAN (R214 → R215)
+- index.html
+- sw.js (VERSION y HUELLAS nuevas; la actualización ligera de R210 sigue igual)
+- assets/sprites/*-r215.webp (efectos nuevos y lumbravo-limpio) y julian-r216.webp
+- assets/ui/mejoras-iconos-r215.webp
+- LEEME_R215.txt
+- Se quita: assets/sprites/lumbravo-r62.webp
