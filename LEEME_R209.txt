@@ -1,0 +1,69 @@
+KOATL EL DEFENSOR: CAOS URBANO · R209 (base R208)
+Fecha: 15 dic 2026
+
+R209 pasa el dibujo del juego a WebGL (la tarjeta gráfica), con cuidado: la lógica del juego no cambia y el dibujo de
+antes (CLÁSICO) se queda como respaldo. Se ve igual que R208. El menú principal dice R209.
+
+POR QUÉ
+- En R208 tu celular Android marcó 3 FPS en el Centro con el juego tardando 4 ms por cuadro y Chrome 310 ms: el tiempo
+  se iba en cómo Chrome pinta el lienzo 2D, no en el juego. Con WebGL el juego le manda los dibujos directo a la tarjeta
+  gráfica, juntos en pocas órdenes por cuadro (unas 10 a 120), y Chrome ya no tiene que pintar el lienzo 2D.
+
+ARCHIVOS
+- Cambian: index.html, sw.js y este LEEME.
+- No hay imágenes ni sonidos nuevos; manifest.webmanifest no cambia.
+
+1) DIBUJO WEBGL
+- El juego da las mismas órdenes de dibujo de siempre; una capa nueva (GL209) las convierte a WebGL.
+- Las imágenes y los lienzos fijos se suben una vez a la tarjeta gráfica y se reutilizan. Los lienzos que no se dibujan en
+  4 s se sueltan; tope de unos 160 MB.
+- La textura pixelada R200 se conserva igual (mismo tramado, mismos colores).
+- Lo poco que WebGL no hace igual (algunos textos, trazos y filtros) se pinta en una capa 2D aparte y se pega en su lugar.
+- Solo en modo NORMAL. El modo CÓMIC y el GAME BOY siguen con el dibujo CLÁSICO.
+- Si el equipo no tiene aceleración, Chrome da un WebGL por software: el medidor lo dice como WEBGL SW.
+
+2) RESPALDO AUTOMÁTICO
+- Si WebGL no arranca, si Chrome pierde el contexto de la tarjeta gráfica o si hay un error al dibujar, el juego cambia
+  solo al dibujo CLÁSICO en ese mismo cuadro y sigue. Los toques, el ratón y las teclas pasan al lienzo que entra.
+- En ese caso el medidor dice CLASICO SIN GL, CLASICO PERDIDO o CLASICO ERROR.
+- Registro para revisar: en la consola, GL209.S.log
+
+3) FILA DIBUJO: WEBGL / CLÁSICO
+- En OPCIONES del menú (después de MODO VISUAL) y en AJUSTES de la pausa. Empieza en WEBGL.
+- Clave: localStorage caos_dibujo_r209 = 'webgl' o 'clasico'.
+- En OPCIONES ahora hay 10 filas: van cada 9 px en PC y cada 10 px en celular para que todo quepa en el recuadro.
+
+4) MEDIDOR FPS
+- Cuarta línea: WEBGL (verde) o CLASICO (rosa), con la razón si cayó al respaldo.
+- Con WEBGL, la línea CHROME MS debería quedar baja (1-5 MS).
+- El detector de lienzo lento de R208 no actúa mientras WebGL está activo (no hace falta).
+
+5) VERSIÓN EN EL MENÚ
+- La etiqueta dice R209.
+
+PRUEBAS (solo lo que se tocó)
+- Revisión de sintaxis de todos los scripts del juego y del menú (también en el HTML único).
+- Dibujo CLÁSICO de R209 contra R208, los 12 niveles con la cámara del juego: 0 píxeles distintos.
+- WebGL contra CLÁSICO, los 12 niveles (pintado con un WebGL real por software): iguales salvo diferencias de 1 a 3
+  tonos por redondeo. En Azoteas (espectros reducidos con suavizado) y en el halo de las farolas del Teatro hay más píxeles
+  con diferencia, pero a la vista son iguales.
+- WebGL contra CLÁSICO en pausa, ajustes, mejoras, inventario, tienda del Dr. Sitho, derrota, victoria, transición y
+  medidor: iguales salvo 1-2 tonos (el retrato del inventario reducido difiere unos tonos).
+- Error simulado a medio nivel: vuelve a CLÁSICO en el mismo cuadro y sigue dibujando bien.
+- Filas DIBUJO en OPCIONES (PC y celular) y en AJUSTES de la pausa: el texto cabe en su recuadro.
+
+LO QUE NO SE PUDO PROBAR AQUÍ
+- FPS reales en tu PC y tu celular, y si Chrome le da a tu celular WebGL con la tarjeta gráfica. El medidor lo va a decir:
+  revisa FPS, MS, CHROME MS y la línea WEBGL.
+- Si algo se ve raro, cambia DIBUJO a CLÁSICO en OPCIONES o en la pausa: es el dibujo de R208 tal cual.
+
+PARA NIVELES NUEVOS
+- Dibujar como siempre con g (2D); la capa WebGL lo convierte sola. Nunca guardar c o g en otra variable.
+- No leer con getImageData el lienzo del juego (en WebGL no es un lienzo 2D).
+- Muchos rectángulos pequeños: lt207ini(); ... rl207(x,y,w,h,color) ... lt207fin();
+- Marcar con fjMarca205 los lienzos fijos.
+- Toda superficie hecha con código lleva la textura pixelada (paso obligatorio).
+
+HISTORIAL RECIENTE
+- R205 lienzos fijos · R206 caja MS y versión del menú · R207 lotes de dibujo y textos del HUD como imagen ·
+  R208 lienzo nuevo automático y CHROME MS · R209 dibujo WebGL con respaldo CLÁSICO y fila DIBUJO.
