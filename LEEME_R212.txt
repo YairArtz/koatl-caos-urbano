@@ -1,0 +1,58 @@
+KOATL EL DEFENSOR: CAOS URBANO · R212 (base R211)
+Fecha: 15 dic 2026
+
+R212 trae tres cosas: luces reales en la Carretera de noche y en la Fábrica, el modo visual 8 BITS (con la paleta del NES que
+mandó Yair) y la salida desde la pausa al selector de niveles. El Game Boy ahora se llama RETRO BOY. El menú principal dice R212.
+
+ARCHIVOS
+- Cambian: index.html (juego y menú), sw.js (solo la versión y las huellas, para la actualización ligera) y este LEEME.
+- No hay imágenes ni sonidos nuevos; manifest.webmanifest no cambia. De R211 a R212 se baja solo index.html.
+
+1) LUCES (solo con DIBUJO WEBGL; niveles Carretera 57 y La Fábrica)
+- Las farolas de la carretera, los barriles con fuego, el fuego y la lava de la fábrica alumbran a Julián, a Koatl, a los
+  enemigos y al jefe. La luz toma el color de su fuente (farola cálida, fuego naranja, luces rojas o azules).
+- Es luz pixel art: se calcula por pixel del juego, baja en 3 escalones con tramado Bayer 4x4 (nada liso) y aclara un borde
+  del lado de donde viene la luz.
+- Va dentro del mismo sombreador del dibujo WebGL: no hay pasadas extra ni lecturas del lienzo. Hasta 8 luces por cuadro, las
+  más fuertes. Las luces de un cuadro salen de los halos que el juego ya dibuja.
+- Con DIBUJO CLÁSICO no hay luces (no se pueden hacer sin leer el lienzo): ahí las figuras se ven como en R211. Si un celular
+  no puede con el sombreador con luces, el juego usa el de siempre y se ve como R211.
+
+2) MODO VISUAL: NORMAL, CÓMIC, RETRO BOY, 8 BITS
+- 8 BITS: el cuadro completo pasa a los 56 colores de la tabla del NES de Yair, con tramado Bayer 4x4 por pixel del juego (la
+  variante 2 de las muestras). Antes estira la luz de la escena como el Game Boy, para que lo oscuro no se vuelva negro.
+- La tabla de colores (cada color al más cercano a la vista) se calcula una sola vez al elegir el modo (unos 30 ms) y vive
+  en una textura de 1024x32 en la tarjeta. El filtro es una sola pasada, igual que RETRO BOY.
+- RETRO BOY es el Game Boy de antes con otro nombre (se guarda igual: 'gb'). 8 BITS se guarda como '8b' en la misma clave.
+- Respaldo igual que RETRO BOY: con DIBUJO CLÁSICO usa su propio WebGL; sin WebGL, la CPU (último recurso, como RETRO BOY).
+- Las flechas de OPCIONES y de AJUSTES (pausa) recorren los 4 modos. Descripción en la pausa: NORMAL, CÓMIC, RETRO BOY U 8 BITS.
+
+3) SALIR DESDE LA PAUSA
+- SALIR AL MENÚ > SÍ, SALIR ahora lleva al selector de niveles (con el cursor en el nivel guardado), no a la pantalla de
+  título. El aviso dice: VUELVES A LOS NIVELES · SE CONSERVA EL NIVEL GUARDADO. La pantalla de derrota no cambia.
+
+PRUEBAS HECHAS (sin navegador: el juego en Node con WebGL de software, misma cámara del juego)
+- Modo normal con WebGL, R212 contra R211, los 12 niveles en su inicio: 0 píxeles distintos. Junto a una luz, en Carretera y
+  Fábrica, solo cambian las figuras iluminadas.
+- Modo normal con CLÁSICO, niveles 1, 11 y 12: 0 píxeles distintos contra R211.
+- CÓMIC y RETRO BOY en el Centro: iguales a R211.
+- 8 BITS: tarjeta contra CPU con la misma medición de luz: 0.15 % de píxeles distintos (redondeos). La tabla del juego da los
+  mismos colores que las muestras aprobadas.
+- Pausa: los 4 modos hacia los dos lados, textos dentro de sus recuadros, salida al selector.
+- Sintaxis de todos los scripts del juego y del menú.
+- Capturas en la carpeta caos-urbano-R212-muestras.
+
+LO QUE NO SE PUDO PROBAR AQUÍ
+- Los FPS reales con luces y con 8 BITS. Al subir R212, prueba en el celular la Carretera y la Fábrica con el medidor, y el
+  Centro en 8 BITS: debe marcar WEBGL.
+
+PARA LAS PRÓXIMAS REVISIONES
+- Armar la PWA con armar_pwa_r212.py (calcula versión y huellas del sw.js).
+- Una fuente de luz nueva: llamar lz212rec(x,y,radio,fuerza,color) donde se dibuja su halo; las figuras se iluminan entre
+  luz212(1) y luz212(0). Los niveles con luz se eligen en lz212ini().
+- Nivel nuevo: no leer con getImageData el lienzo del juego. Cambiar la etiqueta v1 del menú en cada revisión.
+
+HISTORIAL RECIENTE
+- R207 lotes de dibujo y textos del HUD como imagen · R208 lienzo nuevo automático y CHROME MS · R209 dibujo WebGL con
+  respaldo CLÁSICO · R210 actualización ligera de la PWA · R211 cómic y Game Boy con WebGL · R212 luces en Carretera y Fábrica,
+  8 BITS, RETRO BOY y salida de la pausa al selector.
