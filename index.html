@@ -861,7 +861,7 @@ function dibujarPrincipal(){etiquetaLicencia();const s=(clock-desde)/1000,v=wind
   else{botonPad(X0+26,by,CaosDisp.nombreBtn(0).slice(0,1),'#ffcc00');tx('ACEPTAR',X0+36,by-3,{cmp:true,color:'#fff4df',align:'left'});botonPad(X0+86,by,CaosDisp.nombreBtn(1).slice(0,1),'#ff4fd8');tx('VOLVER',X0+96,by-3,{cmp:true,color:'#fff4df',align:'left'});}}
  /* R187 · versión y estado del juego (DEMO / PREVENTA / VERSIÓN COMPLETA) sobre una franja oscura para que se lea encima del arte */
  {const e=estadoJuego(),et=e==='completo'?'VERSIÓN COMPLETA':e==='preventa'?'PREVENTA':'DEMO',col=e==='completo'?'#43d6a5':e==='preventa'?'#73f5ff':'#ffe24f',
-   v1='R209',x=v.left+4,y=v.top+3,w1=tw(v1,{cmp:true}),w2=tw(' · ',{cmp:true}),w3=tw(et,{cmp:true});
+   v1='R210',x=v.left+4,y=v.top+3,w1=tw(v1,{cmp:true}),w2=tw(' · ',{cmp:true}),w3=tw(et,{cmp:true});
   ctx.fillStyle='rgba(16,5,30,.72)';ctx.fillRect(x-2,y-2,w1+w2+w3+4,9);
   tx(v1,x,y,{cmp:true,color:'#8a6aa8',align:'left'});tx(' · ',x+w1,y,{cmp:true,color:'#8a6aa8',align:'left'});tx(et,x+w1+w2,y,{cmp:true,color:col,align:'left'});}
 }

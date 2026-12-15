@@ -1,0 +1,64 @@
+KOATL EL DEFENSOR: CAOS URBANO · R210 (base R209)
+Fecha: 15 dic 2026
+
+R210 cambia solo cómo se actualiza la app instalada (PWA): cada versión nueva baja únicamente los archivos que cambiaron y
+copia el resto de la versión que ya tienes en el teléfono. El juego no cambia en nada; el menú principal dice R210.
+
+POR QUÉ
+- El aviso "¡Nueva versión disponible!" sale cuando la versión nueva ya quedó guardada completa en el teléfono.
+- Hasta R209, cada versión volvía a bajar todo el juego (unos 33 MB), aunque solo cambiaran dos archivos. Con wifi eso
+  terminaba en segundos; con datos móviles tardaba tanto que Android cortaba la descarga al cerrar o dejar la app, y el
+  aviso nunca llegaba. No había ninguna regla de wifi o datos: era el tamaño de la descarga.
+- Ahora pasar de R209 a R210 baja solo index.html: 1.6 MB, unos 0.6 MB comprimidos como los manda GitHub Pages.
+
+ARCHIVOS
+- Cambian: sw.js, index.html (solo la etiqueta R210 del menú) y este LEEME.
+- No hay imágenes ni sonidos nuevos; manifest.webmanifest no cambia. El juego (juego_incrustado) es idéntico a R209.
+
+1) HUELLA DE CADA ARCHIVO (sw.js)
+- sw.js trae, junto a la lista de archivos, la huella de cada uno (las 16 primeras cifras de su SHA-256), calculada al armar.
+- Al instalar una versión nueva, por cada archivo:
+  a) si ya está en la caché de esta misma versión con la huella correcta (una descarga que se cortó antes), se deja;
+  b) si está en la caché de la versión anterior con la misma huella, se copia de ahí sin usar la red;
+  c) solo si no, se baja de GitHub (con cache:'reload', como antes).
+- Se compara el contenido, no el nombre: un archivo que cambió aunque se llame igual se vuelve a bajar.
+- La dirección "./" es el mismo index.html: se copia del index.html recién guardado en vez de bajarlo dos veces.
+- Se bajan de 8 en 8.
+
+2) DESCARGA CORTADA = SE RETOMA
+- Si en una actualización no se pudo bajar todo (sin señal, app cerrada), la versión nueva no se instala a medias: la que
+  ya tienes sigue funcionando completa y no sale un aviso de una versión incompleta. Lo ya bajado queda guardado, y el
+  siguiente intento (al volver a abrir el juego, o con la fila ACTUALIZACIÓN) sigue donde se quedó.
+- En ese caso la fila ACTUALIZACIÓN marca error; con volver a intentarlo basta.
+- Ojo: si algún archivo de la lista no está en el repositorio, la actualización no se instala (antes se instalaba sin él).
+  Por eso hay que subir siempre todos los archivos de la entrega.
+- La primera instalación (teléfono sin el juego guardado) sigue como en R143: se instala y lo que falte se completa al usarse.
+
+3) LO QUE NO CAMBIA
+- El aviso y el botón Actualizar, la fila ACTUALIZACIÓN, el juego sin conexión, el audio por rangos para iPhone y el
+  borrado de las versiones viejas al activar la nueva funcionan igual que en R209.
+- Esta mejora empieza a contar desde esta misma actualización: el sw.js de R210 es el que hace la instalación, así que pasar
+  de R209 a R210 ya baja solo lo nuevo.
+
+PRUEBAS HECHAS (sin navegador: service worker con cachés, red y pantalla simulados en Node)
+- Teléfono con R209 → R210: bajó 1 archivo (index.html, 1.56 MB) y copió los 249 restantes; la caché nueva es igual byte a
+  byte a los archivos de R210; al activar se borra la caché de R209; abrir el juego responde con el index de R210.
+- Versión de prueba R211 con un sonido cambiado sin cambiar su nombre y la red cortada tras el primer archivo: la
+  instalación se rechaza (se queda la versión anterior) y el reintento baja solo lo que faltaba; resultado igual a R211.
+- Instalación desde cero de R210: baja todo (33.7 MB) y queda igual a los archivos.
+- Un archivo que falla en la primera instalación: se instala y avisa que falta 1, como antes.
+- Revisión de sintaxis de sw.js.
+
+LO QUE NO SE PUDO PROBAR AQUÍ
+- El aviso en un navegador real con datos móviles. Al subir R210, ábrela con datos: la actualización debe tardar unos
+  segundos y el aviso salir en el menú.
+
+PARA LAS PRÓXIMAS REVISIONES
+- Armar la PWA con armar_pwa_r210.py (o su copia): calcula las huellas y la versión del sw.js. Nunca editar ARCHIVOS a mano
+  sin volver a calcular HUELLAS: un archivo sin huella o con huella vieja se baja completo cada vez.
+- Cambiar la etiqueta v1 del menú en cada revisión.
+
+HISTORIAL RECIENTE
+- R205 lienzos fijos · R206 caja MS y versión del menú · R207 lotes de dibujo y textos del HUD como imagen ·
+  R208 lienzo nuevo automático y CHROME MS · R209 dibujo WebGL con respaldo CLÁSICO y fila DIBUJO ·
+  R210 actualización ligera de la PWA (solo baja lo que cambió).
