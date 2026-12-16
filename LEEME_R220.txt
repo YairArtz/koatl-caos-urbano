@@ -1,0 +1,34 @@
+KOATL CAOS URBANO · R220 (base R219)
+=====================================
+
+Salida del nivel 13, CUARTEL OCULTO DE LA GARDUÑA, tras vencer a Xantoz (pedido de Yair, 16 de diciembre).
+Solo cambian el piso del salón del trono, fuera de la cámara, y la versión del menú. Nada más se tocó.
+
+QUÉ PASABA
+- La salida no se había quitado: igual que desde R216, el nivel termina al caminar más allá del borde derecho del
+  salón del trono (56 px después del final del nivel), una vez cerrados los tres diálogos.
+- El piso del trono terminaba justo en ese borde, así que en esos 56 px Koatl ya iba cayendo. La salida del Cuartel pide
+  además que Koatl siga a la altura del trono (menos de 60 px de diferencia); si al llegar ya había caído más, la salida
+  no se activaba y Koatl terminaba en el piso de abajo.
+
+QUÉ CAMBIA
+1. El piso del salón del trono sigue 140 px más allá del borde del nivel, fuera de la cámara: Koatl sale caminando, sin
+   caer, y el nivel siempre termina (cuartel/construir_cuartel_r216.py; la revisión del piso ahora llega hasta pasar la
+   salida).
+2. Versión del menú: R220.
+
+PRUEBAS HECHAS (CLÁSICO, cámara del juego)
+- Pelea completa en el arnés hasta vencer a Xantoz, diálogo final y salida caminando a la derecha:
+  R219 llegaba a la salida cayendo (59 px abajo, al borde del límite); R220 llega sobre el piso y pasa a la pantalla
+  de nivel superado.
+- WEBGL no cambia (no se tocó el dibujo).
+
+ARCHIVOS QUE CAMBIAN (R219 → R220)
+- index.html
+- sw.js (VERSION y HUELLAS nuevas; la actualización ligera de R210 sigue igual)
+- LEEME_R220.txt
+- No se agrega ni se quita ningún recurso.
+
+CÓMO REHACER
+- bash rehacer.sh (ahora corre también patch_r220.py, que solo cambia la versión del menú), luego
+  python3 armar_pwa_r220.py y python3 armar_unico_r220.py PWA PWA/index.html salida.html.
