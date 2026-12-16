@@ -1,0 +1,59 @@
+KOATL CAOS URBANO · R217 (base R216)
+=====================================
+
+Correcciones del nivel 13, CUARTEL OCULTO DE LA GARDUÑA, tras la prueba de Yair del 15 de diciembre.
+Solo cambia el Cuartel y la versión del menú. Los demás niveles no se tocaron.
+
+QUÉ CAMBIA
+1. Salida: ya no se puede salir por el borde derecho sin terminar el nivel. El aviso de continuar y la salida solo se
+   abren en el salón del trono, después del diálogo bajo el retrato de Mexía y de vencer la oleada del trono.
+2. Muros pasables y sólidos: los sólidos (pisos, cubiertas, pared falsa) llevan piedra pizarra gris azulada; las
+   plataformas y balcones por donde se pasa siguen en morado. Se distinguen de un vistazo.
+3. Nada colgando en el aire: todo arco que tiene un adorno colgado dentro (candil, estandarte, cuadro) lleva muro de
+   ladrillo detrás. Da variedad al fondo.
+4. Tramo sin arcos ("error arquitectónico"): el último arco de cada cuarto se cortaba a la mitad junto al cuarto vecino.
+   Ahora cada cuarto lleva solo arcos completos, centrados, y lo que sobra va en dos machones de sillar macizos en los
+   extremos. La cámara de reliquias también pasa a la arcada, con arcos cerrados de capitel dorado y montones de monedas.
+5. Letreros de tips (8), con recuadro: al llegar dicen que hay que buscar los 3 emblemas (sellos), y explican la gran
+   puerta, las losas mágicas, la cisterna, las campanas y la palanca, y los muros que abren atajos.
+6. Emblemas (sellos) más grandes y notorios: del tamaño de la vida extra de Koatl, con brillo.
+7. Vitral de la escalera 3 veces más grande (288 x 480), con rosetón.
+8. Diálogo con el retrato de Mexía: se activa al llegar justo abajo del cuadro, ya no antes.
+9. Más plataformas que desaparecen: 5 losas fantasma nuevas (claustro, biblioteca y torre).
+10. Último piso: el pasillo al trono lleva el tapiz rojo en todos los arcos y es el "pasillo de los líderes": los 8
+    retratos de monjes que pasó Yair, recortados con su marco de madera y en pixel art
+    (assets/sprites/cuartel-lideres-r217.webp, a la mitad de su tamaño, con placa dorada y candelabros).
+    Seis van antes del retrato de Mexía y dos en el salón del trono, después de él.
+11. Antorcha nueva (dibujo de Yair) con fuego animado hecho con pixelfx (MIT): cuerpo en
+    assets/sprites/cuartel-antorcha-r217.webp y fuego en assets/sprites/llama-antorcha-r217.webp (16 cuadros).
+    Va en las pilastras de los cuartos con arcos y un par junto al retrato de Mexía. Las antorchas chicas siguen en
+    pozos, escalinata, cisterna y pantalla previa.
+12. Canción del nivel (de Yair): assets/audio/cuartel-r217.mp3, comprimida como las demás (MP3 64 kbps, 44.1 kHz,
+    estéreo, 2:59, 1.4 MB). Antes sonaba la del Subsuelo.
+13. Pantalla previa del nivel: el título ya no se sale por la derecha (CUARTEL OCULTO / DE LA GARDUÑA en dos líneas),
+    el héroe pisa un piso de pizarra en vez de flotar, y los colores pasan al morado de la zona.
+14. Versión del menú: R217.
+
+MEMORIA Y RENDIMIENTO
+- Imágenes nuevas, decodificadas: retratos 204 KB, fuego 212 KB, antorcha 7 KB. Solo se cargan en el Cuartel.
+- Arcos, machones, pizarra, tapiz y muros se pintan una vez y se reusan (caché), con la textura pixelada obligatoria.
+- Llamadas de dibujo por cuadro en el Cuartel (CLÁSICO, rejilla de cámaras por todo el nivel):
+    R217  drawImage 147 / 228   fillRect 306 / 490
+  Igual que antes de los cambios de esta revisión. Nunca se lee el lienzo del juego; WebGL y su respaldo CLÁSICO no
+  cambian.
+
+PRUEBAS HECHAS (CLÁSICO, cámara del juego)
+- Mecánicas del Cuartel: atajos de un sentido, gran puerta con 3 sellos, campana, losas fantasma (las nuevas también),
+  nado en la cisterna, palanca y elevador: todo pasa.
+- Salida: bloqueada en los otros pisos y en el trono antes del diálogo y de la oleada; libre al final.
+- Capturas de cada cambio: pasillo de los líderes, retratos, antorchas (cripta, galería, trono), pantalla previa con
+  Julián y con Koatl, tramo de arcos corregido y mapa.
+- WEBGL no se puede capturar aquí: revisar el nivel en PC y celular, en normal, cómic, RETRO BOY y 8 BITS.
+
+ARCHIVOS QUE CAMBIAN (R216 → R217)
+- index.html
+- sw.js (VERSION y HUELLAS nuevas; la actualización ligera de R210 sigue igual)
+- assets/sprites/cuartel-lideres-r217.webp, cuartel-antorcha-r217.webp, llama-antorcha-r217.webp (nuevos)
+- assets/audio/cuartel-r217.mp3 (nuevo)
+- LEEME_R217.txt
+- No se quita nada.

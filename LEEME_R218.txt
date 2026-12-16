@@ -1,0 +1,59 @@
+KOATL CAOS URBANO · R218 (base R217)
+=====================================
+
+Jefe del nivel 13, CUARTEL OCULTO DE LA GARDUÑA: "Hermandad de la Garduña, Xantoz" (hojas y diálogos de Yair).
+Solo cambia el salón del trono del Cuartel, el jefe nuevo y la versión del menú. Los demás niveles no se tocaron.
+
+QUÉ CAMBIA
+1. Xantoz aparece en humo morado frente al retrato de Mexía justo al terminar el diálogo de Koatl con el cuadro.
+2. Diálogo antes de la pelea (6 líneas de Yair, con el retrato de Xantoz en el cuadro de diálogo y su nombre en morado).
+3. Presentación "JEFE DE ZONA / XANTOZ" y música de jefe de zona. Koatl entra transformado a la pelea y con al menos
+   4 de vida. El salón del trono se cierra mientras dura la pelea.
+4. Pelea: 140 de vida (más que los subjefes pasados). Cinco ataques, todos con aviso:
+     orbe     · esfera morada a media altura; se salta o se rompe de un golpe          daño 2
+     onda     · carga y suelta una onda de chispas que corre al ras del piso             daño 2
+     rayo     · runas, ojos morados y rayo de frente, de corto alcance                  daño 3
+     meteoro  · marca en el piso donde estás y cae un meteoro que estalla               daño 3
+     columnas · golpea el piso y brotan columnas delante de él                          daño 3
+   En los tres ataques fuertes (rayo, meteoro, columnas) sus OJOS brillan morado antes, como pidió Yair.
+   Los ataques débiles se interrumpen si se le pega durante la carga. Si Koatl se queda pegado a él, o le corta tres
+   ataques seguidos, se teletransporta en humo.
+5. Fase 2 a media vida: "¡XANTOZ ENFURECIDO!", aura morada, empuja a Koatl, se mueve más rápido, encadena ataques,
+   suelta onda hacia los dos lados, columnas extra donde está Koatl y tres meteoros.
+6. Si Xantoz gana una vida: antes de que se oscurezca la pantalla dice su burla ("¡Magnánimo combate!..."), y Koatl
+   reaparece en la entrada del salón con "VIDA PERDIDA". La burla sale en cada vida perdida en esta pelea.
+7. Si Koatl gana: "¡VENCIDO!", "+1 VIDA · JEFE VENCIDO", animación de derrota, diálogo final de Yair (Koatl y Xantoz)
+   y Xantoz se desvanece en humo.
+8. La oleada de guardias del trono (R217) se quita: ahora el jefe es la prueba final. La salida solo se abre tras los
+   tres diálogos (retrato, antes de la pelea y final).
+9. Versión del menú: R218.
+
+ATLAS NUEVO
+- assets/sprites/xantoz-r218.webp (432 KB en archivo, 1472x263, 1.5 MB decodificado). Solo se carga en el Cuartel.
+  Mide como Koatl +10 % (reposo 56 px del juego), contorno negro de 1 px del juego como los demás, la magia sin contorno.
+  Meteoro completo (ya no cortado arriba). Retrato de 30x30 para el diálogo.
+- Los efectos (aura, columna de aparición, brillo de ojos) se pintan una sola vez con la textura pixelada obligatoria
+  (tramado Bayer 4x4, 3 morados de la zona) y se reusan. Partículas con tope de 260.
+
+RENDIMIENTO
+- CLÁSICO en el arnés: 214 ms por cuadro sin el jefe y 218 ms en la fase 2 de la pelea (cerca de 2 % más).
+  El arnés usa lienzo por software; en el juego real la proporción es la que cuenta.
+- Nunca se lee el lienzo del juego; WebGL y su respaldo CLÁSICO no cambian.
+
+PRUEBAS HECHAS (CLÁSICO, cámara del juego)
+- Flujo completo: diálogo del retrato, aparición, diálogo, presentación, los 5 ataques, fase 2, burla y reaparición,
+  victoria, diálogo final, salida abierta.
+- Modos normal, cómic, RETRO BOY y 8 BITS: capturas de la pelea.
+- WEBGL no se puede capturar aquí: revisar la pelea en PC y celular, en los 4 modos.
+
+ARCHIVOS QUE CAMBIAN (R217 → R218)
+- index.html
+- sw.js (VERSION y HUELLAS nuevas; la actualización ligera de R210 sigue igual)
+- assets/sprites/xantoz-r218.webp (nuevo)
+- LEEME_R218.txt
+- No se quita nada.
+
+CÓMO REHACER
+- bash rehacer.sh (ahora aplica también patch_xantoz_218.py con cuartel/xantoz_r218.js y cuartel/xantoz_tiras.json),
+  luego python3 armar_pwa_r218.py y python3 armar_unico_r218.py PWA PWA/index.html salida.html.
+- Diálogos y sala del jefe: cuartel/construir_cuartel_r216.py (subjefeXantoz, salaXantoz, xantozBurla).
