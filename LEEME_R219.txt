@@ -1,0 +1,59 @@
+KOATL CAOS URBANO · R219 (base R218)
+=====================================
+
+Arreglos y más detalle en el nivel 13, CUARTEL OCULTO DE LA GARDUÑA, y los modos 8 BITS y RETRO BOY en el Parque
+Tangamanga (pedidos de Yair del 16 de diciembre). No cambian colisiones, pisos, campanas, elevadores ni enemigos.
+
+QUÉ CAMBIA
+1. Letreros de tips: ya no tapan al personaje. El recuadro va arriba de su cabeza (debajo del HUD) y, si no cabe,
+   abajo de sus pies.
+2. Diálogos entre Koatl y Xantoz: el recuadro va arriba de las cabezas de los dos (antes casi los tapaba). El retrato
+   y el nombre van del lado de quien habla: Xantoz a la derecha, como con El Lumbres y Malinali. La barra de vida del
+   jefe no se dibuja mientras hay diálogo.
+3. Retrato nuevo de Xantoz (dibujo de Yair): assets/sprites/xantoz-cara-r219.webp, 48x48 como los de Koatl y Julián.
+4. Parque Tangamanga en 8 BITS y RETRO BOY (con las referencias de bosque NES de día y de noche de Yair):
+   - 8 BITS de día (Centro del Parque): el follaje oliva y la bruma verde pasan a verdes de NES.
+   - 8 BITS de noche (Teatro de la Ciudad): cielo y bruma azul verdosa siguen una escala de azules NES por su luz
+     (negro, azul oscuro, azul, celeste, blanco).
+   - RETRO BOY de noche (Teatro de la Ciudad): cortes de tono más altos; la noche queda oscura y la luna clara.
+   - Grises, pieles, cafés y colores vivos no cambian. Cada tabla de color se arma una sola vez (WebGL y CLÁSICO).
+5. Torre del vitral (escalinata): librero con libros y vela en el descanso de abajo de la escalera, y 4 antorchas de
+   Yair (con su fuego pixelfx) siguiendo la subida, sin hueco.
+6. Campanario (el gran muro de la otra zona ascendente): pilastras de piedra, monjes de piedra encapuchados con ojos
+   morados en nichos góticos, ventanas ojivales con vitral morado, un reloj con manecillas que se mueven, viga de
+   madera con tornapuntas bajo el techo y antorchas de Yair en los dos muros (no tapan puertas ni campanas).
+7. Laboratorio: tanques morados más grandes (36x75 del juego) con las siluetas de Yair, del tamaño de Julián (46 px).
+   En algunos tramos hay tres tanques seguidos. Cada tanque, a su propio ritmo, parpadea con un destello morado y la
+   silueta humana se vuelve una de las deformes; un rato después vuelve a ser humana.
+8. Versión del menú: R219.
+
+IMÁGENES HECHAS CON CÓDIGO (TEXTURA OBLIGATORIA)
+- Estatua, ventana, reloj, viga, pilastra, tanque (fondo y frente) y las 4 siluetas se pintan una sola vez con la
+  textura pixelada (tramado Bayer 4x4, ruido fijo) y quedan en caché: cerca de 330 KB de memoria en total.
+- Las siluetas van dentro del código (máscara de bits, 2.8 KB); no hay archivo nuevo para ellas.
+- Luces y destellos en el morado de la zona.
+
+RENDIMIENTO (CLÁSICO, arnés propio, toda la rejilla del Cuartel, 135 cámaras)
+- R218: drawImage 144 prom / 228 máx, fillRect 240 / 439.
+- R219: drawImage 147 prom / 228 máx, fillRect 238 / 436. Prácticamente igual.
+- Nunca se lee el lienzo del juego; WebGL y su respaldo CLÁSICO no cambian.
+
+PRUEBAS HECHAS (CLÁSICO, cámara del juego)
+- Tips y diálogos con Xantoz en el salón del trono.
+- Parque de día y de noche en 8 BITS y RETRO BOY.
+- Torre, campanario y laboratorio en los modos normal, cómic, RETRO BOY y 8 BITS; secuencia completa de un tanque
+  (humana, parpadeo, deforme, regreso).
+- WEBGL no se puede capturar aquí: revisar en PC y celular, en los 4 modos, sobre todo el Parque.
+
+ARCHIVOS QUE CAMBIAN (R218 → R219)
+- index.html
+- sw.js (VERSION y HUELLAS nuevas; la actualización ligera de R210 sigue igual)
+- assets/sprites/xantoz-cara-r219.webp (nuevo)
+- LEEME_R219.txt
+- No se quita nada.
+
+CÓMO REHACER
+- bash rehacer.sh (ahora aplica también patch_r219.py, con cuartel/detalle_r219.js y cuartel/siluetas_r219.json),
+  luego python3 armar_pwa_r219.py y python3 armar_unico_r219.py PWA PWA/index.html salida.html.
+- Siluetas: hornear/siluetas/hornear_siluetas.py siluetas_yair.png cuartel/siluetas_r219.json (escala: la humana
+  mide 92 px de atlas = 46 del juego).
