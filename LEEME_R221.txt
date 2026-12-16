@@ -1,0 +1,52 @@
+KOATL CAOS URBANO · R221 (base R220)
+=====================================
+
+Dos enemigos nuevos en el nivel 13, CUARTEL OCULTO DE LA GARDUÑA: los ACÓLITOS MUTANTES DE LA GARDUÑA (hojas de Yair,
+16 de diciembre), y el jefe del Cuartel cambia de nombre: XANTOZ pasa a llamarse ABADD MALAQUIAS (pedido de Yair).
+No se tocó nada más.
+
+1. ACÓLITOS MUTANTES DE LA GARDUÑA (cuartel/acolitos_r221.js, window.CaosAcolitos)
+- Experimentos de la Garduña con apoyo de tecnología. Dos tipos:
+  · acoG, el delgado (vida 12, mide como el monje): camina, salta hacia Koatl, zarpazo de cerca (1 de daño), tajo de
+    púas moradas que brotan del piso frente a él (2; se salta) y rayo mágico a la altura del pecho que cruza el piso
+    (2; se agacha, se salta o se desvía con la mejora del Doctor "Desvío"). El rayo se interrumpe si lo golpeas mientras
+    carga.
+  · acoB, el bruto (vida 20, un poco más alto que Abadd Malaquias, pesado: casi no retrocede, no sale volando y el
+    barrido no lo derriba): combo de 3 golpes (1, 1 y 2), súper puños con carga (2 y 3; se interrumpen si lo golpeas
+    mientras carga) y salto que aplasta al caer (2; se esquiva saltando o alejándose).
+- Avisan con el "!" de los enemigos (el de los ataques fuertes parpadea). Al ser interrumpidos quedan aturdidos.
+  La primera vez que aparecen sale el aviso "¡ACÓLITOS MUTANTES DE LA GARDUÑA!". Mueren deshaciéndose en ceniza morada.
+- 8 BITS: sus morados pasan a los de la paleta NES, como el monje (copia hecha una vez desde el atlas, nunca del lienzo).
+- Dónde están: el delgado en el piso bajo del laboratorio de los tanques, el bruto en el piso alto, y los dos juntos en la
+  segunda oleada de la emboscada del ala de los tanques (cuartel/construir_cuartel_r216.py). Sustituyen a dos monjes y a
+  una pareja Cyber/espectro de esa oleada.
+- Atlas en tiras: assets/sprites/acolitos-r221.webp (281 KB los dos; Abadd Malaquias solo pesa 432 KB). Solo se carga
+  en el Cuartel (clave cuAcolitos). Contorno negro de 1 px del juego como Koatl; la magia sin contorno; pixeles basura y
+  filo verdoso del arte quitados; verdes y rojos encendidos pasados al morado y magenta de la zona.
+- Rayo del delgado: la cola se deshace en tramado, la punta (cortada en la hoja contra el cuadro de al lado) se completó y
+  cierra redonda, y se quitó el humo gris de alrededor. El destello de la mano al soltarlo también cierra redondo.
+
+2. ABADD MALAQUIAS
+- Cambia el nombre que se ve: etiqueta del diálogo, letrero de entrada "JEFE DE ZONA", recuadro de la barra de vida
+  (ensanchado de 160 a 180 para que quepa el nombre) y los avisos al vencerlo. Lo interno (window.CaosXantoz, claves,
+  nombres de archivos) no cambia.
+
+3. Versión del menú: R221.
+
+PRUEBAS HECHAS (CLÁSICO, cámara del juego, arnés propio)
+- Cada ataque de los dos forzado y en pelea libre con daño real; rayo, tajo y aplastón pegan; muerte en ceniza; 8 BITS.
+- Pelea de Abadd Malaquias hasta el letrero y la barra: el nombre cabe en sus recuadros.
+- WEBGL: los acólitos se dibujan con drawImage del atlas igual que los demás enemigos; no hay lectura del lienzo del juego.
+  Falta tu prueba en WEBGL y en celular.
+
+ARCHIVOS QUE CAMBIAN (R220 → R221)
+- index.html
+- sw.js (VERSION y HUELLAS nuevas; la actualización ligera de R210 sigue igual)
+- assets/sprites/acolitos-r221.webp (nuevo)
+- LEEME_R221.txt
+- No se quita ningún recurso.
+
+CÓMO REHACER
+- bash rehacer.sh (ahora corre también patch_r221.py con cuartel/acolitos_tiras.json), luego python3 armar_pwa_r221.py
+  y python3 armar_unico_r221.py PWA PWA/index.html salida.html.
+- Atlas: hornear/acolitos (cortar.py → limpiar.py → empacar.py fr.pkl . → cuant.py acolitos_tiras.png 256 salida.webp).
