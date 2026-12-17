@@ -1,0 +1,24 @@
+KOATL EL DEFENSOR: CAOS URBANO · R225 · SELECTOR DE NIVELES REDISEÑADO
+=====================================================================
+CAMBIOS
+- Selector de niveles nuevo (mismo lenguaje visual que la pausa R178): carrusel con una tarjeta central grande (arte del nivel,
+  rótulo NIVEL N y estado COMPLETADO / AQUÍ VAS / DISPONIBLE) y tarjetas laterales atenuadas con tramado de pixeles.
+  Nombre del nivel con la letra compacta del juego, línea "NIVEL N DE 13 · ZONA", y tira de progreso con los 13 niveles
+  (completado dorado, actual verde, seleccionado con marco parpadeante, los que faltan en silueta con candado).
+  Contadores arriba (puntos y monedas). TIENDA (Doctor Sitho) y NUEVA PARTIDA son tarjetas más. Todo en pixeles, sin suavizado.
+- Controles: izquierda/derecha (y arriba/abajo como antes), ENTER/OK juega, ESC vuelve. Táctil: tocar la tarjeta central entra,
+  tocar un lado o la tira de progreso cambia de nivel, la barra de abajo regresa.
+- Miniaturas nuevas de los niveles 7 a 13: momentos buenos del nivel, sin HUD y todas del mismo tamaño (192x96).
+  Se quitó la de Koatl hecho bola en Ríos Subterráneos y la de Koatl tirado en El Lago.
+- Los textos se ajustan a su caja (el nombre baja de escala si no cabe).
+- El juego (HTML interno) es idéntico a R224; solo cambió el script del menú. Etiqueta del menú: R225. CANDADO_DEMO sin tocar.
+
+PRUEBAS HECHAS (CLASSIC)
+- Recorrido completo de los 13 niveles + TIENDA con partida avanzada: todos los textos dentro de sus cajas, sin errores.
+- Partida completada (NUEVA PARTIDA), partida con pocos niveles, toques (tarjeta lateral, tira, tarjeta central), ESC,
+  regreso desde pausa "salir al menú" (vuelve al selector en el nivel guardado), demo real (FIN DE LA DEMO igual que antes).
+- Juego interno idéntico a R224 (comparado byte a byte).
+
+PENDIENTE PARA YAIR
+- Probar en celular (táctil) y con control real. El menú tiene su propio lienzo 2D; WEBGL del juego no cambia.
+- Rutas secretas / llave de Sitho: la tira de progreso ya deja el lugar para ellos (siluetas).
