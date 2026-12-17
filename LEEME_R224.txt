@@ -1,0 +1,20 @@
+KOATL CAOS URBANO · R224 (base R223e) · LANZAMIENTO A LA PANTALLA CON EL SPRITE DE FRENTE DE CADA ENEMIGO
+=======================================================================================================
+
+Scripts: frente_enemigos.py (procesa los 8 sprites de Yair -> frontal-r224.webp + fr224_tablas.js), patch_r224.py, final_r224.py.
+
+1. SPRITES DE FRENTE (hoja nueva 19: assets/sprites/frontal-r224.webp, 8 cuadros)
+   Reo A-073 y rápido -> reo_basico_lanzamiento | Reo fuerte A-047 -> reo_3 | Tirador A-299 -> reo_2
+   Primo AK -> primo_2 (chamarra café) | Primo SMG -> primo_3 (camisa verde) | Primo Dina -> primo (camisa dorada)
+   Cyber amarillo (cyber1) -> cyber_amarillo | Monje -> monje
+   Protocolo aplicado: recorte al alfa, escala = altura de pie del sprite de cada enemigo (cyber x1.2 por su cuerpo ancho),
+   alfa duro, limpieza de orillas (manchas <15 px, picos de 1 px, halo claro) y contorno negro fino de 1 px lógico.
+   Los demás enemigos (cyber2-5, capitán, espectros, acólitos) siguen con su dibujo normal agrandado.
+2. EN EL LANZAMIENTO A LA PANTALLA el enemigo pasa a su sprite de frente (pivote al centro) y crece hacia la cámara; al chocar se aplasta como antes.
+3. SONIDO DE NOQUEO AL CHOCAR: el noqueo ocurre en el choque (antes, .28 s después) y suena el sonido propio de cada tipo:
+   reos, primos y monje = 'vencido'; cyber = 'roboApaga' + 'roboGolpe' (+ metalGolpe). Además del stomp y el impacto.
+   Los tipos con sprite quedan vencidos al chocar (puntos, botín y +300 del lanzamiento en ese momento) y se ven estampados un instante.
+4. PRUEBAS (CLASSIC): lanzamiento a la pantalla con los 8 tipos: vuelan con su sprite, chocan, suenan stomp+noqueo correcto, quedan
+   estampados y terminan; 13 niveles sin imágenes malas ni errores; agarre/lanzamiento/estampar (prueba del agarre) 0 fallas.
+PENDIENTE PARA YAIR: probar en WEBGL, celular y modos visuales (cómic, RETRO BOY, 8 BITS) con un lanzamiento real.
+ARCHIVOS CAMBIADOS: index.html, sw.js, LEEME_R224.txt, assets/sprites/frontal-r224.webp (nuevo)

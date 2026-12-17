@@ -7,7 +7,8 @@ Script: patch_r223.py sobre el index.html de R222 (+ final_r223.py: etiqueta R22
 - Mientras mantienes GOLPE, las chispas y la energía salen de los puños del sprite que se esté usando
   (caminar, saltar, parado). Ya no "flota": la energía va pegada al cuerpo hasta soltar.
 - Los puños se tiñen de magenta (copia en caché por cuadro, textura pixelada). Más fuerte al llegar a carga completa (.75).
-- Parado usa los sprites nuevos de la hoja (ag_c0/c1/c2). Con arma no cambia la pose, solo se añade la energía.
+- (Corrección) Parado ya NO usa los sprites ag_c*: se queda el sprite normal de Koatl (misma escala, sin alternar cuadros = sin parpadeo) con puños teñidos y chispas.
+- El sprite de Koatl de frente (ag_c1) se usa SOLO en el lanzamiento contra la pantalla.
 
 2. CHISPA DEL GOLPE CARGADO AL SUELO: MORADO -> MAGENTA
 - Atlas koatl-r223.webp y koatl-armas-r223.webp (kx_p0..p5 y variantes con arma recoloradas).
@@ -32,3 +33,15 @@ PENDIENTE PARA YAIR: probar en WEBGL, en celular (GOLPE+GIRO juntos) y con contr
 
 ARCHIVOS CAMBIADOS: index.html, sw.js, LEEME_R223.txt, assets/sprites/koatl-r223.webp, koatl-armas-r223.webp, koatl-agarre-r223.webp
 ELIMINAR DEL REPO (reemplazados): assets/sprites/koatl-r171.webp, assets/sprites/koatl-armas-r171.webp
+
+CORRECCIÓN 2 (agarre): ESCALA Y CONTORNO
+- Los cuadros ag_* salían ~20% más chicos que Koatl en pose de combate (kr_p0): escala del atlas .47 -> .5875 (misma altura de casco/botas).
+- Les faltaba el contorno negro obligatorio: ahora llevan contorno fino de 1 px lógico (grosor igual al de kr_p0; color 22,12,16 como los demás sprites de Koatl)
+  y alfa duro (sin semitransparencias).
+- El enemigo levantado sube de zObj -42 a -54 para quedar sobre la cabeza del Koatl más grande.
+- Archivo cambiado: assets/sprites/koatl-agarre-r223.webp (+ index.html y sw.js).
+- Limpieza de orillas de los cuadros del agarre: se borran manchas sueltas (<15 px), picos de 1 px y halo claro del fondo ANTES del contorno (empacar.py: limpiar()).
+- RETIRADOS los sprites viejos k_idle_0..3 (y sus variantes kw_/kwi_/kq_/kqi_): sprites chicos sin uso (Koatl en reposo usa kr_v0..v2) que
+  confundían las auditorías de escala. Se quitaron de las tablas SPR/R15_SRC, la rama muerta `kt?anim(P+'idle')` y sus píxeles de koatl-r223.webp y koatl-armas-r223.webp
+  (quitar_idle_viejo.py). Referencias de escala válidas: kr_v0..v2 (parado), k_run_0 (caminar), kj_2 (salto).
+- Pendiente de probar a mano: reposo con macahuitl/quetzal en el juego real.
