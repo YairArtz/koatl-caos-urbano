@@ -1,0 +1,62 @@
+KOATL CAOS URBANO · R222 (base R221E) · ACÓLITOS MÁS DUROS, TIENDA EN CÓMIC Y LIMPIEZA DEL REPO
+================================================================================================
+
+Pedido de Yair (17 de diciembre): puntos 1, 2 y 4 del resumen de Duet. Un script: patch_r222.py sobre el index.html de R221E.
+
+1. ACÓLITOS MÁS DUROS (Cuartel)
+- Delgado: 12 -> 22 de vida. Si lo golpeas 2 veces seguidas (en menos de 1.4 s) contesta con un DOBLE ZARPAZO
+  (aviso rojo/amarillo, dos tajos). Enfriamiento de 3.5 s; no contesta en el aire, mareado ni si Koatl está lejos.
+- Bruto: 20 -> 24 de vida y 68 px de alto (Koatl mide 51; antes 56). Alcances, saltos, puños, sombra, barra de
+  vida y golpes crecen con él (misma escala).
+- No cambian los demás enemigos ni jefes. Los acólitos siguen fuera del ajuste de balance de R221B.
+
+2. TIENDA DEL DR. SITHO EN LOS MODOS VISUALES
+- CÓMIC: la tienda se pintaba después del filtro y se veía a todo color. Ahora el fondo y el doctor pasan por el
+  filtro (el doctor con su contorno) y el panel y los textos quedan encima, legibles. Con la tienda abierta en
+  cómic solo se dibuja la tienda (tapa todo), así no se filtra el nivel de atrás.
+- RETRO BOY y 8 BITS: ya se veían bien (el filtro corre al final del cuadro); no se tocaron.
+- Modo normal: sin cambios.
+
+3. LIMPIEZA DEL REPO (32 archivos, 15.9 MB, ninguno citado por index.html ni por sw.js)
+ELIMINAR DEL REPO (a mano o pídemelo):
+  assets/audio/ciudad-r64.mp3
+  assets/audio/impacto-r13.ogg
+  assets/audio/jefe-zona-r64.mp3
+  assets/audio/menu-r55.mp3
+  assets/audio/nivel1.mp3
+  assets/audio/reo-vencido-r11.ogg
+  assets/audio/subsuelo-r64.mp3
+  assets/audio/titulo-r64.mp3
+  assets/audio/transformacion-r13.ogg
+  assets/audio/victoria-r64.mp3
+  assets/fondos/caos_azoteas-r36.webp
+  assets/fondos/caos_calle-r36.webp
+  assets/fondos/carranza_avenida_r53.webp
+  assets/fondos/carranza_torres_a_r53.webp
+  assets/fondos/carranza_torres_b_r53.webp
+  assets/fondos/inicio-nivel-2-r136.webp
+  assets/fondos/inicio-nivel-3-r136.webp
+  assets/sprites/boveda-r66.webp
+  assets/sprites/c427-r194.webp
+  assets/sprites/c427-r37.webp
+  assets/sprites/carretera_ruedas_r179.webp
+  assets/sprites/gota-r199.webp
+  assets/sprites/heroes-r122.webp
+  assets/sprites/heroes-r55.webp
+  assets/sprites/julian-embestida-r91.webp
+  assets/sprites/koatl-armas-r82.webp
+  assets/sprites/koatl-r126.webp
+  assets/sprites/koatl-r138.webp
+  assets/sprites/koatl-r78.webp
+  assets/sprites/lumbravo-r51.webp
+  assets/sprites/reo-elite-r194.webp
+  assets/sprites/reos-r37.webp- Los 13 niveles cargan sin imágenes rotas ni errores con la PWA ya limpia.
+- CLAUDE.md nunca va al repositorio público.
+
+PRUEBAS HECHAS (solo lo que toca)
+- Cuartel: vida 22/24, contestación al 2.º golpe, un solo golpe no la dispara, enfriamiento, daño del doble zarpazo,
+  tamaño del bruto, sin errores de página. Tienda: capturas en normal, cómic, RETRO BOY y 8 BITS (modo CLÁSICO).
+- Niveles 1-13 cargan completos.
+- Pendiente de Yair: probar en WEBGL, celular y control real (acólitos y tienda en cómic); medir con el medidor de FPS.
+
+Etiqueta del menú: R222. sw.js: koatl-caos-r222-9498ce9f32.
