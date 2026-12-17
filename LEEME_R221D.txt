@@ -1,0 +1,53 @@
+KOATL CAOS URBANO · R221D (base R221C) · MENÚ DE PAUSA NUEVO, CAMBIO RÁPIDO Y CAMINATA DE JULIÁN
+================================================================================================
+
+Pedido de Yair (17 de diciembre): rediseñar por completo la pausa y el menú de objetos para que sean más dinámicos,
+reacomodar opciones si hace falta, una forma de cambiar objeto y arma sin pausar (carrusel, pensado para control) y
+revisar la caminata de Julián con los cuadros nuevos que pasó. Aprobó armarla con "Arma 221D con ambos cambios,
+frames nuevos y menu de pausa nuevo". Dos scripts: patch_pausa_r221d.py (pausa y carrusel, código en hub_r221d.js)
+y encima patch_julian_r221d.py (Julián). armar_pwa_r221d.py los corre en ese orden sobre la PWA de R221C.
+
+1. PAUSA EN PESTAÑAS (una sola pantalla con 5 pestañas)
+- PAUSA (seguir, reiniciar, salir al menú) · OBJETOS · MEJORAS · AJUSTES · CONTROLES.
+- Cambiar de pestaña: Q/E en teclado, LB/RB en control (de una punta salta a la otra), o tocando la pestaña.
+  La raya de la pestaña activa se desliza y el contenido entra de lado. La X arriba a la derecha sigue el juego.
+- Cada pestaña tiene su pie con los botones que sirven ahí, con los nombres del control que se esté usando
+  (teclado, Xbox, PlayStation, Nintendo o táctil). Nada se sale de su recuadro: lo que no cabe en el pie se omite.
+- La ficha de la izquierda muestra a Koatl, su vida, los orbes de poder (de Julián si se juega con él) y el nivel.
+- REINICIAR y SALIR piden confirmación en un recuadro con NO / SÍ (el NO viene marcado).
+- El botón de inventario abre directo la pestaña OBJETOS; volver a pulsarlo sigue el juego.
+
+2. PESTAÑA OBJETOS (antes pantalla de inventario aparte)
+- Arriba las armas (macahuitl, quetzal y SIN ARMA), abajo la cuadrícula de objetos. El cursor empieza en el objeto
+  que se trae elegido. A la derecha la ficha del objeto: dibujo, nombre, cuántos hay, para qué sirve y el botón
+  de acción (EQUIPAR / GUARDAR para armas, USAR para objetos; si no se puede usar dice por qué).
+- En táctil se toca la casilla para elegirla y el botón para usarla.
+
+3. CAMBIO RÁPIDO SIN PAUSAR (carrusel)
+- Teclado: E siguiente objeto, Q anterior, R usar objeto, F cambiar arma.
+- Control: RB / stick derecho a la derecha siguiente objeto, stick derecho a la izquierda anterior,
+  RT usar objeto, LT cambiar arma. LB también pasa al siguiente.
+- Táctil: deslizar el dedo sobre la caja del arma o del objeto los cambia; tocar sigue usando el objeto como antes.
+- Al cambiar, las cajas del HUD muestran por un momento el anterior y el siguiente a los lados.
+- No funciona mientras Koatl muere, en transiciones, ni con la tienda o el inventario abiertos.
+- Bajo las cajas salen las teclas para cambiarlos (F y Q/E, o LT y LB). Se apagan en AJUSTES > CAMBIO RÁPIDO
+  (clave localStorage caos_cambio_r221d, '0' las oculta). Con el medidor de FPS encendido no salen.
+- CONTROLES suma las filas OBJETOS (PAUSA), CAMBIAR OBJETO, USAR OBJETO, CAMBIAR ARMA y PESTAÑAS DE PAUSA.
+
+4. JULIÁN CON LA HOJA NUEVA
+- Atlas assets/sprites/julian-r221d.webp reemplaza a julian-r217.webp (golpes y patadas idénticos).
+- Caminata de 6 cuadros emparejada (antes 4 y se veía rígida), uno cada 9 px.
+- Salto de 8 cuadros (impulso, puño arriba, encogido, cima, cae con capa), aterrizaje agachado, carga del ataque
+  cargado con la pose de poder. Detalle en LEEME_julian_R221D.md de las fuentes.
+
+5. Versión del menú: R221D.
+
+PRUEBAS HECHAS (por código, arnés en node sin navegador, CLÁSICO)
+- Teclado, control y táctil: abrir pausa, pasar por las 5 pestañas en los dos sentidos, navegar cada una, equipar,
+  guardar y usar desde OBJETOS, cambiar el ajuste CAMBIO RÁPIDO, páginas de CONTROLES, confirmación de REINICIAR,
+  seguir con la X y con el botón de pausa.
+- Carrusel en juego: E y Q recorren los objetos, R usa (gasta el objeto), F recorre macahuitl, quetzal y sin arma;
+  el deslizar en táctil cambia arma y objeto; un toque sin deslizar sigue usando el objeto.
+- Julián: el parche entra limpio encima de la pausa; caminata y salto con la cámara del juego.
+- Nada nuevo lee el lienzo del juego; las superficies del menú usan la textura pixelada (TX).
+- No hubo navegador en esta sesión: falta tu prueba en WEBGL, en celular y con control real.
