@@ -1,0 +1,34 @@
+KOATL CAOS URBANO · R223 (base R222) · AGARRE Y LANZAMIENTO, CARGA CON ENERGÍA EN MOVIMIENTO, CHISPA MAGENTA
+=============================================================================================================
+
+Script: patch_r223.py sobre el index.html de R222 (+ final_r223.py: etiqueta R223, sw.js y limpieza).
+
+1. CARGA DEL GOLPE (tiñe puños + chispas)
+- Mientras mantienes GOLPE, las chispas y la energía salen de los puños del sprite que se esté usando
+  (caminar, saltar, parado). Ya no "flota": la energía va pegada al cuerpo hasta soltar.
+- Los puños se tiñen de magenta (copia en caché por cuadro, textura pixelada). Más fuerte al llegar a carga completa (.75).
+- Parado usa los sprites nuevos de la hoja (ag_c0/c1/c2). Con arma no cambia la pose, solo se añade la energía.
+
+2. CHISPA DEL GOLPE CARGADO AL SUELO: MORADO -> MAGENTA
+- Atlas koatl-r223.webp y koatl-armas-r223.webp (kx_p0..p5 y variantes con arma recoloradas).
+- Colores del código (destello, partículas, anillos y columnas del estallido) pasados a magenta.
+
+3. AGARRE Y LANZAMIENTO (hoja nueva koatl-agarre-r223.webp)
+- Agarrar: GOLPE + GIRO casi a la vez (ventana .15 s), en el suelo, con un enemigo a <=36 px.
+  Enemigos grandes (acólito bruto, subjefes, jefes) no se pueden agarrar: aviso "DEMASIADO GRANDE PARA AGARRAR".
+- Con el enemigo en alto:
+    GOLPE         = lanzamiento básico (a cualquier vida).
+    ABAJO + GOLPE = estampar contra el piso (remate).
+    ARRIBA + GOLPE= lanzar CONTRA LA PANTALLA (parodia TMNT): solo si el enemigo tiene <=50% de vida.
+                    Con más vida avisa "MUY FUERTE PARA LA PANTALLA" y hace el lanzamiento básico.
+    Sin tocar nada: lo lanza solo a los 1.3 s.
+- Contra la pantalla: el enemigo crece hacia la cámara, se aplasta (sin grietas), suena STOMP y desaparece (+300 pts).
+- Si Koatl recibe golpe o muere, suelta al enemigo. No necesita sprite de frente por enemigo: se escala el sprite normal.
+
+4. PRUEBAS (CLASSIC, nivel 1 y los 13 niveles)
+- 23 comprobaciones del agarre OK; carga en parado/camina/salta OK; 13 niveles sin imágenes malas ni errores.
+- Modos normal, cómic, RETRO BOY y 8 BITS: carga y chispas se ven igual. Cuadros tinteados preparados: 31 en ~21 ms.
+PENDIENTE PARA YAIR: probar en WEBGL, en celular (GOLPE+GIRO juntos) y con control real; medir FPS.
+
+ARCHIVOS CAMBIADOS: index.html, sw.js, LEEME_R223.txt, assets/sprites/koatl-r223.webp, koatl-armas-r223.webp, koatl-agarre-r223.webp
+ELIMINAR DEL REPO (reemplazados): assets/sprites/koatl-r171.webp, assets/sprites/koatl-armas-r171.webp
