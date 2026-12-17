@@ -1,0 +1,36 @@
+KOATL CAOS URBANO · R221E (base R221D) · CAMINATA DE JULIÁN COMO SU GIF, PESTAÑA PAUSA Y BOTÓN DE USO RÁPIDO
+============================================================================================================
+
+Pedido de Yair (17 de diciembre): la caminata nueva de Julián se veía extraña por la velocidad; debe sentirse como
+su GIF (Julian_Caminata.gif, armado con los mismos cuadros). En la pausa, al cambiar de pestaña y volver a la
+primera, el contenido quedaba movido. Indicar con qué botón se usa rápido el objeto elegido. Aprobó las capturas con
+"Ármala así" (sin cambiar la velocidad de caminar). Un script: patch_r221e.py, corrido por armar_pwa_r221e.py
+sobre la PWA de R221D.
+
+1. CAMINATA DE JULIÁN
+- Usa los 6 cuadros del GIF en su mismo orden (antes repetía uno y faltaba el último, que se agregó al atlas).
+- Mismo ritmo del GIF: 120 ms por cuadro a su velocidad de caminar (un cuadro cada 14.4 px; antes cada 9 px,
+  unos 75 ms, por eso se veía acelerado). La velocidad de caminar no cambió, así que los pies resbalan un poco.
+- Atlas assets/sprites/julian-r221e.webp reemplaza a julian-r221d.webp (golpes, patadas y salto idénticos).
+  Cada cuadro se apoya en el piso y se centra con el registro del GIF para que no brinque de lado.
+
+2. PESTAÑA PAUSA EN SU LUGAR
+- La animación de entrada al cambiar de pestaña terminaba corrida 14 px (la curva estaba al revés). Ahora entra de
+  lado y queda en su sitio en todas las pestañas; las zonas táctiles coinciden otra vez con lo dibujado.
+
+3. BOTÓN DE USO RÁPIDO A LA VISTA
+- HUD: junto a la caja del objeto sale el botón para usarlo y USAR (R en teclado, RT en control con el nombre de
+  cada marca). Se apaga con AJUSTES > CAMBIO RÁPIDO, igual que las demás teclas; no sale con el medidor de FPS.
+- Carrusel: bajo el nombre del objeto elegido sale el botón + USAR; en celular dice TOCA LA CAJA PARA USAR.
+- Pestaña OBJETOS: la ficha del objeto dice EN JUEGO + el botón (en celular EN JUEGO TOCA SU CAJA).
+- Texto de AJUSTES > CAMBIO RÁPIDO actualizado. Todo dentro de su recuadro, con la textura pixelada (TX).
+
+4. Versión del menú: R221E.
+
+PRUEBAS HECHAS (por código, arnés en node sin navegador, CLÁSICO)
+- Teclado, control y táctil: abrir pausa, pasar a OBJETOS, CONTROLES y de vuelta a PAUSA en los dos sentidos;
+  el contenido queda en 0 px de desfase en todas.
+- HUD, carrusel y ficha de OBJETOS con los tres mandos: botón visible y ningún texto fuera de su recuadro.
+- Julián caminando con la cámara del juego, comparado cuadro a cuadro con el GIF.
+- Los 13 niveles cargan y corren sin errores.
+- Nada nuevo lee el lienzo del juego. No hubo navegador: falta tu prueba en WEBGL, en celular y con control real.
