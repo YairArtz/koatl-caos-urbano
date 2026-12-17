@@ -1,0 +1,55 @@
+KOATL CAOS URBANO · R221B (base R221) · BALANCE SUAVE DE ENEMIGOS
+===================================================================
+
+Versión suave del balance de enemigos frente a las mejoras de Koatl (pedido de Yair, 17 de diciembre: "Aplicar la suave").
+Análisis completo en el documento "Balance de dificultad: enemigos vs mejoras de Koatl (R221)".
+Se llama R221B para no chocar con la R222 del Cuartel (acólitos más duros), que va por separado. El cambio vive en un solo
+script, patch_balance_suave.py, que trabaja sobre un index.html ya armado: entra igual sobre la R221 o sobre la R222.
+No toca a los acólitos (acoG, acoB), a los ecos de subjefes, a los subjefes ni al jefe. No se tocó nada más.
+
+1. VIDA DE LOS ENEMIGOS COMUNES
+- Cada tipo crece 4 % por nivel desde el nivel en que aparece por primera vez, con tope de x1.35.
+  Debut: normal, tirador y fuerte 1; rápido 2; espectro, monje y espectro azul 5; primos y C-509 élite 8;
+  Cyber amarillo, azul y rojo 9; Cyber 4 10; Cyber hechizado 13.
+- Si Koatl lleva más Fuerza de la esperada para ese nivel (farmeo), sube un poco más (raíz 0.4 de la ventaja).
+- Ejemplos en el nivel 13: espectro 9.2, monje 13.2, espectro azul 17.2. En la Fábrica: normal 4.1, fuerte 6.8.
+
+2. DAÑO DE LOS ENEMIGOS COMUNES
+- Promedio del nivel: +2 % por nivel desde el debut de cada tipo, tope x1.2. Si Koatl lleva más Vitalidad o Resistencia
+  de las esperadas, sube un poco más (raíz 0.3). Nunca en peleas de jefe o subjefe.
+
+3. AGUANTE Y RESPUESTA (nivel 5 en adelante)
+- Fuerte, C-509 élite, primos, espectros, monje y Cyber: si reciben 5 golpes en 1.2 s, aguantan medio segundo sin salir
+  volando ni retroceder, muestran el "!" que parpadea (el mismo de siempre) y contestan a los .3 s.
+- La respuesta pega solo si Koatl sigue enfrente y cerca; se esquiva saltando, alejándose o pasando detrás.
+  Daño: 2 los pesados (fuerte, élite, espectro azul, Cyber), 1 los demás. Espera de 3 s entre aguantes.
+- Normal, rápido y tirador no tienen aguante: siguen siendo los que se barren de un combo.
+
+4. RITMO
+- Las esperas entre ataques bajan 1.5 % por nivel desde el debut, tope 15 %.
+
+5. MONJE DEL NIVEL 13
+- Al segundo golpe seguido tiene 20 % de probabilidad de irse en humo (el mismo humo que ya usaba).
+
+6. DISPAROS JUSTOS
+- Tirador, bomba, ráfaga del élite, primos, orbe del monje y bola del espectro solo empiezan a disparar si el enemigo está
+  en pantalla, y como mucho 2 enemigos preparan o sueltan disparos a la vez.
+
+7. MONEDAS Y MEJORAS
+- Repetir un nivel ya pasado paga 35 % de las monedas del piso (los cofres no cambian). La primera vez paga completo.
+- Fuerza, Resistencia y Vitalidad IV piden haber llegado al nivel 9 y la V al nivel 11 (antes ambas al 7).
+  Quien ya las compró las conserva.
+
+8. Versión del menú: R221B.
+
+PRUEBAS HECHAS (por código, arnés en node sin navegador)
+- Vidas de cada tipo en los 13 niveles, sin mejoras y con todas: coinciden con las tablas del documento.
+- Aguante: el quinto golpe no lanza ni empuja, sale el "!", la respuesta quita 2.13 a un Koatl sin mejoras en el nivel 7.
+  Pasando detrás durante el "!" no pierde vida.
+- Monje del nivel 13: 17.8 % de humo al segundo golpe en 400 intentos (esperado 20 %).
+- Tiradores: máximo 2 a la vez y ninguno empieza fuera de pantalla (la R221 tenía hasta 100 cuadros con disparos desde
+  fuera de la pantalla en el Lago).
+- Monedas: 20 monedas del piso dan 20 la primera vez y 7 al repetir. Requisitos IV y V en 8 y 10 (índice interno).
+- Recorrido de los 13 niveles con golpes y dibujo de cada cuadro: sin errores nuevos frente a la R221.
+- WEBGL: el "!" se dibuja con el mismo pfx215 de los demás enemigos; no hay lectura del lienzo del juego.
+- No hubo navegador en esta sesión: faltan capturas y tu prueba en WEBGL, CLÁSICO, cómic, RETRO BOY, 8 BITS y celular.
