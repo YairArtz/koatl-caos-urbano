@@ -1,0 +1,50 @@
+KOATL CAOS URBANO · R221C (base R221B) · JEFES EN ESCALERA, CYBER MÁGICO Y CYBER HECHIZADO
+=============================================================================================
+
+Pedido de Yair (17 de diciembre): cada jefe un poco más difícil que el anterior, Lumbravo a 60, cambiar el subjefe
+provisional de la Carretera por un "Cyber Mágico" (preludio a la guarida de La Garduña, 120 de vida, bolas de energía
+del tamaño de las del espectro azul) y que el Cyber morado (hechizado) sea una amenaza. Aprobó el diseño con "Ármalo así".
+Se llama R221C para no chocar con la R222 del Cuartel. Todo vive en un solo script, patch_jefes_r221c.py, que trabaja
+sobre un index.html ya armado (R221B o la R222 armada sobre R221B). No toca a los acólitos mutantes (CaosAcolitos).
+
+1. VIDA DE JEFES Y SUBJEFES (en orden de niveles)
+- Centro A-078 24 (igual) · Penal Cyber Reo rojo 44 (antes 60) · Azoteas C-427 50 (antes 32) · Carranza Lumbravo 60 (antes 75)
+- Alcantarillas Cyber Reo 70 (igual) · Túneles Nahual 75 (nuevo dato salaNahual, antes usaba su valor fijo)
+- Ríos 80 (antes 95) · Parque 95 (antes 85) · Lago 105 (antes 100) · Teatro sin jefe
+- Carretera CYBER MÁGICO 120 (nuevo) · Fábrica 127 (antes 85) · Cuartel ABADD MALAQUIAS 150 (antes 140)
+
+2. DAÑO DE JEFES POR NIVEL
+- Antes todo jefe pegaba igual en cualquier nivel. Ahora el daño de jefes sube con el mismo índice del balance suave:
+  x1 hasta el nivel 5, x1.056 en el 6, x1.125 del 7 al 12 (Carretera incluida), x1.214 en el Cuartel.
+  El daño de enemigos comunes no cambia respecto a R221B.
+
+3. CYBER MÁGICO (subjefe de la Carretera 57)
+- Atlas propio sprites/cyber-magico-r221c.webp (cuerpo del Cyber Reo recoloreado en morados y negro, ojos y núcleo
+  magenta, runas). Se carga solo al entrar a la Carretera.
+- Ataques: golpe y mazo de cerca; puño cohete y rayo con fuego mágico a media distancia; azote con ondas mágicas;
+  ORBES: carga en la mano y suelta bolas moradas del tamaño de las del espectro azul (2 corazones cada una).
+  Fase 1: 2 bolas altas, se esquivan agachado. Furia (media vida): 3 bolas y una va baja, hay que saltarla.
+  El DESVÍO DE PROYECTILES las regresa como a las del espectro.
+- Todos los brillos, chispas, rayo, línea y ondas usan su paleta morada (aros de pixeles sin degradados).
+- Nombre en la barra y el rótulo: CYBER MAGICO. Banner al vencerlo: ¡CYBER MAGICO VENCIDO!
+
+4. CYBER HECHIZADO (morado, nivel 13)
+- Vida 30 (antes 26), camina más rápido, avisa y recupera menos entre ataques, lanza su orbe y se teletransporta en humo
+  más seguido.
+- Ya no se deja trabar con combos: al TERCER golpe seguido aguanta (antes al quinto) y a los .3 s ESTALLA alrededor con
+  un aro de pixeles morado. Pega 3 por los dos lados (54 px). Se esquiva alejándose o saltando durante el "!".
+  Espera 2.2 s entre aguantes (los demás 3 s).
+
+5. Versión del menú: R221C.
+
+PRUEBAS HECHAS (por código, arnés en node sin navegador)
+- Vida de cada jefe por nivel: la escalera de arriba, en orden y sin saltos hacia abajo.
+- Cyber Mágico: se activa en la Carretera con 120; fase 1 suelta 2 bolas altas, furia 2 altas y 1 baja; agachado no
+  pierde vida con las altas; en furia la baja pega agachado. Pelea completa de 4800 cuadros dibujando cada cuadro:
+  sin errores, 29 ataques vistos, muere bien.
+- Cyber hechizado: al tercer golpe aguanta, sale el "!" y el estallido quita 3 (x balance) a Koatl pegado a él.
+- Recorrido de los 13 niveles con golpes y dibujo de cada cuadro: sin errores nuevos frente a R221B (el error de
+  Túneles en el arnés ya estaba antes y es del arnés).
+- WEBGL: nada nuevo lee el lienzo del juego; el atlas se dibuja como los otros Cyber.
+- No hubo navegador en esta sesión: faltan capturas en juego y tu prueba en WEBGL, CLÁSICO, cómic, RETRO BOY,
+  8 BITS y celular.
