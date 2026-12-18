@@ -1,0 +1,14 @@
+R231 · Careta del subjefe C-509 + música del Centro Histórico + incendio que apenas inicia en la Calzada
+(Base: R230; lo demás queda igual.)
+
+1) CARETA: C-509 lleva la careta de calavera con los goggles azules sobre los ojos, cubriendo la parte baja del rostro (como tu muestra). Horneada en un atlas propio del subjefe (reo-elite-c509-r231.webp); los reos élite normales NO la llevan. Sin careta en los cuadros de golpe al piso 2-5 (area_1..4), donde agacha la cabeza y el hombro tapa la cara. El destello blanco de golpe usa la silueta del atlas con careta.
+2) MÚSICA: la ruta usa la canción del Centro Histórico (ciudad-r65). La del subjefe no cambia.
+3) INCENDIO: fuego de pixelfx (los mismos sprites horneados del tambo y el fuego chico, con su luz) sobre ventanas y azoteas reales de las casas del fondo, más un halo naranja tramado y humo que sube. Pocas y chicas al inicio; más y más grandes hacia el final de la calzada.
+4) PIXELFIX: la capa lejana de casas se desplaza ahora en pasos pares (alineada al pixel); las flamas van ancladas a la misma posición.
+Optimización: sprites horneados y en caché, sin leer el lienzo.
+Archivos nuevos: assets/sprites/reo-elite-c509-r231.webp. Cambian: index.html, sw.js.
+5) PUNTOS DE CONTROL: 14 -> 13 y ya ninguno cae dentro de una emboscada ni pegado a otro (antes 6105 y 6140 estaban juntos). Posiciones: 560, 1340, 1520, 2060, 2610, 3100, 3730, 4400, 4960, 5200, 5660, 6060, 6700.
+6) CIELO de la calle: estrellas con parallax muy lento y 14 que titilan, y 6 nubes tramadas que derivan despacio (2 teselas + 3 sprites en caché; se arma una sola vez, sin leer el lienzo).
+7) CIELO: la Calzada ahora usa el MISMO cielo del Centro Histórico (nivel 1): degradado, estrellas que titilan, nubes de burbujas con borde lila y el resplandor del incendio que late. Se quitó el cielo pintado de calzada_casas (nuevo calzada_casas_r231.webp, cielo transparente) y las lunas; las casas, farolas y calle quedan intactas. Reemplaza al cielo improvisado anterior.
+8) CORRECCIÓN (cielo): las lunas se buscan ahora por detección (había 4, en posiciones distintas) y se quitó la columna oscura que quedaba bajo ellas; verificado con captura de la zona del muro de obra pública (x≈1330). Las nubes se desplazan con el scroll a ~30 % de lo anterior.
+9) CORRECCIÓN (fuego): las flamas que quedan TAPADAS por los árboles de adelante ya no dibujan el halo ni el humo flotando (se calcula con la silueta de la capa cercana, una sola vez).

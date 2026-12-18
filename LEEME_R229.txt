@@ -1,0 +1,11 @@
+R229 · Calzada de Guadalupe (ruta secreta 1) — correcciones tras revisar R228
+(Base: R228. Nada más cambió; la ruta sigue midiendo 4555 px — su ampliación queda pendiente de aprobar el mapa.)
+
+1) LUZ SOBRE LOS PERSONAJES (como la fábrica): las lámparas frías de la alcantarilla y los faroles de la calle ahora se anotan en el sistema de luces reales de R212 (lz212rec en czLuz) y la ruta activa ese sistema (lz212ini incluye L.calzada). Koatl/Julián y los enemigos se iluminan con ellas. Solo en WEBGL, igual que fábrica y carretera; CLÁSICO no cambia.
+2) CAPAS: desde la alcantarilla ya no se ven ni enemigos, ni monedas, ni gemas, ni curas de la calle (y al revés). Función czAjeno(y) = (y>190) distinto de czSub(); aplicada en el dibujo de enemigos, monedas, gemas y curas.
+3) HOYO DE ENTRADA: medido caminando (cámara real): el hoyo queda anclado al mundo (su posición en pantalla = 1450 - cámara, igual que rocas y pavimento). Se rehízo su aspecto: ya no es un panel azul plano, ahora es una abertura oscura con escalerilla y labio, para que lea como hoyo en el suelo. Si todavía lo ves deslizarse, dime en qué punto exacto (¿al llegar a la barrera?, ¿al subir?) y lo reviso con tu caso.
+4) ÁRBOLES: el olivo (el amarillento) no recibía la textura porque la máscara de follaje solo tomaba verdes; ahora toma follaje oliva y excluye solo el tronco. Los tres árboles, el joven y los arbustos llevan racimos de hojas y tramado Bayer 4x4.
+5) Fondos regenerados como calzada_cerca_r229.webp y calzada_casas_r229.webp (reemplazan a los r228).
+
+PRUEBAS (WEBGL, motor real): luz encendida/apagada en calle y salas 1-2 (captura luz_cmp); enemigo y moneda de la calle forzados sobre el techo de la sala 1: no se dibujan desde abajo (captura cull); tres árboles revisados (arboles); hoyo (hoyo_nuevo_z).
+NO verificado: celular/control con MEDIDOR FPS; cómic/Game Boy/8 bits; CLÁSICO de la luz (no aplica).

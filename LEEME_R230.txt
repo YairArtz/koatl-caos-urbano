@@ -1,0 +1,17 @@
+R230 · Calzada de Guadalupe (ruta secreta 1) AMPLIADA + subjefe C-509 + cofres + muros destruibles
+(Base: R229. Se conservan sus arreglos: luz sobre personajes, capas, hoyo, árboles.)
+
+1) RUTA MÁS LARGA: de 4555 a 7185 px. Alcantarilla de 3 a 6 salas (nuevas):
+   - Sala 4 · galería de compuertas: compuertas de metal al fondo, canal con pasarela alta (escalones para subir) y losa móvil abajo, 1 emboscada.
+   - Sala 5 · sala de máquinas: engranajes de bronce que giran, foso con 2 losas móviles (una horizontal y una que sube y baja) y 2 losas fijas, vapor, emboscada de 3 oleadas.
+   - Sala 6 · cámara de la presa: emboscada grande de 3 oleadas, mirador y premio detrás del muro de la presa.
+   - Pozo de subida al final de la sala 6 y calzada final con 3 emboscadas más antes del subjefe.
+   - Total: 9 emboscadas, 18 enemigos sueltos, 3 losas móviles, 12 cofres, más gemas, curas y puntos de control. El fondo de la calle (calzada_cerca_r230.webp) se regeneró más largo; calzada_casas_r229.webp no cambió. Se puede borrar calzada_cerca_r229.webp del repositorio.
+2) SUBJEFE FINAL: C-509, el reo élite de los relámpagos (REO CALVO IMPLANTES) convertido en subjefe. 46 de vida (A-078 tiene 24). Ataques: garra eléctrica, golpe al piso con onda eléctrica (se salta), ráfaga de minigun y RELÁMPAGOS con aviso en el suelo (3 en fase 1; 5 en fase 2, y uno persigue al héroe). Fase 2 al 50 %: más rápido y más rayos. Sprite del atlas del élite a mayor escala, intro propia y barra de vida eléctrica. Al vencerlo: pantalla de victoria y regreso al selector, como antes.
+   (Identifiqué "el reo de los relámpagos" como el C-509 élite; si te referías a otro, dímelo.)
+3) COFRES (mismos del parque: 2 golpes, una vez por partida): 12. Los de emboscada aparecen al terminarla (calle 1 x2, sala 2, sala 4, sala 5, sala 6 x2 —tamal/chocolate/cresta/amuleto—, calle final x3). En el subsuelo: uno de enchiladas al final de la sala 3 y uno de tamal sobre la pasarela alta de la sala 4. Los cofres ahora se dibujan en la calzada y solo en su capa.
+4) MUROS DESTRUIBLES (3 golpes, los de siempre): 1) obra pública en la calle justo antes de bajar al pozo (bloques de concreto con franja naranja y blanca); 2) puerta de la sala 3 a la 4; 3) puerta de la sala 5 a la 6; 4) muro de la presa, que tapa los cofres de la sala 6. Los del subsuelo usan sillares con grietas.
+5) El muro junto al monumento (al inicio) que había probado se quitó; no queda ninguno ahí.
+
+PRUEBAS (WEBGL, motor real): recorrido de las salas 4-6 y capturas; salto máximo medido (46 px de alto, ~83 de largo) contra todos los huecos y escalones; las 3 losas móviles cargan al héroe (horizontal y vertical); muros bloquean y se rompen a golpes; jefe: intro, garra, minigun, onda, relámpagos (aviso y caída), fase 2 y derrota → pantalla de victoria (el regreso al selector no corre en el banco de pruebas); sin errores en consola. Todo el efecto del jefe es rectángulos (sin imágenes nuevas).
+NO verificado: celular/control con MEDIDOR FPS; CLÁSICO a fondo; cómic/Game Boy/8 bits; recorrido completo a mano de principio a fin.

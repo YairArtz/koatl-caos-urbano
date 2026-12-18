@@ -1,0 +1,39 @@
+KOATL CAOS URBANO · R228 (base R225; reemplaza a R226 y R227, que no se subieron al repositorio)
+==========================================================================================
+
+QUÉ CAMBIA (respecto a R227, que era la misma ruta con la alcantarilla como pasillo recto)
+RUTA SECRETA 1 · CALZADA DE GUADALUPE. Largo 4555 px (la alcantarilla ahora mide 1600 px, x 1450-3050).
+1. ALCANTARILLA REHECHA en 3 salas distintas, con alturas de piso, techo y arquitectura propios:
+   - Sala 1 · Colector (ladrillo): canal de agua café con 3 plataformas de rejilla, vapor, pilares, tuberías y escalera ascendente de 3 niveles hasta la puerta.
+   - Sala 2 · Válvulas (placas de metal remachadas): pasarela ALTA con barandal (monedas, gema y cura) y camino BAJO con la emboscada (arena 2180-2500), válvulas y tuberías gruesas.
+   - Sala 3 · Cisterna (sillares grandes con musgo): poza ancha de agua café con columnas y 4 plataformas, escalerilla de salida.
+   - Entre salas: dinteles bajos de piedra (el techo baja y no se puede saltar bajo ellos). Aposento de entrada con techo bajo.
+2. TEXTURA IGUAL QUE EL CUARTEL Y LA FÁBRICA: todo se pinta con las mismas herramientas del juego (prPix, cuLad, fbEsc, fbImg): paleta de 9 tonos azul grisáceo, tramado Bayer 4x4, ruido fijo y píxeles a la mitad del tamaño (se pinta al doble y se dibuja a .5). Se cachean patrones y piezas chicas una sola vez; el bucle solo rellena rectángulos con patrón.
+3. BAJAR/SUBIR POR LOS POZOS: ya no hay animación deslizante. ABAJO/ARRIBA hace fundido a negro y apareces al pie (o al borde) de la escalerilla; la entrada se bloquea mientras dura el fundido (no se puede saltar ni avanzar a medias) y la cámara se coloca de golpe. También al reaparecer tras morir abajo.
+4. SIN CALLE ABAJO: dentro de la alcantarilla ya no se ve nada de la calle (ni casas ni capa cercana); solo el tiro de la escalerilla subiendo a la losa.
+5. VAPOR CON PIXELFX: columna horneada con las partículas de vapor de pixelfx (fx/vapor.js, bakecolor.mjs; 8 cuadros en bucle, 48x84, assets/sprites/vapor-r228.webp). Avisa con un resoplido chico y suelta la columna entera (el daño y los tiempos no cambian).
+6. FOLLAJE CON TEXTURA: árboles y setos del parque (pl_encino, pl_olivo, pl_roble, pl_joven, pl_arbusto, pl_arbusto2, pl_mata) llevan racimos de hojas, luz desde arriba y tramado Bayer con la rampa de verdes del propio sprite (calzada_cerca_r228.webp).
+7. FIN DE LA RUTA: al final (con el mini-jefe vencido) sale la PANTALLA DE VICTORIA como la de un nivel normal (chip "RUTA SECRETA") y al continuar vuelves al SELECTOR DE NIVELES; la ruta queda marcada (+1000 la primera vez, nodo SECRETA en el selector).
+8. Calzada final (3050-4555) igual que antes, solo recorrida +655 px: 2 emboscadas más duras, bancas con curas y mini-jefe A-078 al final.
+Todo lo demás sigue igual a R227 (calle con monumento, faroles pixelfx, obra pública, entrada ARRIBA en x 517 del nivel 1, miniatura del selector). Menú: etiqueta R228.
+
+PRUEBAS (navegador de pruebas, motor real)
+- Fundido al bajar/subir por ambos pozos, barreras de la calle y bajar de nuevo: OK; cámara pasa de 0 a 140 en un solo cuadro (sin deslizarse). Reaparecer en punto de control de la sala 3: OK.
+- Arena de la sala 2: cierra, oleadas y abre al vencerlas. Cruce del canal saltando: OK. Mini-jefe vencido y pantalla de victoria con chip RUTA SECRETA: OK; al continuar llama a salirSelector212 (en el arnés solo se comprobó la llamada).
+- WEBGL contra CLÁSICO en sala 1, 2 y 3: iguales (<0.2 % de píxeles distintos por animación).
+- Recursos: alcantarilla ~1-2 ms por cuadro (paso+render) en el arnés, 0 patrones nuevos por cuadro; texturas de 64-160 px; el arte se precalienta (~85 ms) durante el fundido a negro de la entrada.
+PENDIENTES
+- Revisar en celular/mando con el MEDIDOR FPS, y los modos cómic/Game Boy/8 bits (no se verificó píxel a píxel).
+- La intro del nivel lanzado desde el selector sigue diciendo "CENTRO HISTÓRICO · NIVEL 1 DE 13".
+- La escalerilla no tiene sprite de trepar: el fundido evita mostrarlo.
+- No se subió nada a GitHub.
+
+ARCHIVOS: index.html, sw.js (versión koatl-caos-r228-…), assets/fondos/calzada_casas_r228.webp, calzada_cerca_r228.webp, assets/sprites/luz-farol-r228.webp, luz-lampara-r228.webp, vapor-r228.webp (se quitan los r227, que no estaban en el repositorio).
+
+
+AÑADIDO AL CIERRE DE R228
+- Diálogo antes del pozo (una vez por partida): al acercarse a la entrada de la alcantarilla (x 1340-1447, sin enemigos cerca) el personaje (Julián o Koatl, con su nombre y retrato) habla en la caja del Cuartel: «Creo que no podré pasar por obras públicas... puaj, tendré que seguir por el drenaje.» / «Además siento presencias allá abajo...». El juego se detiene mientras habla; ENTER/clic avanza.
+- REGLA: la caja de diálogo NO tapa al personaje. En la calzada va por encima de su cabeza (patch 10b: by=clamp(p.y-camY-110,44,H-58)). Verificado con captura (Julián y Koatl). Regla agregada a CLAUDE.md.
+- Miniatura de la ruta en el selector: Koatl frente a la Caja del Agua (mini_sec1.webp, 192x96).
+- Al terminar la ruta: pantalla de victoria normal (chip RUTA SECRETA, CALZADA DE GUADALUPE) y regreso al selector de niveles (salirSelector212). Probado hasta la pantalla; el regreso real al selector no se puede probar en el arnés (sessionStorage bloqueado).
+- Nota de pruebas: en el arnés, render() suelto no refresca el texto en caché de WebGL; se verificó con el ciclo real (dibujo209 + render + cuadroFin) y en CLÁSICO.
