@@ -1,0 +1,23 @@
+R234 · AJUSTES A LA RUTA SECRETA 2 (CATACUMBAS OLVIDADAS) + FONDO DE LA RUTA 1
+(Base: R233. El sistema de llaves, la llave en Alcantarillas, la puerta en Túneles Perdidos, las 2 compuertas y la progresión no cambian.)
+
+RUTA 2
+- Plataformas fantasma: ahora se dibujan con el mismo look morado del Cuartel (cuerpo morado, borde claro, brillo, partículas y contorno parpadeante al ocultarse) y aparecen/desaparecen en secuencia (ciclo 3.6 s, visibles 2.6 s, desfasadas). Antes en el túnel se veían como losas lisas.
+- Energía negativa de la alberca más baja (superficie a y=160): las plataformas quedan levitando sobre ella. Sigue matando al tocarla.
+- Picos: ninguno a ras de suelo. Los de la galería y el pozo van en fosos hundidos de 40 px; los del pozo y el barranco ya estaban hundidos.
+- Arcos: los arcos de adorno ya no se empalman con los arcos de checkpoint (filtro de distancia en tunel3.py).
+- Antorchas: de 15 a unas 38, repartidas en todos los pasillos, sin encimarse con arcos ni checkpoints.
+- Pasillos menos lineales: bóvedas altas en la entrada, descenso, repisas, alberca, sala de compuertas, antesala, repisa de arena y sala del jefe; nave alta en la galería; estalactitas; escalones/balcones de piedra en la entrada, la sala y la repisa de la arena; telas de araña en las bóvedas.
+- Elementos de catacumba (dibujados por código, tramado Bayer y ruido, cacheados una vez): nichos con calaveras, pilas de cráneos, lápidas con cruz, ataúdes en pared, huesos y calaveras sueltas (15 en toda la ruta).
+- Al abrir la ruta con la llave (primera vez) ya queda registrada y guardada: aparece en el selector aunque se pierda antes de terminarla.
+- Alberca: fantasmas de 80 px, móviles de 80 px (1070-1110 y 1340-1380), fantasma 3 en x=1480.
+- Premio del subjefe: sigue 'quetzal' (provisional, de Túneles Perdidos). Pendiente que lo definas.
+
+RUTA 1 (Calzada de Guadalupe)
+- Fondo de casas (calzada_casas_r234.webp): en los 4 puntos de fuga se integró el gráfico de casas lejanas que pasó el usuario (reducido a bloques de 2x2 y cuantificado a la paleta de 54 colores del fondo, bajado 10 px). Se quitó la costura de 12 px (casa con hueco) cerca del píxel 2780 del fondo (el fondo mide 12 px menos de ancho).
+- Rocas de la obra pública en la boca de los pozos: más juntas entre sí y asentadas al suelo (secreto1_logica.js).
+- Se elimina assets/fondos/calzada_casas_r231.webp (ya no se usa).
+
+PROBADO (versión final, WEBGL): bot cruza la alberca con las fantasma nuevas; pozo (ida y vuelta con montacargas) y galería; barranco; capturas de todas las zonas de la ruta 2; fondo de la ruta 1 en juego en el primer punto de fuga; guardado con la ruta marcada al abrirla (se llamó al guardado con sec=2).
+NO PROBADO: recorrido continuo de principio a fin; combate real completo (el usuario probó el de Cyber Mágico en R233 y dijo que está bien); selector en vivo tras abrir la ruta y perder; los otros 3 puntos de fuga del fondo en juego (solo en el recurso); costura quitada vista en juego (solo en el recurso); CLÁSICO en toda la ruta; celular.
+Cambian: index.html, sw.js, assets/fondos/calzada_casas_r234.webp (nuevo), se elimina assets/fondos/calzada_casas_r231.webp.
