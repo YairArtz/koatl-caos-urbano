@@ -1,0 +1,12 @@
+KOATL CAOS URBANO R243 - Nivel 6: palanca para la reja P04 (incluye R242, R241 y anteriores)
+
+INTEGRADO
+- niveles/nivel6_datos.js = tu export nuevo: interruptor en (1860,-2320) que abre la puerta 4 (reja en (1440,-2100)).
+- La puerta del nivel secreto sigue elevada (y -2716): tu export trae el valor viejo (-2676) porque ese objeto no está en el editor, así que lo conservé corregido. Si exportas de nuevo, volverá a -2676 y hay que avisarme.
+- Etiqueta R243 y caché del sw.js nuevas. Los otros 12 niveles y las rutas secretas quedan idénticos.
+
+PROBADO (R243 final, WEBGL)
+- Al golpear la palanca se activa, sale "¡INTERRUPTOR! · SE ABRIÓ UNA COMPUERTA" y la puerta 4 pasa a abierta.
+- Sin errores de consola.
+NO PROBADO
+- Cruzar a pie la reja ya abierta, recorrido completo del nivel, CLÁSICO, celular, otros navegadores, escritorio.
