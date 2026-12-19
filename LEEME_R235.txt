@@ -1,0 +1,18 @@
+KOATL CAOS URBANO R235 - Auditoria ruta secreta 2 (Catacumbas Olvidadas)
+
+CORREGIDO (causas raiz)
+- Las bovedas bajo la galeria atravesaban su piso (y=-180): cofre, interruptor, cura, antorcha, lapida y la arena quedaban flotando/sin piso y los enemigos caian. Ahora el piso de la galeria es continuo (x1100-1680).
+- Fosos de picos que estaban dentro de la arena movidos fuera (x1540-1640).
+- Estalactita que bloqueaba el montacargas 1 eliminada.
+- Plataformas decorativas inalcanzables rehechas con saltos <=44 px (sala, entrada, repisa) y monedas colocadas sobre ellas.
+- Antorcha/cura en alturas viejas reubicadas; monjes que patrullaban escaleras/fosos reubicados sobre piso.
+- Nueva auditoria de datos (audit.py/audit2.py): todos los puntos clave (cofres, interruptores, puntos de control, curas, salida, jefe, arenas) alcanzables; 0 tramos inalcanzables.
+
+PROBADO (en el archivo final R235)
+- Capturas de galeria, arena, montacargas 1, pozo, sala, entrada, repisa: piso y objetos apoyados, sin bloque en el montacargas.
+- Bots: t75 (galeria/montacargas), t74 (pozo), t76 (barranco), t65 (alberca) pasan.
+
+NO PROBADO
+- Emboscada de la arena de la galeria jugada en vivo con combate real (en la captura no se disparo); solo verificado que hay piso y enemigos sobre suelo en datos.
+- CLASICO vs WEBGL en esta ruta, celular, recorrido continuo completo con combate.
+- Premio del subjefe sigue provisional (quetzal).
