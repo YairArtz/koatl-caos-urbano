@@ -1,0 +1,17 @@
+KOATL CAOS URBANO R240 - Ruta 2 (Catacumbas) con tus cambios nuevos + R238/R239 acumulados
+
+INTEGRADO
+- secreto2_datos.js = el exportado por tu editor (13:21): sala de lava con plataformas que se rompen (x1600-1880), cámara alta con emboscada (x2780-3160, y-280), compuerta alta con su interruptor, columna de fantasmas hacia la vida extra, cofre de cresta, gemas y monedas nuevas.
+- Incluye R238 (corrección anterior de la ruta) y R239 (modo editor CaosEditor + niveles en archivos niveles/nivelN_datos.js; ver FORMATO_NIVELES.md).
+- Etiqueta R240 y caché del sw.js nuevas.
+
+PROBADO (R240 final)
+- Los datos de la ruta 2 dentro del juego son idénticos a tu archivo.
+- Bots de recorrido: pozo, galería/elevador, barranco y emboscada 1 de Catacumbas (igual que antes). Previas de ruta y enlace de compra sin cambios.
+- Modo editor: iframe + postMessage con el juego R240 (listo, cargarArchivo, camara, error con datos malos).
+- Capturas de la cámara alta, la sala de lava y la columna de fantasmas.
+- Revisión de estructura de la ruta (pisos de arenas y enemigos, objetos dentro de roca, elevadores, puertas): sin errores reales; los marcados en el borde del foso (x1480) son el mismo borde de siempre y la emboscada se completa.
+NO PROBADO
+- Emboscada de la cámara alta (x2780-3160) en juego: no hay camino a pie hasta ella (se llega con el arma lejana futura).
+- Alcance de objetos inalcanzables a propósito (interruptor 2240,-280, cofre cresta, 2 gemas, 8 monedas): intencional por el arma lejana.
+- Recorrido completo con un bot de doble salto; celular, CLÁSICO fuera del Centro Histórico, otros navegadores, escritorio.
