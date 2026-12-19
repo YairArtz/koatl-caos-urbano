@@ -1,0 +1,22 @@
+KOATL CAOS URBANO R244 - Nivel 14 nuevo: ZONA UNIVERSITARIA: EXTERIORES (incluye R243 y anteriores)
+
+SUPUESTOS (avísame si algo no te late)
+- Reutilicé assets y enemigos existentes (cyber1-3, subjefe Cyber Reo Rojo, parque, bancas, faroles, botes). Sin sprites nuevos.
+- Se desbloquea tras el nivel 13. Al salir muestra "ZONA UNIVERSITARIA: PRÓXIMAMENTE" (niveles 15 y 16 pendientes).
+- Árboles con textura pixelada (follaje de la calzada). Cielo nublado con nubes pixel art y edificios lejanos con parallax.
+- NO hice el águila azul de la plaza: mi versión salía mal; si tienes el gráfico, pásamelo.
+- Para el nivel 16 queda anotado: lluvioso.
+
+NIVEL 14
+- 6800 px, calle a nivel de suelo; sube por escaleras a balcones y azoteas (pisos 71, -9, -89), elevador en la Física.
+- Edificios: Facultad (rojo), DIR, A, B, C, Instituto de Física, E, D. Banquetas con borde amarillo, jardineras amarillas.
+- 6 arenas, 6 cofres, tienda, subjefe al final, historia sobre Dra. Malinali Galván.
+
+PROBADO (build final, WEBGL)
+- Capturas de x=300, 1000, 2450, 3200, 4300, 5000, 5600, 6400.
+- Las 6 arenas se activan y se completan; aparece el subjefe (hp 130) en x≈6483.
+- Transición 13→14 y salida de 14 → pantalla "PRÓXIMAMENTE" (con el bloqueo del demo desactivado en la prueba).
+- Costo por cuadro ≈0.5 ms. Carga en CLÁSICO sin errores. Sin errores de consola.
+NO PROBADO
+- Celular/memoria, recorrido completo a pie con saltos reales, elevador, terrazas del D, matar al subjefe y salir en flujo real, miniatura del selector, texto de historia en HUD, CLÁSICO más allá de la carga.
+- Nivel 6: sigue pendiente tu respuesta sobre conservar siempre la corrección y -2716 en cada re-export.
