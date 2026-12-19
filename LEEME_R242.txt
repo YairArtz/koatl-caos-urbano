@@ -1,0 +1,12 @@
+KOATL CAOS URBANO R242 - Nivel 6: entrada al nivel secreto elevada (incluye R241: tu nivel 6 corregido, y R238-R240)
+
+CAMBIO
+- Nivel 6, puerta secreta (puertasSecretas): y -2676 -> -2716 (x, ancho 24 y alto 56 iguales). Antes su base quedaba 40 px metida en el piso (piso en y -2660); ahora la base apoya sobre el piso. El objeto no está en el editor: el cambio está hecho en niveles/nivel6_datos.js.
+- Etiqueta R242 y caché del sw.js nuevas.
+
+PROBADO (R242 final, WEBGL)
+- La puerta se ve completa sobre el piso; con la llave abre y al caminar hacia ella entra a CATACUMBAS OLVIDADAS sin errores de consola.
+- Datos de los otros 12 niveles y rutas secretas idénticos a R241.
+NO PROBADO
+- Puerta sin llave en R242, recorrido completo del nivel con bot, CLÁSICO, celular, otros navegadores, escritorio.
+- El arma (2430,-2674) queda delante de la puerta; no la moví.
