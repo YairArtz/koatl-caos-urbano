@@ -1,0 +1,20 @@
+R233 · RUTA SECRETA 2 RECONSTRUIDA: CATACUMBAS OLVIDADAS
+(Base: R232. Todo lo demás queda igual. El sistema de llaves, la llave en Alcantarillas y la puerta en Túneles Perdidos no cambian.)
+
+TÚNEL NUEVO (rehecho de cero, ~3600 x 760 px; otra estructura y otra clave de color: jade, turquesa, morado en la alberca, ocre en la sala del jefe). Ya NO usa el fondo/sala de pilares de Túneles Perdidos.
+1) ENTRADA: pasillo con arena de 2 oleadas (monje de la Garduña, espectro, reo fuerte). Checkpoint.
+2) DESCENSO: escalera caminable.
+3) ALBERCA MORADA: fosa de 720 px de energía negativa (efecto de lava del túnel original, pixelada; tocarla cuesta una vida). Se cruza con 3 plataformas fantasma (aparecen/desaparecen y parpadean antes) alternadas con 2 móviles. Tirador en la orilla de llegada.
+4) SALA DE COMPUERTAS: dos compuertas, cada una con su interruptor (se golpean). Dos desvíos:
+   - GALERÍA (arriba): montacargas, picos, arena de 2 oleadas, cofre y el interruptor 2.
+   - POZO (abajo): se entra por un hoyo; picos, foso con piedra, cofre, vida extra, interruptor 1 y montacargas para volver.
+5) ANTESALA: checkpoint, cura y cofre.
+6) BARRANCO DE PICOS: piso lleno de picos, sin salida ni regreso; caer cuesta una vida. 5 saltos: móvil vertical, fantasma, plataforma que se rompe y móvil horizontal.
+7) Repisa con arena de 3 oleadas y SUBJEFE: CYBER MÁGICO (ya no Nahual Oscuro; premio: quetzal). Al vencerlo y salir por la derecha: victoria, +1000 la primera vez y el nodo secreto queda en el selector.
+Monjes de la Garduña normales en la entrada, descenso, ramas, sala y arenas.
+Ajustes de motor: terreno del nivel a 440 (el piso de "caída al vacío" ya no mata en el pozo); `fosoMortal` (zona de caída mortal, en llaves_sec.js); miniatura nueva del selector.
+Decisiones: no usé la zona de textura "E" en la alberca (en mi prueba bajaba el rendimiento a ~20 ms por cuadro); el barranco mide 40 px de profundidad para que los picos se vean en pantalla (caer mata igual).
+
+PROBADO (versión final, WEBGL): bot cruza la alberca, el barranco, el pozo (ida y vuelta con montacargas) y la galería; interruptores y compuertas (bloquean y abren); caída al barranco mata; arena final; Cyber Mágico aparece con banner, muere (con su vida bajada por script) y la salida lleva a victoria y menú; arranque desde el selector; escalera del descenso a pie; rendimiento ~3 ms por cuadro (headless) en la alberca.
+NO PROBADO: recorrido continuo de principio a fin (se probó por tramos); combate real completo contra Cyber Mágico y con enemigos reales en las arenas; llegar a pie a la llave del pozo derecho de Alcantarillas (solo colocado arriba); celular; CLÁSICO en toda la ruta (solo capturas sin errores); vibración/optimización en celular.
+Cambian: index.html, sw.js. Sin assets nuevos.

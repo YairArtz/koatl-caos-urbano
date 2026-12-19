@@ -1,0 +1,18 @@
+R232 · LLAVES SECRETAS + RUTA SECRETA 2: CATACUMBAS OLVIDADAS
+(Base: R231; lo demás queda igual.)
+
+1) SISTEMA DE LLAVES SECRETAS (general, datos por nivel: L.llavesSecretas y L.puertasSecretas, id 1-8)
+ - Llave turquesa con halo punteado. Al tomarla: panel "¡ENCONTRASTE UNA LLAVE SECRETA! / ÚSALA PARA ABRIR UN CAMINO DESCONOCIDO" (el texto cabe en su recuadro), +500 pts, sonido y chispas.
+ - Puerta secreta sólida con cerradura turquesa. Sin llave: "CERRADO · NECESITAS UNA LLAVE SECRETA". Con la llave del mismo id: se abre, gasta la llave y avisa "¡CAMINO ABIERTO!". Una vez abierta, entrar por ella lleva a la ruta.
+ - HUD: iconos turquesa de las llaves que traes. Se guardan en la partida (lsh/lsu) y en el reinicio del nivel.
+2) LLAVE: en EL SUBSUELO: ENTRADA A LAS ALCANTARILLAS, arriba del pozo derecho (donde terminan las rocas del zigzag). Agregué 2 repisas de roca más (a 60 px, igual que las demás) para llegar.
+3) PUERTA: en RETORNO A LOS TÚNELES PERDIDOS, en la sala de arriba a la derecha (la del arma), en la pared del fondo (el cuarto que marcaste en verde).
+4) RUTA SECRETA 2 · CATACUMBAS OLVIDADAS (túnel nuevo de 2540 x 900 px, contra 3180 x 3080 de Túneles Perdidos):
+ - Mismo motor de túneles pero estructura distinta: sala de entrada, escalera que baja, salón de pilares con emboscada (3 oleadas), cámara del tesoro escondida (muro rompible, 3 cofres + 1UP), foso con picos que se cruza con una plataforma móvil, escalera final a la sala del subjefe (Nahual Oscuro, 55 de vida).
+ - Paredes con otra clave de color (ocre rojizo, ciruela, azul, verde y magenta en la cámara del tesoro).
+ - Incluye monjes de la Garduña normales (3 sueltos y en las oleadas del salón), espectros, espectro azul y fuerte.
+ - Al terminar: pantalla de victoria (+1000 la primera vez) y la ruta queda en el selector de niveles como nodo SECRETA justo después de los Túneles Perdidos.
+5) Generalicé las rutas secretas: entrada/arranque/selector ya no son solo de la Calzada.
+Probado (WEBGL y CLÁSICO el sistema de llaves; WEBGL el túnel): llave -> puerta -> entrada al túnel, arranque desde el selector (con partida simulada), recorrido por capturas de las 9 zonas, plataforma móvil del foso (se sube), arena, aparición del jefe, pickup de la llave en el pozo, sin errores de consola.
+NO probado: recorrido completo a pie de principio a fin (solo por tramos y teletransportes), vencer al jefe y la pantalla de victoria de esta ruta, celular, CLÁSICO dentro del túnel nuevo, selector con la interfaz real (probé el arranque, no el clic en el menú), saltar a pie hasta la llave del pozo, optimización del túnel nuevo en celular. La pantalla "PREPÁRATE" al entrar desde el selector muestra el nombre del nivel anfitrión (Túneles Perdidos).
+Cambian: index.html, sw.js. Sin assets nuevos.
