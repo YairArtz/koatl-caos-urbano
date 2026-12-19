@@ -1,0 +1,17 @@
+KOATL CAOS URBANO R237 - Enlace de compra nuevo (R235B) + previa de Calzada con monumento y árboles
+
+INTEGRADO DE R235B (otro agente)
+- Enlace de COMPRAR: https://caosurbano.yairartz.com/comprar.html (antes yairartz.github.io/.../comprar.html, que no carga con datos de Telcel). Las 2 copias del enlace (menú y juego), como dirección completa. NO BORRES el archivo CNAME del repositorio.
+- Etiqueta del menú y caché del sw.js nuevas (R237). Se integró en el parche de build (no se tocó nada más del juego).
+
+CAMBIO
+- Previa de la Calzada: ahora con las mismas capas del nivel: cielo, casas lejanas y la capa cercana con el MONUMENTO y los ÁRBOLES. Arranca con el monumento a la izquierda del héroe y los árboles van entrando desde la derecha con un avance lento. Piso a la altura de los pies del héroe. Sin arte nuevo.
+- (R236) Pantallas previas de las rutas Calzada y Catacumbas desde el selector.
+
+PROBADO (R237 final)
+- Enlace de compra: CaosLicencia.comprarUrl = https://caosurbano.yairartz.com/comprar.html y no queda ninguna copia del enlace anterior en index.html.
+- Previa de Calzada con monumento y árboles (capturas a 0.6 s, 6 s y 14 s); textos dentro de sus recuadros; el héroe no queda tapado.
+- Confirmar desde cada previa entra a su ruta (Calzada y Catacumbas).
+NO PROBADO
+- Compra real con Mercado Pago desde el juego, celular, WEBGL vs CLÁSICO, la versión de escritorio.
+- Flujo real desde el selector con licencia activada (se probó llamando la misma secuencia).
