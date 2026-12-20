@@ -1,0 +1,24 @@
+KOATL CAOS URBANO R245 - Nivel 14: cielo, fondo, lluvia con relámpagos y previa rehechos (incluye R244 y anteriores)
+
+CAMBIOS
+1) CIELO desde cero: techo de nubes y nubes sueltas en bandas planas posterizadas (estilo de tus referencias), con deriva lenta del viento. Pasa de nublado claro a tormenta oscura según avanzas.
+2) FONDO: los edificios lejanos ahora son las mismas fachadas del campus (Facultad roja, adobe, ladrillo, crema, concreto, domo) a media escala y con bruma, en 2 capas con parallax. Se quitaron los edificios del Centro.
+3) ARBOLEDA LEJANA (la que no tenía textura): ahora lleva la textura pixelada de follaje (uni_bosque_r245.webp). Los árboles de primer plano ya la traían.
+4) LLUVIA progresiva: empieza ligera hacia x≈1100 y llega a aguacero en la zona del subjefe. 3 capas de gotas (lejana, media, cercana), salpicaduras y reflejos de mojado en la banqueta, escena que se oscurece. Los faroles se encienden con la tormenta (luz horneada de pixelfx, la de la ruta de la calzada).
+5) RELÁMPAGOS solo desde x≥5500 (llegada al subjefe): rayo ramificado, destello del cielo y trueno sintetizado sincronizado.
+6) AUDIO: tu rain_thunder_loop.wav pasó a lluvia-tormenta-r245.mp3 (mono, 44.1 kHz, 56 kbps, 180 KB; antes 4.5 MB), normalizado +11 dB. Suena en bucle solo en el nivel 14, con volumen que sube con la lluvia; se carga la primera vez que entras al nivel y se corta al salir.
+7) PREVIA del nivel 14: estática, con la Facultad de Ingeniería (bloque rojo con escudo y letrero) y edificios del campus, banqueta con borde amarillo y jardineras.
+Archivos nuevos: assets/parque/uni_bosque_r245.webp, assets/audio/lluvia-tormenta-r245.mp3. Cambian: index.html, sw.js, calzada_casas_r245.webp (solo renombrado).
+
+SOBRE PIXELFIX/PIXELFX: revisé los recursos de pixelfx del juego. Útiles y usados: luz de farol. Descartados: rayos-r199 (son haces de luz, no relámpagos), chispas, humo y vapor (no encajan con lluvia). No encontré un paquete aparte llamado "Pixelfix" en Drive ni en tus chats; si es una carpeta tuya, pásamela.
+
+PROBADO (R245 final, WEBGL)
+- Capturas: inicio con lluvia ligera (x2450), tormenta con farol encendido (x5420), relámpago en x5300 y en techo de Física, previa.
+- 6 arenas se activan y completan; el subjefe aparece (hp 130, x≈6483).
+- Transición 13→14 y previa; carga en CLÁSICO sin errores; sin errores de consola.
+- Costo por cuadro ≈0.4-0.5 ms.
+- El mp3 decodifica (25.6 s, mono).
+NO PROBADO
+- Sonido real (en el arnés no hay audio): volumen de la lluvia, empalme del bucle, trueno.
+- Celular/memoria, recorrido completo a pie, elevador, matar al subjefe y salir en flujo real, miniatura del selector, CLÁSICO más allá de la carga.
+- Nivel 6: sigue pendiente tu respuesta sobre conservar siempre la corrección y -2716 en cada re-export.
