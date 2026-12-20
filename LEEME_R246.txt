@@ -1,0 +1,25 @@
+KOATL CAOS URBANO R246 - Nivel 14: cielo extendido, fondo sin 2º edificio rojo, suelo sin parpadeo, previa corregida y ESTUDIANTES RESCATABLES (incluye R245 y anteriores)
+
+CAMBIOS
+1) CIELO hacia arriba: encima de los edificios ya no se ve dónde termina; la capa de nubes continúa hacia arriba (copia volteada, sin costura).
+2) FONDO: quité la Facultad roja de las tiras lejanas (solo hay una, la de la previa). La reemplazan crema/adobe/ladrillo.
+3) SUELO Y ARBUSTOS "que se movían": el lienzo es 2x y la cámara avanza en medios píxeles, pero el suelo, los arbustos, el follaje lejano y las tiras de fondo se redondeaban a píxel entero y se desfasaban al avanzar. Ahora todo usa el mismo medio píxel que la cámara.
+4) PREVIA: Julian baja a su banqueta (pies a y=144, igual que en el Cuartel); la banqueta de la previa bajó con él.
+5) ESTUDIANTES (rehenes, mismo recurso del parque): 4 estudiantes de tus hojas (hombre sudadera azul, mujer vino con lentes, hombre azul/gris con gafete, mujer chamarra verde con gorra). Acorralados temblando, agachados o sentados con "¡AYUDA!"; al caer los enemigos de su zona quedan libres, "¡GRACIAS!", 500 pts, 6 monedas y corren. Marcador "RESCATADOS n/4". Grupos: x1100 (1), x1610 (2), x3630 (1).
+   Sprites: recorté cada cuadro de tus hojas, quité la sombra gris del piso (solo la sombra, sin comerme el sprite), los reduje a la escala de los personajes del parque (~41 px lógicos de alto), ajusté a la paleta original, quité píxeles sueltos y grises de la orilla, y les puse contorno negro fino continuo. Hojas de 18 cuadros: 0-5 correr, 6-11 liberados (la misma zancada, saltando), 12-17 miedo de pie / agachado / sentado.
+6) CORRECCIÓN: las texturas uni_* (árboles, arbustos, arboleda) no estaban en el HTML único de R244/R245 (sí en la PWA); ya están.
+Archivos nuevos: assets/parque/alu0..3_r246.webp. Cambian: index.html (incluye los datos de rehenes del nivel 14), sw.js, calzada_casas_r246.webp (solo renombrado).
+Nivel 6: conservada la corrección de la puerta secreta (y -2716).
+
+SUPUESTOS
+- Los cuadros "liberados" reusan la zancada de correr (no hay sprites de celebración); dime si me pasas otros.
+- Los liberados corren hacia atrás (izquierda) para no estorbar el avance.
+- Hay solo 4 estudiantes; si quieres más grupos o repetir personajes en otras zonas, lo agrego.
+
+PROBADO (R246 final, WEBGL)
+- Rehenes: acorralados visibles, se liberan al matar a los de su zona (4/4, +1500 pts, monedas, "¡REHENES LIBRES!"), liberado corriendo; también en CLÁSICO.
+- Cielo encima de azotea (cy -175): sin borde. Previa: Julian sobre la banqueta.
+- 6 arenas, subjefe (hp 130, x≈6483), sin errores de consola, ≈0.6 ms/cuadro.
+NO PROBADO
+- El fin del parpadeo del suelo/arbustos al avanzar: lo corregí por diagnóstico (medio píxel), pero no pude verlo en movimiento en el arnés; confírmame en tu equipo.
+- Sonido, celular/memoria, recorrido completo a pie, elevador, subjefe en flujo real, grupo 3 (x3630) visualmente en el borde de la rampa.
