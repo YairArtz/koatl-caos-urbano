@@ -1,0 +1,23 @@
+KOATL CAOS URBANO R251 - Más estudiantes en peligro, Titán tratado como jefe y diálogo final (incluye R250 y anteriores)
+
+CAMBIOS
+1) ESTUDIANTES EN PELIGRO: de 3 grupos / 4 personas a 5 grupos / 7 personas (1 o 2 por grupo): x1100 (1), x1610 (2), AZOTEA del edificio B x2965 (1, con 2 villanos en el techo), x3630 (2) y x5930 (1, cerca de la arena final). Se liberan al caer los villanos de su zona, como antes; el marcador cuenta 0/7. Las monedas de recompensa del grupo de la azotea caen a la altura del techo.
+2) MEJORA DE MOVIMIENTOS (hoja de cada estudiante: 0-11 carrera, 12-13 de pie asustado/manos arriba, 14-15 encogido, 16-17 sentado). Antes solo usaban 4 de los 18 cuadros al correr y brincaban con cuadros de carrera. Ahora:
+ - Acorralados: alternan miedo de pie, encogido, sentado y encogido (ciclo con temblor) y miran hacia Koatl.
+ - Liberados: saltito de agradecimiento con las manos arriba (12-13), luego corren con el ciclo completo de 12 cuadros (paso ligado a la velocidad) y polvo al apoyar.
+ - Azotea: tras agradecer corren y se desvanecen.
+ (Hay 4 modelos de estudiante, alu0-alu3, no 3; todos se usan.)
+3) TITÁN COMO JEFE: durante su pelea Koatl ya no se destransforma a Julián (igual que con Lumbravo y Xantoz). Aplica también a la escena del monitor.
+4) DIÁLOGO FINAL: al ser destruido (tras ¡VENCIDO! y la explosión) Koatl dice: "Uff, eso estuvo bastante rudo... pero es una buena señal, a partir de este punto debo tener aún más cuidado...". La salida del nivel espera a que termine.
+Cambian: index.html, sw.js, calzada_casas_r251.webp (renombrado). En el repo los LEEME van en leeme/.
+Nivel 6: conservada la corrección de la puerta secreta (y -2716).
+
+SUPUESTOS
+- La 5.ª zona de rescate (x5930) cuenta solo a los villanos fijos de su zona (cyber1 y tirador); las oleadas de la arena final no cuentan.
+- Los de la azotea no bajan: se desvanecen tras correr (no hay puerta dibujada en el techo).
+
+PROBADO (R251 final, WEBGL; arranque también en CLÁSICO)
+- 5 grupos en captura (azotea incluida); liberación del grupo de 2 y del de la azotea: agradecimiento, carrera y monedas a la altura del techo; contador 3/7 tras liberar 2 grupos.
+- Titán: con peleaJefe activo, 4 golpes que bajan a Koatl a 1.18 de vida no lo destransforman (forma koatl, destr 0); al matar al Titán: ¡VENCIDO!, explosión, diálogo de Koatl en 2 páginas sin desbordes ni tapar al personaje, y la salida se libera después. Sin errores de consola.
+NO PROBADO
+- Que la 5.ª zona (x5930) se libere en una partida real completa; sonido; celular/memoria; equilibrio del nivel con los 2 villanos extra de la azotea.
