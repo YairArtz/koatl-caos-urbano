@@ -1,0 +1,22 @@
+KOATL CAOS URBANO R249 - Titán: orientación, puños completos, efectos a su altura; diálogos dentro de la caja; canción del nivel 14; sonido de monitor tecnológico (incluye R248 y anteriores)
+
+CAMBIOS
+1) DIÁLOGOS de Koatl: se salían de la caja (la frase de la escena 2 usaba una caja de 304 px de ancho de cálculo en una de 176). Ahora cada hablante usa su ancho real, la caja es más angosta (164 px) para no tocar al Titán, y las páginas se reparten parejo (ya no queda "EXPERIMENTOS." sola).
+2) TITÁN volteado: 13 cuadros (reposo, caminar, salto, daño, carga) miraban a la izquierda y los ataques a la derecha, por eso se veía de espaldas y cambiaba de lado al caminar. Los espejé: todos los cuadros miran igual.
+3) PUÑOS CORTADOS: varios cuadros (atk_0, atk_2, salto, cañón, martillo, etc.) estaban recortados recto porque el cuadro vecino de tu hoja los tocaba. Volví a recortarlos desde tus hojas originales recuperando el brazo/puño completo (solo píxeles conectados al brazo). Incluye 14 cuadros ampliados.
+4) EFECTOS ALINEADOS a su estatura (x1.38): rayo (altura, grosor y boca), orbes, aros del cañón, chispas de carga, vapor y brillo del cañón salían a la altura de los otros Cyber. Ahora salen del puño/pecho del Titán.
+5) MÚSICA: tu Uaslp_Fight_Pulse comprimida (MP3 72 kbps estéreo 44.1 kHz, 1.03 MB -> 516 KB, +0.4 dB para igualar el volumen de las otras pistas) como música del nivel 14. Archivo nuevo: assets/audio/uaslp-fight-pulse-r249.mp3, precargado en el PWA.
+6) Titán con canción de jefes: usa jefe-zona-r65 (la de Lumbravo/Xantoz). Durante la escena del monitor sigue la canción del nivel; la de jefe empieza al caer el Titán.
+7) SONIDO del monitor: quité el "espectro" al encender; ahora suena la carga tecnológica de su teletransporte. La voz tecleada de la Dra. también era de espectro: ahora usa su voz propia (tono eléctrico).
+Cambian: index.html, sw.js, calzada_casas_r249.webp (renombrado), assets/sprites/cyber-reo-max-u-r247.webp (atlas), nuevo assets/audio/uaslp-fight-pulse-r249.mp3.
+Nivel 6: conservada la corrección de la puerta secreta (y -2716).
+
+SUPUESTOS
+- "Canción de jefes" = jefe-zona-r65. Si prefieres boss-battle-r164 u otra, es un cambio de una línea.
+- El espejo de cuadros es horizontal exacto; los frames que ya miraban a la derecha no se tocaron.
+
+PROBADO (R249, WEBGL)
+- Capturas de todas las páginas de diálogo (caja sin desbordes, sin tapar personajes); captura de golpes, orbes, rayo, cañón y cohete con el Titán de frente a Koatl y puños completos; música del nivel 14 resuelta a la nueva pista; arranque en WEBGL y CLÁSICO sin errores de consola; la música de jefe se activa tras la escena.
+NO PROBADO
+- Que el audio SUENE en dispositivo real (arnés sin salida de sonido): volumen relativo, empalme del bucle de la canción, sonido del monitor.
+- Todos los cuadros uno por uno en pelea completa (revisé hojas y ataques, no cada frame en movimiento); celular/memoria; derrota/explosión; CLÁSICO en la pelea completa.
