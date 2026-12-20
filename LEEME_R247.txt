@@ -1,0 +1,20 @@
+KOATL CAOS URBANO R247 - Nivel 14: escena del monitor de la Dra. Malinali + subjefe CYBER REO MAX (incluye R246 y anteriores)
+
+CAMBIOS
+1) ESCENA AL LLEGAR A LA ZONA DEL SUBJEFE: barras de cine y aparece el monitor de Malinali (GRANDE, 1.5x, a la derecha y debajo del HUD para que nada lo tape; con aura holográfica cian/violeta sobre la escena, líneas de escaneo, barrido luminoso, flotación, desdoblamiento RGB en las interferencias, destello al encenderse, tinte rojo y sacudida al reír; con encendido tipo pantalla con interferencia). La caja de diálogo va a la izquierda (más angosta para dejar libre el monitor) para no tapar a Koatl ni al jefe. Mientras ella habla, la boca se mueve en bucle (cuadros de MONITOR_1); cuando habla Koatl, ella queda con la sonrisa cerrada. Al terminar su última línea se ríe en bucle (cuadros de MONITOR_2, con risa y sacudida), el monitor se apaga (colapso tipo CRT) y entra el jefe cayendo.
+   Diálogo: Malinali "¿Sigues estorbando Koatl?... por más que te esfuerces, es imposible detenerme." / Koatl "Dra. tus monstruos mecánicos siguen cayendo, no sé qué estás planeando... pero debes dejar de usar reos y gente vulnerable para tus retorcidos experimentos." / Malinali "Como tú digas, héroe... jajaja." Tras la caída, Koatl: "Rayos... este es mucho más grande que los otros... significa que me estoy acercando."
+   Texto con máquina de escribir y voz (Koatl: koaVoz, Malinali: espectroVoz, risa: malRisa). Avanza con el botón de confirmar/toque. El rótulo "SUBJEFE" aparece solo en la caída del jefe.
+2) CYBER REO TITÁN (nivel 14; antes llamado MAX, renombrado para no repetir el del lago; el nombre sale en el rótulo de la caída y en la barra de vida): atlas nuevo de tus 5 hojas (38 cuadros, recortados uno a uno, escala unificada, ~98 px lógicos de alto x1.38 en juego = mucho más grande que los demás), traje VERDE AZULADO (color no usado en ningún Cyber Reo: naranja, negro, rojo, morado, azul ya estaban), fuego protegido al recolorear. Efectos: chispas, onda, puño de fuego, cañonazo y explosión de los otros Cyber (mismo sistema pixel).
+   Es grande, lento y poderoso: avisos de ataque 30% más largos, camina más despacio, sus golpes quitan +1 de daño, 200 de vida, y el blindaje absorbe el 50% del daño si Koatl no tiene las mejoras (los otros Cyber 35%). Ataques: golpe, cohete (puño), martillo (salto) y cañón; en fase 2 (≤50%) se acelera.
+Archivos nuevos: assets/sprites/cyber-reo-max-u-r247.webp (313 KB) y assets/sprites/monitor-malinali-r247.webp. Cambian: index.html, sw.js, calzada_casas_r247.webp (solo renombrado).
+Nivel 6: conservada la corrección de la puerta secreta (y -2716).
+
+SUPUESTOS
+- Poses sin hoja propia: daño usa cuadros de max_3; "salto" usa max_4; derrape/rodilla del martillo no se usan (martillo termina en mart_2).
+- Cuadros de interferencia "COMMS" de tus hojas se usan solo al encender el monitor y de forma esporádica al hablar.
+
+PROBADO (R247 final, WEBGL)
+- Jefe siempre en el piso en golpe/cohete/cañón/libre durante 40 s de pelea simulada (sin flotar); el monitor queda libre de HUD.
+- Escena completa: monitor+texto (no tapa personajes), boca en bucle, risa, apagado, caída, frase de Koatl; control devuelto a Koatl; golpe/cohete/martillo/cañón con efectos; sin errores de consola; arranque en CLÁSICO.
+NO PROBADO
+- Derrota/explosión del Cyber Reo Titán en flujo real (código heredado; mapeo de cuadros de daño sin ver), fase 2 enfurecida a fondo, equilibrio de dificultad, sonido real, celular/memoria (atlas 1536x1019), pelea completa a pie, CLÁSICO en la pelea.
