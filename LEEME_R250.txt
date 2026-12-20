@@ -1,0 +1,21 @@
+KOATL CAOS URBANO R250 - Transformación en Koatl al iniciar la transmisión + Titán con más variedad de ataques (incluye R249 y anteriores)
+
+CAMBIOS
+1) TRANSFORMACIÓN: al encenderse el monitor de la Dra., si llegas como Julián te transformas en Koatl con la misma animación y sonido que con los otros jefes (aura rosa, 1.1 s, destello blanco, +2 de vida). El monitor ya está encendido mientras te transformas y el diálogo de la Dra. espera a que termines. Si ya eres Koatl no cambia nada.
+2) MÁS VARIEDAD en el Titán (ahora 9 ataques):
+ - NUEVO "SISMO": 3 pisotones seguidos (4 en fase 2), cada uno lanza ondas de choque a ambos lados y cada vez más rápidas; se evitan saltando.
+ - PUÑO COHETE DOBLE: 50% de las veces lanza dos puños seguidos (siempre en fase 2).
+ - ORBES: ahora 3 (4 en fase 2) a alturas distintas por tanda (media, baja, intermedia, media) en vez de dos iguales.
+ - Listas de ataque más largas y distintas por distancia (cerca 7, media 9, lejos 9 pasos) para que el patrón sea más difícil de memorizar; sigue sin repetir el mismo ataque dos veces seguidas.
+Cambian: index.html, sw.js, calzada_casas_r250.webp (renombrado). Sin cambios de arte ni audio.
+Nivel 6: conservada la corrección de la puerta secreta (y -2716).
+
+SUPUESTOS
+- La transformación ocurre cuando empieza la transmisión (monitor encendiéndose), no antes de que aparezca.
+- El sismo reutiliza las poses del martillo (mart_0/1/2); si quieres una pose propia, dime.
+
+PROBADO (R250 final, WEBGL)
+- Secuencia completa de la escena empezando como Julián: se transforma (frames de transformación y destello), pasa a Koatl con +2 de vida y el diálogo sigue; sin errores de consola.
+- Captura de los pisotones del sismo y de los orbes; pelea simulada de 2 min: se usaron 8 ataques distintos incluido el sismo (el rayo no salió en esa simulación por la distancia).
+NO PROBADO
+- Sonido real de la transformación en el dispositivo; equilibrio de dificultad (sismo y orbes a 3-4); CLÁSICO en esta escena; fase 2 a fondo; celular.
