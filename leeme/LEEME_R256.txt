@@ -1,0 +1,30 @@
+KOATL CAOS URBANO R256 - Textos y banners: viñetas en todos los avisos, combos a la izquierda y rótulos grandes en la fuente héroe (incluye R255 y anteriores)
+
+CAMBIOS
+1) VIÑETAS DE CÓMIC EN TODOS LOS AVISOS (antes solo 12 tenían viñeta y el resto seguía con el cintillo viejo):
+ - Amenaza: fondo oscuro, letra roja, trama y picos morados (el violeta es de los villanos). OLEADA N DE M, ¡EMBOSCADA!, ¡REFUERZOS!, ¡CYBER REOS!, ¡ACÓLITOS MUTANTES DE LA GARDUÑA!, el nombre del jefe al empezar la pelea, ¡... ENFURECIDO!, ¡... DESATA SU FURIA!, ¡LUMBRAVO SE DESATA!, ¡LA RAMA CEDE!.
+ - Poder de Koatl: magenta, el color de su transformación. ¡KOATL EL DEFENSOR!, ¡ONDA MAGENTA!, ¡RAYO DE QUETZALCÓATL!, PODER ESPECIAL LISTO, ¡FURIA!, ¡INVULNERABLE 6 S!.
+ - Logros (naranja con picos): se suman ¡LUMBRAVO VENCIDO! y los demás jefes vencidos, y ¡LLAVE!.
+ - Avance (jade): se suman ¡VAMOS! y ¡INTERRUPTOR!.
+ - Nota: viñeta oscura y discreta, sin trama ni rebote, para instrucciones, bloqueos, vida, arma, nombre de nivel, etc. Las largas llevan el título en la fuente héroe y la explicación en la letra chica del juego.
+ - Los textos muy largos de amenaza van sin picos para que quepan. Medidos los 62 avisos del juego: todos caben en 163x41 px o menos (51 % del ancho, 23 % del alto).
+2) COMBOS A LA IZQUIERDA (pedido del autor: al centro distraían): el hito (¡BIEN!, ¡GENIAL!, ¡IMPARABLE!, ¡LEYENDA!) sale bajo el contador y su barra, entra por la izquierda y dura 1.1 s; BONO +N sale bajo COMBO XN al terminar. El número del contador (XN) va en la fuente héroe; x20 en rojo, ya sin violeta. El contador ya no repite el hito ni el +N en letra chica.
+3) RÓTULOS GRANDES EN LA FUENTE HÉROE, del mismo tamaño que los anteriores: ¡VENCIDO! y el nombre del jefe, la presentación de subjefe (SUBJEFE / JEFE DE ZONA y su nombre), LUMBRAVO JEFE DE ZONA, ¡FURIA! de Lumbravo, el título del nivel antes de jugar, ¡NIVEL SUPERADO!, GAME OVER y ¡OBTUVISTE! con el nombre del objeto.
+4) Sin imágenes nuevas: todo se dibuja en código (ui_r255.js).
+Cambian: index.html, sw.js, calzada_casas_r256.webp (renombrado). En el repo los LEEME van en leeme/.
+Créditos: marco de combo, aviso de logro, confeti y luz de cofre de pixelfx (https://github.com/patch-gg/pixelfx, licencia MIT, Patch y Hugo Duprez). Icono del casco de Koatl: arte del autor.
+Nivel 6: conservada la corrección de la puerta secreta (y -2716).
+Formato de niveles: sin claves nuevas (nota en FORMATO_NIVELES.md, sección 6).
+
+SUPUESTOS
+- Se dejaron como estaban las etiquetas chicas de recuadro (PREPÁRATE, ¡HAS CAÍDO!, pausa, tienda, inventario) y la palabra JEFE junto a su barra: son menú y HUD, no banners.
+- Las notas usan una viñeta discreta para no cansar la vista con avisos frecuentes.
+
+PROBADO (R256 final, en este HTML)
+- Los 62 avisos del juego medidos y sin errores en WEBGL y CLÁSICO; capturas de cada tipo.
+- Combos a la izquierda (x3, x10, x20, bono) en WEBGL y CLÁSICO (capturas).
+- Rótulos grandes en su pantalla en WEBGL y CLÁSICO: título de nivel, ¡VENCIDO!, subjefe, ¡OBTUVISTE!, ¡NIVEL SUPERADO!, GAME OVER (capturas).
+- Recorrido completo del nivel 15 en WEBGL y CLÁSICO: 14/14 rescatados, confeti, salida y transición, sin errores. Tienda y cofres sin errores. Nivel 6 con -2716.
+NO PROBADO
+- LUMBRAVO JEFE DE ZONA y ¡FURIA! de Lumbravo dentro de su pelea (solo comparados fuera de la partida).
+- Sonido; celular, memoria y otros navegadores; jugado por una persona.
