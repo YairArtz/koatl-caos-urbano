@@ -1,0 +1,29 @@
+KOATL CAOS URBANO R255 - Fuente héroe y viñetas de cómic en los avisos (incluye R254 y anteriores)
+
+CAMBIOS
+1) FUENTE HÉROE (pedido del autor, para que se lean mejor los textos en pantalla): letra pixel cursiva y gruesa con degradado, brillo arriba, relieve oscuro abajo a la derecha y contorno negro, inspirada en las fuentes pixel de superhéroe. Sale de las mismas letras del juego (no se copió ninguna fuente). Dos tamaños: grande (15 px de alto) para los letreros de combo y el bono; chica (10 px) para los avisos.
+2) COMBOS: X5 COMBO en dorado, X10 en rosa y X20 o más en rojo (antes violeta; el violeta queda para los villanos). BONO +N en dorado.
+3) VIÑETAS DE CÓMIC EN LUGAR DE LA CINTA: recuadro crema inclinado con borde negro, sombra y trama de puntos.
+ - Jade (roca de Koatl): PUNTO DE CONTROL, ¡PUERTA ABIERTA!, ¡LA GRAN PUERTA SE ABRE!, ¡CAMINO ABIERTO!, ¡SE ABRIÓ EL PASO!, ¡ELEVADOR ACTIVADO!.
+ - Azul: ¡REHENES LIBRES!.
+ - Naranja con picos de estallido a los lados (logros): ¡JEFE VENCIDO!, RUTA SECRETA COMPLETA, +1 VIDA, ¡COFRE!, SELLO DE LA GARDUÑA.
+ Entra con un rebote corto, se queda y sale bajando, en los 2.3 s del aviso. Los demás avisos (nombre del nivel, oleadas...) siguen con su letrero.
+4) AUDITORÍA DE TAMAÑO (UX): cada línea mide como máximo 136 px; los textos largos se parten en dos líneas equilibradas y lo que va tras " · " (monedas, motivo) baja a la segunda línea en dorado; nunca más de dos líneas. Medidas reales: entre 89x25 px (¡COFRE!) y 154x25 px (¡ELEVADOR ACTIVADO!, 48 % del ancho); dos líneas, 38 a 41 px de alto (21-23 %). Van abajo al centro, lejos de la barra superior, del combo y del aviso de habilidad. Si un aviso no cabe, sale el letrero de siempre.
+5) Se retiran la cinta y sus imágenes (pfx-cintaJ/A/O-r254, pfx-cintaL-r253). Las viñetas y la fuente se dibujan en código: no hay imágenes nuevas.
+Cambian: index.html, sw.js, calzada_casas_r255.webp (renombrado). En el repo los LEEME van en leeme/.
+Créditos: marco de combo, aviso de logro, confeti y luz de cofre de pixelfx (https://github.com/patch-gg/pixelfx, licencia MIT, Patch y Hugo Duprez). Icono del casco de Koatl: arte del autor.
+Nivel 6: conservada la corrección de la puerta secreta (y -2716).
+Formato de niveles: sin claves nuevas (nota en FORMATO_NIVELES.md, sección 6).
+
+SUPUESTOS
+- La viñeta reemplaza a la cinta en los mismos avisos que la tenían; el resto de los letreros no cambia.
+- Las monedas del jefe y de la ruta secreta van en la segunda línea en dorado para que el aviso no pase de la mitad de la pantalla.
+
+PROBADO (R255 final, en este HTML)
+- Los 12 avisos con viñeta, medidos y capturados en WEBGL y CLÁSICO; animación de entrada, espera y salida (capturas). Sin errores.
+- Combos x5, x10, x20 y bono en WEBGL y CLÁSICO (capturas).
+- Recorrido completo del nivel 15 en WEBGL y CLÁSICO: 14/14 rescatados, confeti, salida y transición, sin errores de consola.
+- Tienda (aviso de habilidad con el casco dorado al volver al juego) y luz de cofres en los niveles 15 y 6, sin errores. Nivel 6 con -2716.
+NO PROBADO
+- Sonido; celular, memoria y otros navegadores.
+- Cada viñeta en su lugar real dentro de una partida (se probaron con el aviso forzado, salvo PUNTO DE CONTROL y REHENES LIBRES, que salen en el recorrido del nivel 15); jugado por una persona.
