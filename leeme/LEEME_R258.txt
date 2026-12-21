@@ -1,0 +1,33 @@
+KOATL CAOS URBANO R258 - Látigo de Kos-kalt "Tzinacan-Mictia" para Koatl (incluye R257 y anteriores)
+
+CAMBIOS
+1) LÁTIGO DE KOS-KALT · TZINACAN-MICTIA (arte del autor; inspirado en Super Castlevania IV):
+ - Látigo de roca que SUSTITUYE EL ANTEBRAZO DERECHO de Koatl mientras está equipado. Es un arma como el macahuitl o el cañón (una a la vez) y se lleva junto con el escudo de la mano izquierda.
+ - Recogido: la pieza de roca cubre el antebrazo y la punta con gemas queda como el puño.
+ - LATIGAZO DE FRENTE: GOLPE. La punta llega a unos 92 px lógicos de Koatl (el macahuitl llega a 62). Es un solo golpe, más lento que el puño; en el suelo Koatl se planta mientras azota. También rompe los muros que se rompen con golpes.
+ - DIRECCIONES: ARRIBA + GOLPE = hacia arriba; ARRIBA + ADELANTE + GOLPE = diagonal arriba; en el aire ABAJO + GOLPE = diagonal abajo. Con el látigo puesto ARRIBA + GOLPE ya no saca el uppercut. Siguen igual: el remate del combo aéreo, la Onda Magenta o la barrida (ABAJO + GOLPE en el suelo), la embestida (caminar + GOLPE, si está comprada) y el golpe al piso (cargado). En celular las direcciones salen con el stick.
+ - JALAR OBJETOS: si la punta toca un corazón (solo si a Koatl le falta vida), una vida extra, comida u otro botín, una moneda, una gema o una llave, el objeto vuela hacia Koatl y se toma como siempre. Las vidas extra y las llaves, como antes, solo se recogen en los niveles del subsuelo.
+ - Cadena por eslabones cuadrados (estilo C elegido por el autor) que ondula al salir y nace dentro de la pieza del antebrazo. Todo el látigo usa el mismo verde de los brazos y botas de Koatl.
+ - Chasquido en la punta al estirarse: el "Whip crack" de pixelfx (MIT, patch-gg/pixelfx) en jade y rosa.
+ - Sonidos sintetizados por código: la cadena que se desenrolla, el chasquido pesado de la cadena de roca y el golpe cuando le pega a alguien.
+ - Lo suelta el subjefe del nivel 11 (Zona Industrial: Carretera 57). Se guarda en la partida. En pausa > OBJETOS aparece en ARMAS.
+Cambian: index.html, sw.js. Nuevo: assets/sprites/latigo-koskalt-r258.webp. En el repo los LEEME van en leeme/.
+Formato de niveles: premioSubjefe acepta "latigoKoskalt" (nivel 11); nota en FORMATO_NIVELES.md, sección 6. Se compila con NIV_DIF=5,7,10 NIV_EXTRA=2.
+
+SUPUESTOS
+- Que lo suelte el subjefe del nivel 11 (se cambia en niveles/nivel11_datos.js).
+- Alcance, daño (1.5, un golpe) y tiempos son la primera versión; están en LAT258 (latigo_r258.js).
+- El columpio en argollas no se hizo (el autor eligió latigazo, direcciones y jalar objetos).
+
+PROBADO (R258 final, en este HTML, en WEBGL y CLÁSICO)
+- Alcance: un reo a 80 px recibe el golpe y otro a 104 px no. En el suelo Koatl no se mueve mientras azota.
+- Direcciones con la entrada real del juego (teclado simulado): de frente, arriba, diagonal arriba y diagonal abajo en el aire, a los dos lados; el uppercut no sale; caminar + golpe sigue siendo la embestida.
+- Celular 844x390 con toques reales: solo GOLPE = de frente; stick arriba + GOLPE = arriba; stick en diagonal + GOLPE = diagonal arriba.
+- Jalar: corazón (vida 2 -> 4), moneda, gema, botín (tamal al inventario), vida extra y llave en el subsuelo. Con la vida llena el corazón no se jala.
+- Premio: el subjefe del nivel 11 lo suelta, sale ¡OBTUVISTE!, queda equipado, se guarda y no se vuelve a soltar.
+- Dibujo recogido y latigazos en varias poses a los dos lados, chasquido de la punta, HUD y pausa > OBJETOS (capturas).
+- Escudo (pruebas de R257) y los 15 niveles cargan y corren con el HTML de R258, sin errores.
+- Compilar desde las fuentes empaquetadas da el mismo HTML byte a byte.
+NO PROBADO
+- El sonido dentro del juego: solo se generó fuera del navegador (avance/latigo_sonidos_r258.wav) y nadie lo ha escuchado.
+- Teléfonos reales, otros navegadores y jugado por una persona.
