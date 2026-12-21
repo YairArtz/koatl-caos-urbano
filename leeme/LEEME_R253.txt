@@ -1,0 +1,26 @@
+KOATL CAOS URBANO R253 - Cyber negros en el laboratorio, cinta con sello y confeti (incluye R252 y anteriores)
+
+CAMBIOS
+1) NIVEL 15 · CYBER NEGROS: la emboscada del laboratorio (piso 7, la única del piso) ahora trae Cyber negros, el guardaespaldas de la Dra. Malinali que ya existía en el nivel 10: 1 en la oleada 2 y 2 en la oleada 3.
+2) INTERFAZ CON PIXELFX (https://github.com/patch-gg/pixelfx, licencia MIT, Patch y Hugo Duprez):
+ - Cinta morada con sello dorado bajo los avisos ¡REHENES LIBRES! y PUNTO DE CONTROL, en todos los niveles. Se abre, aparece el texto con la letra del juego, cae el sello y se enrolla. Los demás avisos (nombre del nivel, oleadas, etc.) siguen con el letrero de siempre.
+ - Confeti al liberar al último grupo de rehenes de un nivel (niveles 8, 14 y 15).
+3) Assets nuevos: assets/sprites/pfx-cinta-r253.webp, pfx-cintaL-r253.webp, pfx-confeti-r253.webp, pfx-confetiL-r253.webp.
+Cambian: index.html, sw.js, calzada_casas_r253.webp (renombrado). En el repo los LEEME van en leeme/.
+Nivel 6: conservada la corrección de la puerta secreta (y -2716).
+Formato de niveles: sin claves nuevas (nota en FORMATO_NIVELES.md, sección 6).
+
+SUPUESTOS
+- "Emboscadas del último piso": el piso 7 tiene una sola emboscada (la del laboratorio); los Cyber negros van en sus oleadas 2 y 3.
+- Avisos con cinta: ¡REHENES LIBRES! y PUNTO DE CONTROL. ¡VENCIDO! no lleva cinta porque ya tiene su propio rótulo grande con explosión.
+- Se descartaron por ahora las transiciones de pantalla (glitch, iris y apagado de tele), por decisión del autor.
+
+PROBADO (R253 final)
+- Cyber negros: aparecen en las oleadas 2 y 3, caminan hacia Koatl, la emboscada termina y la salida se abre; WEBGL y CLÁSICO, sin errores (capturas).
+- Cinta: capturas en el juego en WEBGL y CLÁSICO (niveles 12 y 14) en 4 momentos (se abre, texto, sello, se enrolla); el aviso del nivel 1 sigue igual.
+- Confeti: capturas en el nivel 8 (WEBGL) y en el 14 (WEBGL y CLÁSICO); en el recorrido completo del nivel 15 se lanza al liberar al último grupo.
+- Recorrido completo del nivel 15 en WEBGL y CLÁSICO: 14/14 rescatados, emboscadas con Cyber negros y salida, sin errores de consola.
+- Nivel 14: 0.55 ms por cuadro. Nivel 6 con -2716.
+NO PROBADO
+- Sonido; celular, memoria y otros navegadores.
+- Que la pelea final del nivel 15 quede equilibrada con los Cyber negros (más daño y más vida); jugada por una persona.
