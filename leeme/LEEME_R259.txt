@@ -1,0 +1,30 @@
+KOATL CAOS URBANO R259 - Ajustes al Látigo de Kos-kalt "Tzinacan-Mictia" (incluye R258, R257 y anteriores)
+
+CAMBIOS (pedidos por el autor sobre R258)
+1) CÓMO SE ACOMODA EN EL BRAZO: el látigo recogido va como en el boceto del autor. En el reposo la pieza de roca va derecha (sin girar), un poco más grande, con las bandas arriba y la gema rosa como puño. En las demás poses (correr, saltar, agacharse, recibir golpe) gira lo mismo que el antebrazo de Koatl, a los dos lados.
+2) JALAR OBJETOS SIN PUNTERÍA: ya no hace falta que la punta toque el objeto. Cualquier parte de la cadena o la punta lo atrapa con 14 px lógicos de margen (antes solo la punta, con 10). Sigue igual: los corazones solo se jalan si falta vida, y vidas extra y llaves solo en el subsuelo.
+3) SONIDO DE IMPACTO: se quitó el impacto "tipo tambo de metal" (el metal grave y el golpe bajo del chasquido). El impacto ahora es el sonido del autor (20.wav), limpio: se le quitó el corrimiento de cero, el silencio del inicio y el corte en seco del final, y se subió a -1 dB. Suena UNA vez por latigazo: al pegarle a un enemigo, al romper un muro o, si no pega, al estirarse por completo. Los sonidos de la cadena (al salir y el chasquido) se quedan.
+   Archivo nuevo: assets/audio/latigo-impacto-r259.wav (16 bits, 44.1 kHz, mono, 0.32 s, 28 KB).
+4) EL JALÓN ES DEL LÁTIGO: el "Lazo de Jalón" ya no se compra con el Dr. Sitho (sus 3 mejoras salieron de la tienda). Ahora es movimiento propio del látigo: con el látigo puesto, en el suelo, MANTÉN y SUELTA GOLPE: la cadena atrapa hasta 2 enemigos a 170 px y los trae hasta Koatl (si el uppercut está comprado, los remata como antes). Sin el látigo, la carga sigue siendo el golpe al suelo.
+   - Quien ya había comprado el Lazo de Jalón recupera sus monedas (400 / 800 / 1300) al cargar la partida.
+   - Pausa > CONTROLES tiene la línea "JALÓN: CON LÁTIGO: MANTÉN Y SUELTA GOLPE". La descripción del látigo dice "JALA OBJETOS · CARGADO: JALÓN". El uppercut ya no dice "abre lazo".
+Cambian: index.html, sw.js. Nuevos: assets/sprites/latigo-koskalt-r259.webp (reemplaza a latigo-koskalt-r258.webp), assets/audio/latigo-impacto-r259.wav. Los niveles no cambian. Se compila con NIV_DIF=5,7,10 NIV_EXTRA=2.
+
+SUPUESTOS (se cambian en LAT258, latigo_r258.js)
+- El jalón quedó como el nivel II que se vendía: 170 px y 2 enemigos (jalon:{r:170,n:2}).
+- Margen para jalar: 14 px (jalaR).
+- Volumen del impacto: 0.6 en el juego, con una variación de tono de ±4 % para que no suene idéntico cada vez.
+
+PROBADO (R259 final, en este HTML, en WEBGL y CLÁSICO)
+- Látigo recogido: el reposo mirando a la derecha queda como el boceto (captura lado a lado); reposo, carrera, salto, agachado y golpe recibido a los dos lados.
+- Jalar: una moneda 11 px arriba de la punta y otra 9 px abajo de la mitad de la cadena se jalan; una 30 px arriba y otra 20 px más allá de la punta no.
+- Impacto: suena una vez por latigazo, con y sin enemigo. Dentro del juego (con sonido encendido) el archivo se carga, se decodifica y suena en 3 de 3 latigazos seguidos, incluido el primero.
+- Jalón: con el látigo, mantener y soltar GOLPE trae a un reo de 140 px a 24 px de Koatl, con la cadena dibujada hasta él (capturas a los dos lados). Con el macahuitl, aunque la partida tenga el lazo comprado, sale el golpe al suelo y no el jalón.
+- La tienda ya no tiene Lazo de Jalón; el reembolso da 400 + 800 = 1200 monedas a una partida con Lazo I y II, solo una vez.
+- Pausa > CONTROLES y pausa > OBJETOS (captura).
+- Pruebas de R258 (direcciones con la entrada real, celular 844x390 con toques, premio del subjefe) y de R257 (escudo, 15 niveles cargan y corren) sin errores.
+- Compilar desde las fuentes empaquetadas da el mismo HTML byte a byte.
+NO PROBADO
+- Nadie ha escuchado el sonido: yo no puedo oír audio; solo comprobé la onda y que el juego lo reproduce.
+- El jalón con toques reales en celular (usa la misma entrada que el teclado, pero no lo toqué).
+- Teléfonos reales, otros navegadores y jugado por una persona.
