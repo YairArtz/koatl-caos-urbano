@@ -1,0 +1,34 @@
+KOATL CAOS URBANO R257 - Escudo de Kos-kalt para Koatl y barra de arriba con solo PAUSA (incluye R256 y anteriores)
+
+CAMBIOS
+1) ESCUDO DE KOS-KALT (arte del autor; Kos-kalt es la roca verde sagrada del cuerpo de Koatl):
+ - Siempre en la mano IZQUIERDA; el macahuitl sigue siempre en la derecha. Se lleva junto con el macahuitl o el cañón y no cancela los golpes.
+ - Guardia pasiva: si Koatl está de frente al golpe y no está atacando, recibe la mitad del daño, no pierde el combo y no sale volando (solo retrocede un poco), con chispas jade y el aviso ¡BLOQUEO!. Por la espalda, golpeando o con el escudo guardado, el daño es completo.
+ - Para de frente las balas y esferas de los villanos (bala, esfera, esfera grande, orbe y rayo). Las ondas no se paran: hacen la mitad. Las trampas no se bloquean.
+ - Embate: la embestida (mejora de la tienda) con escudo rompe el sello del Monje (¡SELLO ROTO!), empuja más lejos, marea un momento y para las balas durante la embestida.
+ - Lo suelta el subjefe del nivel 8 (Parque Tangamanga: Centro del parque). Se guarda en la partida.
+ - Dibujado en cada pose de Koatl: de perfil detrás del cuerpo mirando a la derecha y de 3/4 al frente mirando a la izquierda; sin escudo en los golpes de macahuitl; sobre el brazo en la pose inclinada; tapado por el cuerpo en el puño de energía magenta; delante del puño en la embestida.
+ - Más chico que el arte original y con el borde limpio (sin pixeles claros junto al contorno #160c10).
+2) INTERFAZ (pedido del autor: "solo pausa arriba"):
+ - Arriba queda solo el botón de PAUSA. Música ya estaba en AJUSTES; ahora también PANTALLA COMPLETA y CONTROLES TÁCTILES (esta fila solo sale en celular o tableta). El botón de inventario (▤) se quitó: abría la pausa en OBJETOS, y ahora se llega con PAUSA y la pestaña OBJETOS (en CONTROLES táctiles dice PAUSA · PESTAÑA OBJETOS). El código de TAB / I con teclado no se tocó.
+ - Con la pausa abierta se oculta el botón de PAUSA de arriba (tapaba la pestaña MEJORAS); la X y ESC siguen cerrando la pausa.
+ - El escudo tiene su propia caja a la izquierda de la caja del arma: tocarla guarda o pone el escudo; deslizar el dedo sobre ella cambia de escudo.
+ - Pausa > OBJETOS: los escudos van en la fila de ARMAS, separados con una raya y el título ESCUDOS. El detalle dice EQUIPADO y la acción es GUARDAR / EQUIPAR ESCUDO. Julián no puede usarlo (SOLO KOATL USA EL ESCUDO).
+ - Listo para varios escudos: cada escudo es un objeto con su arte y sus efectos (cuánto daño deja pasar, qué proyectiles para y si hace el embate).
+Cambian: index.html, sw.js, calzada_casas_r257.webp (renombrado), escudo-koskalt-r257.webp (nuevo). En el repo los LEEME van en leeme/.
+Formato de niveles: premioSubjefe acepta "escudoKoskalt" (nivel 8); nota en FORMATO_NIVELES.md, sección 6.
+
+SUPUESTOS
+- Los proyectiles que para el escudo y el factor de daño (la mitad) son la primera versión; se ajustan por escudo en OBJ.
+- Con teclado o control el escudo se pone y se quita desde la pausa; su caja no tiene tecla propia.
+
+PROBADO (R257 final, en este HTML, en WEBGL y CLÁSICO)
+- Bloqueo de frente (mitad de daño, combo intacto, sin salir volando); por la espalda, golpeando, sin escudo y con el escudo guardado: daño completo. Trampa y Julián: daño completo.
+- Balas paradas de frente; por la espalda y sin escudo sí pegan; onda a la mitad. Embate: rompe el sello y empuja 36 px (14 sin escudo); para balas durante la embestida.
+- Premio del subjefe del nivel 8: lo suelta, se equipa, se guarda en la partida y no se repite si ya lo tienes.
+- Poses con el escudo en reposo, carrera, salto, golpes, macahuitl y cañón a los dos lados (capturas).
+- Celular 844x390 con toque real: solo PAUSA arriba, la caja del escudo guarda, pone y cambia al deslizar; Julián no puede ponérselo. Pausa > OBJETOS con ESCUDOS, AJUSTES con las filas nuevas y CONTROLES con el texto nuevo (capturas). Computadora 640x360: lo mismo con ratón.
+- Los 15 niveles cargan y corren con el escudo puesto, sin errores. Recorrido completo del nivel 15 con escudo: 14/14 rescatados, salida y transición.
+NO PROBADO
+- Entrar de verdad a pantalla completa desde AJUSTES (solo se comprobó que la fila existe y llama al mismo botón de antes).
+- Sonido; teléfonos reales, memoria y otros navegadores; jugado por una persona.
