@@ -1,0 +1,40 @@
+KOATL CAOS URBANO R252 - Nivel 15: Torre de Ingeniería (incluye R251 y anteriores)
+
+CAMBIOS
+1) NIVEL 15 · ZONA UNIVERSITARIA: TORRE DE INGENIERÍA (niveles/nivel15_datos.js, nivel 2 de la zona universitaria).
+ - Exterior: empieza ya con la tormenta completa del final del nivel 14 y reutiliza su fondo de parallax. Plaza con setos, bancas de concreto, faroles de globo y el águila de la UASLP (pixel art del autor), terraza con escalones y puerta de cristal.
+ - Fachada de la Torre recreada a partir de la foto: ala roja con vidrio, cuerpo blanco con franjas de ventanas, franjas rojas, cubo de escalera, vestíbulo de cristal, muro de concreto con escudo, letras TORRE DE INGENIERÍA / UASLP y pórtico.
+ - Interior: 7 pisos que se suben en zigzag por escaleras (como el túnel, pero hacia arriba). Planta baja con recepción, elevadores, mamparas, casilleros, bebedero y extintor. El azul rey de los mesabancos se usa en casilleros y mamparas.
+ - Salones: Salón B-210 (piso 2, se entra por la DERECHA) y Salón A-310 (piso 3, se entra por la IZQUIERDA), con ventanales, pizarrón, proyector, escritorio y mesabancos como en la foto. Al entrar se cierra la puerta y hay una emboscada; al ganarla se liberan los alumnos y se sale al pasillo.
+ - Piso 7: pasillo del laboratorio y LABORATORIO de la Dra. Malinali (salida del nivel).
+ - 43 villanos fijos, 5 emboscadas (plaza, salón B, salón A, pasillo del piso 4 y laboratorio) y 14 estudiantes rehenes en 7 grupos.
+ - Música: la misma pista del nivel 14 (uaslp-fight-pulse-r249).
+ - Menú: nivel 15 de 15, nombre corto TORRE INGENIERÍA, con miniatura propia.
+2) EFECTOS CON PIXELFX (horneados; https://github.com/patch-gg/pixelfx, licencia MIT, Patch y Hugo Duprez; rayos según Sprite Fusion, MIT):
+ - Tormenta de los niveles 14 y 15: rayo ramificado con halo azul (antes era una línea delgada) y nubes que se iluminan por dentro con cada relámpago. En el nivel 14 solo cambió esto.
+ - Torre: tubos fluorescentes (algunos parpadean; los del pasillo del laboratorio siempre), chispas más grandes que caen de los cables del laboratorio y reflejo del relámpago en los ventanales de los salones y del vestíbulo.
+3) Assets nuevos: assets/parque/aguila_uaslp_r252.webp y assets/sprites/pfx-{fluor,chispas,chispasL,reflejo,rayo,rayoL,nube}-r252.webp.
+Cambian: index.html, sw.js, calzada_casas_r252.webp (renombrado). En el repo los LEEME van en leeme/.
+Nivel 6: conservada la corrección de la puerta secreta (y -2716).
+Formato de niveles: claves nuevas opcionales anotadas en FORMATO_NIVELES.md (sección 6). El build se hace ahora con NIV_EXTRA=2.
+
+SUPUESTOS
+- El largo del nivel 15 (5400) es menor que el del 14 (6800), pero el recorrido es vertical: unos 10 000 a 13 000 px de camino y 43 villanos contra 35 del nivel 14.
+- Los salones se numeraron B-210 y A-310 (la foto no da números).
+- La salida del laboratorio se abre al caer los villanos del piso 7 (los de los demás pisos no cuentan).
+- El rayo se ve sobre todo por los ventanales: afuera la torre tapa casi todo el cielo.
+- No hay jefe nuevo en este nivel; el laboratorio cierra con una emboscada.
+
+PROBADO (R252 final)
+- Recorrido completo con teclas de principio a fin en WEBGL y en CLÁSICO: plaza, puerta, 7 pisos por las escaleras, salón B y salón A (entrar y salir), laboratorio y salida; 5 emboscadas, 14/14 rescatados, sin errores de consola.
+- Rehenes: ninguno libre al inicio; el salón se libera al ganar su emboscada; el grupo del piso 4 al caer los villanos de su zona.
+- Pantalla previa "NIVEL 15 DE 15" y miniatura en el menú (captura).
+- Efectos pixelfx: capturas de antes y después en WEBGL y CLÁSICO en los niveles 14 y 15.
+- Rendimiento tras calentar: nivel 15 WEBGL 0.5 a 2.7 ms por cuadro, CLÁSICO 0.5 a 0.7 ms; nivel 14 WEBGL 0.5 a 0.6 ms.
+- Nivel 14: datos idénticos a R251; transformación Julián -> Koatl de la escena del Titán sin cambios. Niveles 1 a 13 idénticos a R251 (comparación de datos del build).
+- Nivel 6 con -2716.
+NO PROBADO
+- Sonido (lluvia más baja dentro de la torre y truenos).
+- Celular, memoria y otros navegadores.
+- Abrir los niveles 14 y 15 con el editor de niveles.
+- Una partida real completa del nivel 15 jugada por una persona (el recorrido lo hizo un script).
