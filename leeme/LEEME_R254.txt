@@ -1,0 +1,30 @@
+KOATL CAOS URBANO R254 - Cinta de colores en más avisos, letreros de combo, aviso de nueva habilidad con el icono de Koatl y luz de cofre (incluye R253 y anteriores)
+
+CAMBIOS
+1) CINTA CON SELLO EN COLORES DEL UNIVERSO DE KOATL (la cinta morada de R253 se retira: el violeta queda para la energía negativa y los villanos):
+ - PUNTO DE CONTROL: verde jade, como la roca de Koatl.
+ - ¡REHENES LIBRES!: azul.
+ - Otros avisos: ¡JEFE VENCIDO!, RUTA SECRETA COMPLETA, +1 VIDA, ¡COFRE! y SELLO DE LA GARDUÑA en naranja; PUERTA ABIERTA, GRAN PUERTA SE ABRE, CAMINO ABIERTO, SE ABRIÓ EL PASO y ELEVADOR ACTIVADO en verde jade. Si el texto no cabe en la cinta se usa el letrero de siempre.
+2) LETREROS DE COMBO (pixelfx, combo-counter sin letras): al llegar a x5, x10, x20... sale un letrero grande con la letra de cómic del juego (la del CONTINÚA) dentro de un marco animado; al cerrar el combo sale BONO +N. Colores del juego: dorado x5, rosa x10, rojo x20 o más.
+3) AVISO DE NUEVA HABILIDAD: al comprar un golpe, combo o mejora con el Dr. Sitho, el aviso NUEVO GOLPE / NUEVO COMBO / NUEVA MEJORA ya no sale dentro de la tienda: aparece un segundo después de volver al nivel o al entrar al siguiente. Lleva el icono del casco de Koatl del autor en dorado (64 px, con sombreado), con un brillo que lo cruza y un destello al entrar, sobre el panel de logro de pixelfx sin medalla. La versión a color del icono queda en el juego sin usarse (UI254.icoOro=false).
+4) COFRES: al abrir un cofre (nivel 15 en el parque, nivel 6 en los túneles) salen rayos de luz, destello, chispas y polvo dorado de pixelfx sobre el cofre del juego. El cofre de pixelfx no se usó porque mide unos 18 px y se desvanece.
+5) Assets nuevos (assets/sprites): pfx-cintaJ-r254, pfx-cintaA-r254, pfx-cintaO-r254, pfx-marco-r254, pfx-marcoL-r254, pfx-logro-r254, pfx-logroL-r254, pfx-cofre-r254, pfx-cofreL-r254, pfx-icoKoatl-r254, pfx-icoKoatlOro-r254 (.webp). Se retira pfx-cinta-r253.webp.
+Cambian: index.html, sw.js, calzada_casas_r254.webp (renombrado). En el repo los LEEME van en leeme/.
+Créditos: efectos de pixelfx (https://github.com/patch-gg/pixelfx, licencia MIT, Patch y Hugo Duprez). El icono del casco de Koatl es arte del autor.
+Nivel 6: conservada la corrección de la puerta secreta (y -2716).
+Formato de niveles: sin claves nuevas (nota en FORMATO_NIVELES.md, sección 6).
+
+SUPUESTOS
+- "Volver al nivel": el aviso de habilidad espera 60 cuadros de juego tras salir de la tienda; si se compran varias cosas salen una tras otra.
+- La cinta se puso en los avisos de logro (jefe, puertas, cofres, vida extra, rutas secretas); el nombre del nivel y las oleadas siguen con su letrero.
+- Niveles de personaje: solo se analizaron (tope de 20 niveles con +0.5% de daño y -0.5% de daño recibido por nivel); no están en R254.
+
+PROBADO (R254 final, en este HTML)
+- Recorrido completo del nivel 15 en WEBGL y CLÁSICO: 14/14 rescatados, confeti, salida y transición, sin errores de consola.
+- Compra del uppercut en la tienda: sin aviso dentro de la tienda; el aviso con el casco dorado sale al volver al juego; WEBGL y CLÁSICO, sin errores (capturas).
+- Letreros de combo x10 y bono, cinta naranja (jefe) y jade (puerta): capturas en WEBGL y CLÁSICO.
+- Luz de cofre en el nivel 15 y en el nivel 6: capturas, sin errores. Nivel 6 con -2716.
+NO PROBADO
+- Sonido; celular, memoria y otros navegadores.
+- Cada aviso con cinta en su lugar real del juego (se probaron con el aviso forzado); la cinta de RUTA SECRETA y SELLO DE LA GARDUÑA no se vieron en partida.
+- Combos x20 o más en partida real; jugados por una persona.
