@@ -1,0 +1,22 @@
+KOATL EL DEFENSOR: CAOS URBANO · R266 (22 dic 2026)
+Base: R265. Pedido del autor al ver la R265: "La doctora aparece volteando al lado opuesto al llegar", que el exoesqueleto se vea más nítido y "que se apoye más en el suelo"; luego, un detalle "similar a como se ve ella fuera del exoesqueleto" ("si es necesario crece un poco más el sprite"). Aprobó las capturas: "excelente arma versión y sube a repo".
+
+CAMBIOS (nivel 16, subjefe DRA. MALINALI · EXOESQUELETO)
+1. Malinali mira hacia Koatl al llegar, durante el diálogo y en sus teletransportes (antes miraba al lado contrario).
+2. Exoesqueleto con el detalle de Malinali en el Teatro: los 47 cuadros ya no se reducen; quedan en la rejilla nativa del pixel perfect del autor (K 3.07-3.33) y el juego los dibuja suavizados, igual que a Malinali sin exoesqueleto. Contorno #160c10 de ~1 px del juego; brillos blancos sueltos del borde quedan dentro del contorno.
+3. El exoesqueleto creció 8 % (unos 79 px de alto) y la boca del cañón se ajustó para que el rayo siga saliendo del arma.
+4. Apoyo en el suelo: el exo pisa 2 px dentro del piso y lleva sombra de contacto cuando está en el suelo.
+5. Menú: versión R266.
+
+ARCHIVOS DE LA PWA
+Cambian index.html y sw.js. Nuevo: assets/sprites/mal-exo-r266.webp (1965x1285). Se borra assets/sprites/mal-exo-r265.webp (lo reemplaza la r266).
+
+PROBADO (sobre Koatl_Caos_Urbano_R266.html final, en WEBGL y en CLÁSICO)
+- Armado: 372 archivos incrustados, ninguno faltante ni fuera de la lista del sw.js.
+- t265_malexo: entrada por el portal, diálogo con Malinali mirando a Koatl, teletransporte, caída del exo, cartel, cada ataque (el rayo sale del cañón), derrota, explosión, despedida y paso a la sala del Nahual. Sin errores de la página.
+- t265_robot y la regresión de R257 a R265 (las mismas 46 pruebas de R265).
+
+NO PROBADO
+- Teléfonos reales, otros navegadores y otras resoluciones.
+- Memoria del nivel 16 en un celular real: la hoja del exo pasa de unos 4 a unos 10 MB decodificada.
+- Que la música se oiga cambiar (el modelo no puede oír); la pelea jugada por una persona.
