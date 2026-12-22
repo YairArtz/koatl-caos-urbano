@@ -1,0 +1,28 @@
+KOATL EL DEFENSOR: CAOS URBANO · R268 (22 dic 2026)
+Base: R267. Pedidos del autor: puntos 1, 2 y 3 de la parte B de la auditoría R265 (inicio del nivel 1 con tutorial, CÓMO JUGAR completo, Julián con orbes al reaparecer), "en el nivel de las azoteas pasa algo similar... propongo que en ese primer techo no haya enemigos", la doctora con su exoesqueleto "sigue volteada al lado opuesto" ("había que voltear horizontalmente todo el sprite") y "la pelea contra la doctora debe ser tratada como de Jefe, así que debes transformarte en Koatl cuando llegas con ella". Pidió: "Arma R268 y súbela".
+
+CAMBIOS
+1. DRA. MALINALI · EXOESQUELETO (nivel 16): en el atlas del exo, 29 de los 47 cuadros venían dibujados mirando al lado contrario (reposo, aterrizaje, salto, pisotón, guardia, daño, arranque del puño, del rayo y del combo, y 2 de la derrota). Esos cuadros se voltearon completos y su ancla se ajustó; ahora todo el exo mira hacia Koatl. Nuevo assets/sprites/mal-exo-r268.webp (reemplaza mal-exo-r266.webp).
+2. La pelea con la doctora es de jefe: si llegas como Julián te transformas en Koatl antes del diálogo, no hay destransformación durante la pelea y se reaparece como Koatl.
+3. Nivel 1 (H10): los dos primeros reos empiezan en x 260 y 350 (antes 145 y 260). La primera vez, avisos de tutorial uno a la vez, con las teclas o botones del aparato: MUÉVETE, GOLPEA, SALTA, ESQUIVA GIRANDO y JUNTA 5 ORBES PARA SER KOATL; cada uno se quita al hacer la acción (clave caos_tuto_r268).
+4. Azoteas (nivel 3): el primer techo ya no tiene enemigos (se quitaron los 3 que había).
+5. CÓMO JUGAR (H12): segunda página con esquiva perfecta, contragolpe, golpe al suelo, barrida, escudo, látigo y plataformas de Kos-kalt. La lista de CONTROLES de la pausa suma ESCUDO, JALÓN, PLATAFORMAS y el cambio rápido (cambiar objeto, usar objeto, cambiar arma, pestañas de pausa); menú y juego usan la misma lista.
+6. Julián al reaparecer (H11): del nivel 9 en adelante vuelve con 2 orbes (con Canalización III, 1, para que no se transforme solo). En peleas de jefe sigue reapareciendo como Koatl.
+7. Menú: versión R268.
+
+ARCHIVOS DE LA PWA
+Cambian index.html y sw.js. Nuevo: assets/sprites/mal-exo-r268.webp. Se borra assets/sprites/mal-exo-r266.webp (lo reemplaza la r268).
+
+PROBADO (sobre Koatl_Caos_Urbano_R268.html final, en WEBGL y en CLÁSICO)
+- Armado: 377 archivos incrustados, ninguno faltante.
+- Regresión completa: las pruebas de R267 más t268_juego, t268_malexo y t268_menus, sin errores de la página.
+- t268_juego: nivel 1 con 20 s quieto sin daño y los 5 avisos en orden; azoteas con 8 s quieto sin daño; Julián reaparece con 40 de poder en los niveles 9 y 16 y con 0 en el 1.
+- t268_malexo: llegando como Julián se transforma antes del diálogo; el exo cae y queda mirando a Koatl; peleaJefe es verdadero en la pelea.
+- Capturas: CÓMO JUGAR en sus 2 páginas (PC) y CONTROLES de la pausa en PC y celular, con los textos dentro de sus cajas.
+NO PROBADO
+- Que el tutorial no vuelva a salir en la siguiente partida: el navegador de pruebas no guarda localStorage.
+- El cambio de cuadro volteado a no volteado en el arranque del puño, del rayo y del combo, visto jugando.
+- Teléfonos reales, otros navegadores; partida completa jugada por una persona.
+
+PENDIENTE DE DECISIÓN DEL AUTOR
+- Parte B de la auditoría: H13 a H17 sin tocar.
