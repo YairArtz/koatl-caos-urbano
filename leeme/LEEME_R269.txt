@@ -1,0 +1,34 @@
+KOATL EL DEFENSOR: CAOS URBANO · R269 (22 dic 2026)
+Base: R268. Pedidos del autor: puntos de la parte B de la auditoría R265 ("De acuerdo con el daño de los jefes", Fuerza "habría que balancearlo... no tiene caso quitarlo", MEJORAS "de acuerdo con colocar su título. En su descripción podría incluir la información de su costo"; la dificultad queda archivada hasta el final), monedas ("sube solo esos 2 niveles", "también dosifícalas en cofres a vencer emboscadas"), la pelea del exoesqueleto ("hay varios movimientos que creo que no estás usando... después de disparar su rayo que tenga unos momentos vulnerables... incluye ahí la frase de 'Blindaje abierto' como en los Cyber") y la energía de carga del rayo ("cambia la energía azul a roja como el rayo"). Pidió: "Arma R269 y súbela".
+
+CAMBIOS
+1. DRA. MALINALI · EXOESQUELETO (nivel 16):
+   - Usa todos sus movimientos: elige con pesos que favorecen los que no ha usado (puño con embestida, combo, pisotón, salto) y dispara el rayo cada 3 ataques (cada 2 en furia). Si Koatl está cerca, primero salta hacia atrás para tomar distancia.
+   - Sobrecarga: después de cada rayo el exo suelta vapor y chispas 2.2 s (1.6 s en furia), no ataca ni se cubre, y bajo su barra parpadea "¡BLINDAJE ABIERTO!", como en los Cyber. En ese momento recibe 60 % más de daño.
+   - Con el blindaje cerrado devuelve 35 % del daño (como los Cyber), se cubre más seguido (45 %, 65 % en furia) y contraataca con un pisotón tras 3 golpes seguidos: conviene esperar la sobrecarga para los combos.
+   - La energía de los puños al cargar el rayo pasa de azul a carmín, como el rayo (cuadros rayo_0, rayo_1 y la estela de rayo_2; las chispas de la carga también). Nuevo assets/sprites/mal-exo-r269.webp (reemplaza mal-exo-r268.webp).
+   - Durante la pelea se oculta el contador RESCATADOS: se encimaba con la barra de la doctora, que es más ancha que la de los Cyber.
+2. Jefes (H16): del nivel 14 en adelante pegan un poco más que en el 13: x1.05 en el 14, x1.10 en el 15 y x1.15 en el 16.
+3. Fuerza (H14): la vida extra que la Fuerza comprada da a los enemigos baja a la mitad (exponente .4 → .2). Ej.: un reo del nivel 1 con Fuerza V tiene 3.3 de vida en vez de 3.6.
+4. MEJORAS (H13): el título de la pestaña dice "MEJORAS · SE COMPRAN CON DR. SITHO" y cada descripción dice "CUESTA N MONEDAS".
+5. Monedas (H15):
+   - Nivel 1 (Centro): de 16 a 60 monedas en el piso (filas de 3, sobre las plataformas y en arco sobre las rocas) y 2 cofres nuevos que aparecen al vencer cada emboscada (14 monedas cada uno, una vez por partida).
+   - Nivel 14 (Exteriores): de 31 a 60 monedas en el piso; los cofres de emboscada dan 14 en vez de 10 y hay 2 cofres nuevos en las emboscadas de la calle.
+   - Dato: al rejugar un nivel ya pasado, cada moneda del piso vale 35 % (así era desde antes).
+6. Menú: versión R269.
+
+ARCHIVOS DE LA PWA
+Cambian index.html y sw.js. Nuevo: assets/sprites/mal-exo-r269.webp. Se borra assets/sprites/mal-exo-r268.webp (lo reemplaza la r269).
+
+PROBADO (sobre Koatl_Caos_Urbano_R269.html final, en WEBGL y en CLÁSICO)
+- Armado: 377 archivos incrustados, ninguno faltante.
+- Regresión completa: 55 pruebas por modo (110), sin errores de la página; nuevas t269_balance, t269_monedas y t269_exo.
+- t269_balance: daño de jefes 13/14/15/16 = 1.214, 1.275, 1.336, 1.396; reo con Fuerza V 3.3; captura de MEJORAS con el texto dentro de su caja.
+- t269_monedas: 60 monedas en los niveles 1 y 14; los 4 cofres nuevos aparecen al despejar su emboscada y dan 14 monedas.
+- t269_exo: en 2 minutos de pelea, 8 rayos con su sobrecarga, combos, puños, saltos y pisotones; salto atrás antes del rayo; un golpe de 4 quita 2.6 con el blindaje cerrado y 6.4 abierto; capturas de la carga carmín y del BLINDAJE ABIERTO.
+NO PROBADO
+- La pelea completa jugada por una persona (duración y dificultad reales con el blindaje).
+- Teléfonos reales, otros navegadores.
+
+PENDIENTE DE DECISIÓN DEL AUTOR
+- H17 (dificultad, destello y temblor): archivado hasta el final.
