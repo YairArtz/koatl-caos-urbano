@@ -1,0 +1,20 @@
+KOATL CAOS URBANO R262 - Viñetas a la izquierda y más chicas sin verse borrosas, textos de avisos más cortos, plataformas de 6 s y puños con las plataformas puestas (incluye R261 y anteriores)
+
+CAMBIOS (pedidos por el autor sobre R261)
+1) VIÑETAS: el mismo diseño de antes (letra de cómic, colores, trama y picos, con la misma clave de color por tipo), pero en otro lugar y más chicas:
+   - Avisos de juego (llave, +1 vida, faltan orbes, puertas, vidas…): a la IZQUIERDA, bajo los letreros de combo. Hasta 2 apiladas (la nueva arriba); cada una dura 2.4 s; si se repite la misma no se apila.
+   - Amenazas (oleadas, emboscadas, nombre del jefe), poder de Koatl (¡FURIA!, ¡KOATL EL DEFENSOR!, rayo) y los avisos que no caben a la izquierda: ARRIBA al centro, bajo el HUD, ya no a la altura de los pies.
+   - Más chicas sin borroso: en PC con el juego a x3 se dibujan a 2/3 (cada pixel de la letra cae en 2 pixeles exactos de la pantalla); en una ventana grande a x2, a la mitad. En celular y ventanas chicas van a tamaño completo (y en celular sale una a la vez, para no tapar el control).
+2) TEXTOS MÁS CORTOS (auditoría aprobada): ¡LLAVE!; +1 VIDA (sin repetir "subjefe vencido" o "jefe vencido", que ya tienen su aviso); NECESITAS UNA LLAVE / NECESITAS LA LLAVE SECRETA; BUSCA EL INTERRUPTOR; ¡COMPUERTA ABIERTA!; ESCUDO EQUIPADO; FALTAN ORBES (plataformas y cañonazo); ORBES LLENOS; VIDA LLENA; SE ROMPE DEL OTRO LADO; JUNTA ORBES PARA SER KOATL; VENCE A LOS ENEMIGOS; FALTAN N ENEMIGOS; QUEDAN N VIDAS / QUEDA 1 VIDA (antes "1 RESTANTES"); ¡A NADAR! · SALTO: BRAZADA.
+3) PLATAFORMAS DE KOS-KALT: duran 6 s (antes 10) y parpadean los últimos 1.5 s.
+4) PUÑOS CON LAS PLATAFORMAS: con las plataformas equipadas, en el suelo Koatl pelea con los puños normales (antes salían las poses y golpes del macahuitl).
+Cambian: index.html, sw.js. No hay archivos nuevos de arte ni de sonido (los de R261 siguen). Los niveles no cambian respecto a R261. Se compila con NIV_DIF=5,7,10,11 NIV_EXTRA=2.
+
+PROBADO (R262 final, en este HTML, en WEBGL y CLÁSICO)
+- Viñetas: auditoría de las 128 viñetas (0 con problemas); pila a la izquierda y aviso arriba al centro en 640 x 360 y 960 x 540, en PC y táctil; el aviso repetido no se apila.
+- Plataformas: a los 5 s Koatl sigue arriba y a los 6.5 s ya cayó; escalera en la Zona Universitaria; FALTAN ORBES; premio del subjefe de La Fábrica.
+- Puños con las plataformas: mismas poses del combo que sin arma.
+- Cañonazo con orbe, látigo cerrado de cerca, jalar del piso, celular con toques del látigo, sonido del impacto y los 15 niveles, sin errores.
+NO PROBADO
+- Teléfonos reales, otras resoluciones y navegadores, jugado por una persona; plataformas y látigo cerrado con toques reales.
+- El sonido sigue sin escucharse de mi lado (no puedo oír audio).
