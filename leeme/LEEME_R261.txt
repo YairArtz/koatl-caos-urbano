@@ -1,0 +1,29 @@
+KOATL CAOS URBANO R261 - Plataformas de Kos-kalt, látigo cerrado de cerca, cañonazo con orbe, viñetas medidas y "Explosión Ancestral" (incluye R259 y anteriores; la R260 se descartó y sus cambios vienen aquí)
+
+CAMBIOS (pedidos por el autor sobre R259)
+1) PLATAFORMAS DE KOS-KALT (arma nueva de Koatl, arte del autor). No es arma de combate: sirve para alcanzar lugares lejanos.
+   - En el aire, GOLPE (solo o con izquierda/derecha) materializa una losa de roca bajo los pies de Koatl y queda parado en ella.
+   - Cada losa gasta 1 orbe de energía magenta; Koatl tiene 5, así que caben 5 seguidas. Sin orbes no sale ("SIN ORBES MAGENTA PARA LA PLATAFORMA") y GOLPE es el golpe de siempre.
+   - Al pisarla recupera el doble salto: cada losa sube unos 98 px.
+   - Dura 10 s; parpadea los últimos 2, se desmorona y Koatl cae. ABAJO + SALTO baja por ella. Solo Koatl la pisa.
+   - Con un enemigo a la altura de sus pies, o uno que se puede seguir en el combo aéreo, GOLPE sigue siendo el golpe aéreo; el uppercut con combo aéreo funciona con ellas puestas. En el suelo pelea con los puños.
+   - No sale si Koatl quedaría parado fuera de lo que la cámara muestra ("MÁS ARRIBA NO HAY PASO"); en el nivel 1 la cámara no sube y cabe una sola.
+   - 62 px de ancho, con los 6 cuadros del autor para formarse (y al revés para desmoronarse), contorno negro de 1 px y magenta donde hay energía, y dos efectos hechos con pixelfx: chispas que corren a una línea de luz al aparecer; piedras, polvo y chispas al desmoronarse.
+   - Las suelta el subjefe de LA FÁBRICA (nivel 12, el Cyber Reo), igual que el látigo en el nivel 11.
+2) CAÑONAZO CON ORBE: el cañonazo cargado del Quetzal-cañón gasta 1 orbe (antes se podía usar sin parar). Sin orbes, al soltar sale el plasma normal con el aviso "SIN ORBES PARA EL CAÑONAZO". Con los 5 orbes llenos sigue saliendo el rayo; los toques de plasma no gastan.
+3) LÁTIGO CERRADO DE CERCA: con un enemigo a unos 40 px, GOLPE es el combo de puños (el puño de roca pega, a los dos lados) y ARRIBA + GOLPE es el uppercut, seguido del combo aéreo. Más lejos, el latigazo de siempre. Sin el uppercut comprado, ARRIBA + GOLPE sigue siendo el latigazo hacia arriba.
+4) JALAR LO DEL PISO: la cadena atrapa también lo que queda abajo de su paso, hasta 30 px (arriba 16): corazones y monedas del piso.
+5) VIÑETAS: las 127 viñetas del juego se miden con el texto real: 6 px de aire a los lados y 4 arriba y abajo, cada línea centrada en su parte del recuadro inclinado, y ninguna sale de la pantalla.
+6) EXPLOSIÓN ANCESTRAL: la "Onda Magenta" se llama Explosión Ancestral en avisos, tienda y descripciones.
+7) EL LÁTIGO YA NO TAPA LA CARA: agachado y al levantarse mirando a la izquierda va en el puño; al rodar y levantarse a la izquierda se ve el escudo y el látigo recogido no se dibuja.
+Cambian: index.html, sw.js. Nuevo: assets/sprites/plataforma-koskalt-r261.webp. Cambia el nivel 12 (premio del subjefe). Se compila con NIV_DIF=5,7,10,11 NIV_EXTRA=2.
+
+PROBADO (R261 final, en este HTML, en WEBGL y CLÁSICO)
+- Plataformas con la entrada real: losa en el aire, 1 orbe cada una, doble salto al pisarla, escalera en la Zona Universitaria, sin orbes no sale, techo de la cámara, 10 s y se desmorona, con enemigo cerca es golpe, con izquierda/derecha sale, ABAJO + SALTO baja, en el suelo puño, uppercut y combo aéreo con ellas puestas; pausa y HUD.
+- Premio: el subjefe de La Fábrica las suelta, quedan en el inventario, se guardan y no se vuelven a soltar.
+- Cañonazo: con 3 y con 1 orbe sale y gasta 1; sin orbes, plasma y aviso; con 5, rayo; el toque no gasta.
+- Látigo cerrado de cerca, a los dos lados; jalar del piso en el nivel 1 y en Azoteas; auditoría de las viñetas del juego (128 avisos, 0 con problemas).
+- Pruebas de R259, R258 y R257 (látigo, sonido, direcciones con la entrada real, celular 844x390, premio, escudo, 15 niveles) sin errores. Las fuentes son copia exacta, archivo por archivo, del taller que generó este HTML.
+NO PROBADO
+- Teléfonos reales, otros navegadores y jugado por una persona; plataformas y látigo cerrado con toques reales.
+- El sonido sigue sin escucharse de mi lado (no puedo oír audio).
