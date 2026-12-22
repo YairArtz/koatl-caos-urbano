@@ -1,0 +1,27 @@
+KOATL EL DEFENSOR: CAOS URBANO · R264 (22 dic 2026)
+Base: R263. Pedido: correcciones del recorrido del nivel 16 tras jugar R263 ("Así va bien" a las capturas) y "armala y sube a repo".
+
+CAMBIOS (todos en el nivel 16, Laboratorio de la Doctora)
+1. Inicio: empieza en el mismo cuarto LABORATORIO del último piso de la Torre de Ingeniería (metal, franja cian, franja amarilla y letrero), con la puerta abierta del laboratorio a la izquierda, por donde sale Koatl.
+2. Casilleros rompibles: detrás quedaba una columna sólida sin paso. Ahora están en la salida del cuarto y al romperlos se entra al almacén del cofre, y de ahí sigue el pasillo de la Facultad.
+3. Escalera del Cuarto de Máquinas: empezaba 20 px después de la orilla y Koatl caía en vez de pisarla. Ahora arranca en la orilla.
+4. Fosos: las dos cubas criogénicas, el foso de chatarra y el río del conducto se llenan de energía química verde ácido (la textura de la energía oscura del túnel, teñida), casi hasta la orilla. Tocarla quita una vida, como en el túnel.
+5. Auditoría del recorrido (geométrica y caminando con entrada real): dos elevadores no llenaban su hueco (quedaban 5 y 10 px a los lados) y ya lo llenan; el núcleo del generador quedaba 20 px abajo del montacargas y ahora están parejos.
+6. Menú: versión R264.
+
+ARCHIVOS DE LA PWA
+Cambian index.html y sw.js (caché koatl-caos-r264-4f28a5ac70). No hay imágenes nuevas ni se borra nada.
+
+PROBADO (sobre Koatl_Caos_Urbano_R264.html final, en WEBGL y en CLÁSICO)
+- Armado: 370 archivos incrustados, ninguno faltante ni fuera de la lista del sw.js. 44 pruebas en cada modo, sin errores de la página.
+- Caminata con entrada real, sin teletransportes (t263b_caminata): del inicio a la puerta izquierda, casilleros rotos y paso al almacén, pasillo, taller y bodega, grieta, bajada por la escalera sin caer, pasaje, muro blindado y portal al laboratorio secreto.
+- Mecánicas del nivel 16 (t263_v3): las de R263 más tocar la energía química de una cuba, del foso de chatarra y del conducto quita una vida; la salida sigue llevando a la pantalla siguiente.
+- Auditoría geométrica del nivel 16 (auditar_recorrido): ninguna escalera separada de su orilla, ningún muro rompible con sólido detrás, elevadores con piso a su altura en sus dos paradas.
+- Capturas del inicio comparado con el final de la Torre, el almacén, la escalera, los elevadores, las cubas, el foso de chatarra, el conducto y el generador, con la cámara del juego.
+- Los 16 niveles abren y corren 3 s; texto de las plataformas "… · 6 S" en la pausa; regresión de R257 a R262 (plataformas, puños, cañonazo, premios de subjefes, escudo, látigo, agacharse, piso, combos, viñetas: 98 avisos sin ninguno fuera de su tamaño, controles táctiles, sonido del látigo).
+
+NO PROBADO
+- Teléfonos reales, otros navegadores y otras resoluciones.
+- La zona B del nivel 16 jugada de corrido por una persona (la caminata con entrada real cubre la universidad hasta el portal; el resto de las mecánicas se prueba por tramos).
+- Cuadros por segundo y memoria del nivel 16 en un celular real.
+- Que el sonido se oiga bien (el modelo no puede oír).
