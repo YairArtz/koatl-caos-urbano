@@ -1,0 +1,41 @@
+KOATL EL DEFENSOR: CAOS URBANO · R267 (22 dic 2026)
+Base: R266. Pedidos del autor: tiles sci-fi y parallax para el laboratorio ("los fondos cyan se integran muy bien"; el muro morado debía ir a la escala de los personajes), los 9 arreglos de la parte A de la auditoría R265 ("si agrega los arreglos"), la pista del nivel 16, Malinali con el exo mirando a Koatl, la música y el ruido de fábrica tras vencerla, y "apretar o reducir la palabra escudos un poco, para que no toque el borde de esa caja". Pidió: "Arma 267 y sube a repo".
+
+CAMBIOS
+1. Laboratorio (nivel 16), salas con arte del autor y parallax:
+   - Contención y antesala: muro morado de su hoja de tiles, sin la rejilla azul, dibujado a medio pixel (la escala de los personajes).
+   - Sala inundada: ducto de su imagen, optimizado a 48 colores.
+   - Criogenia: fondo en parallax, tanques y soportes de "Scifi lab Files" de Luis Zuno (@ansimuz). Su licencia permite uso comercial y modificación; el crédito no es obligatorio y se agradece.
+2. Auditoría R265, parte A (9 arreglos):
+   - H01: aura de Sitho, arañas del nivel 6, rayos del lago y halo del arma horneados; ya no llaman al dibujo de respaldo cada cuadro.
+   - H02: la orilla izquierda ya no es lugar seguro: los enemigos alcanzan a Koatl ahí.
+   - H03: título ESCUDOS dentro de su caja (con el ajuste pedido: 5 px de aire al borde).
+   - H04: OPCIONES del menú principal: el título ya no toca la fila MÚSICA.
+   - H05: AJUSTES en celular: 8 filas que ya no tapan la línea de ayuda.
+   - H06: el daño flotante sale en enteros ("-1", no decimales).
+   - H07: el texto de la mejora de vida dice "+1 CASILLA DE VIDA MÁXIMA".
+   - H08: fila "OBJETOS · PAUSA" sin paréntesis (la letra del juego no los tiene).
+   - H09: botón de pausa en celular con zona de toque de 48 px.
+3. Nivel 16, música: pista propia del autor (assets/audio/laboratorio-r267.mp3, 64 kbps, 44.1 kHz, mismo volumen que las demás).
+4. Subjefe DRA. MALINALI · EXOESQUELETO: el exo llega y se queda mirando a Koatl, esté del lado que esté.
+5. Al vencerla: la música calla solo durante la despedida y luego vuelve la del nivel. El laboratorio suena con el ruido de La Fábrica (antes sonaba el parque, con pájaros).
+6. Menú: versión R267.
+
+ARCHIVOS DE LA PWA
+Cambian index.html y sw.js. Nuevos: assets/audio/laboratorio-r267.mp3, assets/sprites/lab-muro-r267.webp, assets/sprites/lab-ducto-r267.webp, assets/sprites/lab-cripar-r267.webp, assets/sprites/lab-criprops-r267.webp. No se borra nada.
+
+PROBADO (sobre Koatl_Caos_Urbano_R267.html final, en WEBGL y en CLÁSICO)
+- Armado: 377 archivos incrustados, ninguno faltante ni fuera de la lista del sw.js.
+- Regresión completa: las 46 pruebas de R266 más t267_tiles, t267_auditoria y t267_malvuelta, sin errores de la página.
+- t267_auditoria: daño "-1", texto de vitalidad, AJUSTES en celular (8 filas), botón de pausa 48 px, ESCUDOS termina en x 175 con el borde en 181, OPCIONES en WEBGL, CLÁSICO y celular.
+- Medición H01/H02: 0 llamadas al respaldo con Sitho, arañas y lago; en x 14 los enemigos golpean (45 golpes en 60 s en el nivel 1, 47 en el nivel 4).
+- t267_malvuelta: el exo voltea hacia Koatl al caer con Koatl a su derecha; tras la despedida suena laboratorio-r267.
+NO PROBADO
+- Teléfonos reales (zona de toque, memoria), otros navegadores y resoluciones.
+- Que se oigan la pista, el ruido de fábrica y el regreso de la música (el modelo no puede oír).
+- Los rayos del lago del nivel 9: en el punto medido ya daban 0 antes del arreglo.
+- La fila "OBJETOS · PAUSA" no se ve al entrar desde el menú: el juego usa la lista del menú, que dice INVENTARIO.
+- Partida completa jugada por una persona.
+
+PENDIENTE DE DECISIÓN DEL AUTOR
+- Parte B de la auditoría (H10 a H18): no se tocó.
