@@ -1,0 +1,27 @@
+KOATL EL DEFENSOR: CAOS URBANO · R265 (22 dic 2026)
+Base: R264. Pedido: primer subjefe real del nivel 16, la Dra. Malinali en exoesqueleto de combate, con los sprites del autor (convertidos por él a pixel perfect); robot del fondo a escala; "Arma 265 y sube a repo".
+
+CAMBIOS (nivel 16, Laboratorio de la Doctora)
+1. Subjefe DRA. MALINALI · EXOESQUELETO en la sala del portal (lo primero al cruzar el portal). La universidad sigue sin subjefe.
+   - Entrada como en el Teatro: Malinali aparece y habla con Koatl (5 líneas aprobadas por el autor, caja de diálogo que no tapa a nadie, con retratos). Mientras hablan suena su canción del Teatro.
+   - Se teletransporta y llama a su exoesqueleto: cae con propulsores, aterriza con polvo y onda, grito y cartel "SUBJEFE · DRA. MALINALI · EXOESQUELETO". Al empezar la pelea suena la música de jefe.
+   - Pelea: puño, combo, guardia, pisotón con ondas por el piso, salto y rayo carmín (carga, línea de mira y disparo; agacharse lo esquiva). A media vida, "¡SOBRECARGA DEL EXOESQUELETO!". Barra "DRA. MALINALI · EXOESQUELETO", 160 de vida. Cámara entre Koatl y el exo durante la pelea.
+   - Derrota: el exoesqueleto se apaga y explota, aviso "¡EXOESQUELETO VENCIDO!", y Malinali se despide con la frase del autor ("¡Esto no termina aquí, Koatl! Volveré...y ya estoy mapeando tus patrones de combate...") antes de teletransportarse. Después la ruta sigue al Nahual.
+   - Sprites: 47 cuadros elegidos de las hojas del autor (sin repetidos), desde su pixel perfect, reducidos sin difuminar, contorno #160c10 fino, sin píxeles basura; altura del exo como el Cyber negro (~74 px). Rayo carmín con puntas terminadas (sin cortes rectos).
+2. Robot en construcción del fondo: rehecho a escala (Cyber de ~59 px, un poco más que el Cyber amarillo) y en filas de 3 estructuras seguidas con su animación desfasada. En la sala del portal la fila se recorrió a la derecha para no tapar el portal. La pantalla previa del nivel muestra una fila de 3.
+3. Menú: versión R265.
+
+ARCHIVOS DE LA PWA
+Cambian index.html y sw.js. Nuevos: assets/sprites/mal-exo-r265.webp, assets/sprites/mal-rayo-r265.webp, assets/sprites/robot-fondo-r265.webp. Se borra assets/sprites/robot-fondo-r263.webp (lo reemplaza la r265).
+
+PROBADO (sobre Koatl_Caos_Urbano_R265.html final, en WEBGL y en CLÁSICO)
+- Armado: 372 archivos incrustados, ninguno faltante ni fuera de la lista del sw.js.
+- t265_malexo: entrada real por el portal, diálogo de 5 páginas, teletransporte, caída del exo, cartel, cambio de la ruta de música al empezar la pelea, cada ataque (rayo, pisotón, salto, puño, combo, guardia), derrota, explosión, despedida y paso a la sala del Nahual. Sin errores de la página.
+- t265_robot: robots del fondo junto a un Cyber amarillo, en la línea de ensamblaje, en el sector bajo y en la pantalla previa.
+- Regresión de R257 a R264 en los dos modos (las mismas 44 pruebas de R264).
+
+NO PROBADO
+- Teléfonos reales, otros navegadores y otras resoluciones.
+- Que la música se oiga cambiar (se probó la ruta del código; el modelo no puede oír).
+- La pelea jugada por una persona con teclado, táctil o mando (se probó con entrada simulada y estados forzados); el balance de dificultad.
+- Cuadros por segundo y memoria del nivel 16 en un celular real.
