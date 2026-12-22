@@ -1,0 +1,37 @@
+KOATL EL DEFENSOR: CAOS URBANO · R263 (22 dic 2026)
+Base: R262. Pedido: "arma R263".
+
+CAMBIOS
+1. NIVEL 16 · ZONA UNIVERSITARIA: LABORATORIO DE LA DOCTORA (en el selector: LABORATORIO, nivel 16 de 16, después de la Torre de Ingeniería). Mapa v3 aprobado por el autor ("Constrúyelo así").
+   - La universidad es casi recta hasta el portal. Al cruzarlo empieza el laboratorio secreto de la Dra. Malinali, armado alrededor de un pozo de 3,600 px con 4 sectores:
+     contención y criogenia (rehenes, nado en agua fría, subjefe NAHUAL a ~24 % del recorrido);
+     ensamblaje (cintas, prensas, grúas, losas, subjefe CYBER MÁGICO a ~49 %; al vencerlo se guarda el puente y se enciende el elevador central);
+     energía y archivo (apagón con luz alrededor de Koatl, columna de plasma, corriente de aire que sube, piso eléctrico, bobinas que abren su puerta), en orden libre;
+     montacargas con oleadas que baja hasta el núcleo y la salida. Sin jefe final por ahora.
+   - Credenciales A a D (se tocan o se jalan con el látigo) abren muros de seguridad; atajos que solo se rompen de un lado; fosos y caídas largas regresan al último piso seguro con un golpe; torretas cuyas balas para el escudo; rejillas láser; chorros de vapor frío.
+   - 48 enemigos fijos, 47 en oleadas, 4 rehenes y 24 puntos de control.
+   - Efectos de pixelfx (MIT) estilo sci-fi horneados: núcleo, bobina tesla, láser, plataforma de energía, holograma, esfera y vapor frío (10 tiras pfx-*-r263.webp). Robot del autor en bucle al fondo (robot-fondo-r263.webp). Tanques con siluetas del Cuartel. Textura pixelada en todo lo hecho con código.
+   - Las salas se parten en trozos de 640 x 400 como máximo para cuidar la memoria del celular.
+2. Plataformas de Kos-kalt: el texto de la pausa dice ahora "GOLPE EN EL AIRE · GASTA 1 ORBE · 6 S". La duración ya era de 6 s desde R262; solo faltaba el texto.
+3. Menú: versión R263.
+
+ARCHIVOS NUEVOS DE LA PWA
+assets/sprites/robot-fondo-r263.webp
+assets/sprites/pfx-{nucleo,nucleoL,tesla,teslaL,laser,laserL,pad,holo,esfera,frio}-r263.webp
+Cambian index.html y sw.js (caché koatl-caos-r263-c6dc89b186). No se borra nada.
+
+PROBADO (sobre Koatl_Caos_Urbano_R263.html final, en WEBGL y en CLÁSICO, 43 pruebas en cada modo, sin errores de la página)
+- Armado: 370 archivos incrustados, ninguno faltante ni fuera de la lista del sw.js.
+- Los 16 niveles abren y corren 3 s con el escudo puesto y un enemigo cerca.
+- Nivel 16 con entrada real (t263_v3): muros de la universidad y portal; caída al sótano y sus elevadores; daño de chorro y cuba; Nahual y paso al Cyber Mágico; nado; credenciales A a D; puerta A, atajos, cinta, prensa, foso; Cyber Mágico, puente guardado y elevador central; regreso tras caída; torretas; columna; vagoneta; bobinas que abren su puerta; corriente de aire; piso eléctrico; montacargas (arranca, baja con los enemigos encima y llega al núcleo); salida a la pantalla siguiente.
+- 25 capturas del nivel 16 con la cámara del juego en cada modo (t263_fotos) y el selector con su mini y sus textos dentro de los recuadros (menu16).
+- Texto de las plataformas en la pausa: "… · 6 S" (t262_ver).
+- Regresión de R257 a R262: plataformas (losa, costo, doble salto, 6 s, techo, golpe con enemigo cerca, bajar, escalera), puños con plataformas, cañonazo con 3, 1 y 0 orbes, premio de los subjefes de los niveles 8, 11 y 12, escudo (guardia, bloqueo, poses, HUD, pausa), látigo (direcciones, jalar, látigo cerrado de cerca, jalón con combo, mando y táctil), agacharse, piso, combos, viñetas (reparto y capturas; 98 avisos sin ninguno fuera de su tamaño), controles táctiles en 844 x 390, el WAV del impacto del látigo se carga y arranca 3 de 3 veces.
+- Nota: la lista de avisos para la auditoría de viñetas se volvió a sacar del código (la de R262 no estaba en las fuentes); por eso son 98 y no los de R262.
+- Nota: t257_ui_prop.py no se corrió como prueba: es la maqueta de R257 de una propuesta que no se integró y llama a una función que ya no existe.
+
+NO PROBADO
+- Teléfonos reales, otros navegadores y otras resoluciones.
+- El nivel 16 jugado de corrido por una persona, de principio a fin (la prueba recorre cada mecánica con entrada real, pero salta entre tramos).
+- Cuadros por segundo y memoria del nivel 16 en un celular real.
+- Que el sonido se oiga bien (el modelo no puede oír).
