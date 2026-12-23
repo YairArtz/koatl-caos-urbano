@@ -1,0 +1,26 @@
+KOATL CAOS URBANO R274 - Guardado en punto de control y arreglo del pozo de aire del nivel 16 (sobre R273)
+
+CAMBIOS
+1) NIVEL 16, pozo de aire del archivo: el hueco casi no se abría al cuarto de arriba y el aire dejaba atorado al héroe contra el techo. Ahora se abre completo, con ABAJO se baja por cualquier corriente (sale un aviso) y el cuarto tiene su propia bajada en el otro extremo.
+2) GUARDADO EN PUNTO DE CONTROL, en los 17 niveles: se guarda al tocar un punto, al avanzar (emboscadas, muros, llaves, puertas, credenciales, cofres, rehenes, subjefes), al comprar o usar objetos, al salir al menú y al cerrar la app. Al volver se sigue en el último punto con dinero, objetos y avance. Lo que esté a medias (emboscada o subjefe) se repite completo.
+3) Al terminar un nivel se borra su punto: la próxima vez empieza desde el inicio. REINICIAR NIVEL (pausa) también empieza de cero.
+4) GAME OVER: ¿CONTINUAR? regresa al punto de control con todas las vidas (antes, al inicio del nivel).
+5) MICRÓFONO ABIERTO: los mensajes duran de 7 a 9 segundos (unos 4 a 5 ya completos en pantalla). Si una emboscada corta uno al empezar, sale después.
+Cambian index.html y sw.js. Sin imágenes ni audios nuevos. Nivel 6: conservada la corrección de la puerta secreta (y -2716).
+
+SUPUESTOS
+- El guardado es por nivel: jugar otro nivel no borra el punto del que quedó a medias.
+- Las rutas secretas no guardan punto propio.
+- Si una actualización cambia el mapa de un nivel, ese nivel empieza desde el inicio y se conservan dinero y objetos.
+
+PROBADO (en los archivos armados)
+- Guardar y volver desde los puntos de control de los 17 niveles: el avance regresa igual y el héroe aparece en su lugar, sin errores.
+- Perder todas las vidas y continuar, compra a media partida, reiniciar, terminar el nivel, cambiar de nivel y volver, guardado dañado: PC y celular simulado.
+- PWA y HTML único: recarga real de la página y entrada por el menú hasta el punto de control (PC y celular simulado); fin de la demo.
+- Pozo de aire: se sale y se baja en las tres corrientes. Un explorador automático recorrió el laboratorio y no encontró otro lugar sin salida (elevadores y vagoneta se dieron por buenos).
+- Los 17 niveles arrancan y se dibujan en WEBGL sin errores. En el taller, antes de armar: también en CLÁSICO y el combate final completo.
+
+NO PROBADO
+- Celular real, cerrar la app en un teléfono, y las rutas secretas jugadas a mano con el guardado nuevo.
+- El balance de las demás trampas del nivel 16 (sin cambios, en espera de los comentarios del autor).
+- Que la tienda cobre $179.10.
