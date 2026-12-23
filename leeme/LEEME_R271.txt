@@ -1,0 +1,24 @@
+KOATL EL DEFENSOR: CAOS URBANO · R271 (22 dic 2026)
+Base: R270. Pedido del autor: "Después de vencer al nahual o Cyber mágico deja de sonar la música del nivel. También noté que en la torre de ingeniería y en este nivel 16, cuando un enemigo suelta un objeto al ser vencido el objeto cae y atraviesa el piso. ¿Qué tan posible sería poder lanzar enemigos a los barrancos o pozos con ácido/fuego? Y que el material los dañe también". Propuesta de los pozos aprobada ("Hazlo así"). Pidió: "Armar R271".
+
+CAMBIOS
+1. NIVEL 16 · música: al vencer al Nahual, al Cyber Mágico y a los demás subjefes del laboratorio vuelve a sonar la pista del nivel.
+2. Objetos que sueltan los enemigos: caen al piso de donde salen en los 16 niveles. Antes atravesaban el piso en la Torre de Ingeniería, el nivel 16, Carranza, el Teatro y Exteriores.
+3. Enemigos a barrancos y pozos: un enemigo lanzado que sale del borde de su piso cae de verdad (antes quedaba parado en el aire).
+   - Si abajo hay otro piso, aterriza mareado y sigue peleando.
+   - Ácido (laboratorio): "¡AL ÁCIDO!". Energía oscura (Túneles y otros): "¡A LA ENERGÍA OSCURA!". Fuego (Penal, Fábrica, Cuartel): "¡AL FUEGO!". Agua profunda: "¡AL AGUA!". Barranco sin fondo: "¡AL VACÍO!". Queda vencido con chispas del color del material y da sus puntos; no suelta objetos ni monedas.
+   - No caen: jefes, subjefes, espectros, el capitán, los que van volando ni los enemigos de la Carretera.
+4. Menú: versión R271.
+
+ARCHIVOS DE LA PWA
+Cambian index.html y sw.js. No hay archivos nuevos ni borrados.
+
+PROBADO (sobre Koatl_Caos_Urbano_R271.html final, en WEBGL y en CLÁSICO)
+- Armado: 377 archivos incrustados, ninguno faltante.
+- t271_musica (nueva): tras el Nahual y tras el Cyber Mágico suena laboratorio-r267.mp3 sin pausa (en la R270 se quedaba en pausa).
+- t271_objetos (nueva): un objeto soltado por cada enemigo común de los 16 niveles cae al piso del enemigo.
+- t271_pozos y t271_material (nuevas): enemigos lanzados en Azoteas, Penal, Túneles, Ríos, Fábrica, Cuartel y laboratorio caen a pisos de abajo; en ácido, energía oscura, fuego (Fábrica y Penal), agua y vacío quedan vencidos con su texto y puntos, sin botín.
+- Regresión completa: 120 de 120 pruebas (60 por modo) sin errores de la página. En t267_auditoria la parte H04 no corre (la prueba llama una función del menú que no existe; igual en la R270); los menús de OPCIONES se prueban con teclado real en t267_menus y t268_menus, sin errores.
+NO PROBADO
+- Lanzar a un pozo jugando a mano: las pruebas ponen al enemigo en el hueco o lo lanzan por código.
+- Teléfonos reales, otros navegadores; partida completa jugada por una persona.
