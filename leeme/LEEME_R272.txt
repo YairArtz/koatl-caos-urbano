@@ -1,0 +1,26 @@
+KOATL CAOS URBANO R272 - Carga de Carranza, fin de la demo con preventa, orbe por pozo y arreglos (sobre R271)
+
+CAMBIOS
+1) CARRANZA (nivel 4) carga rápido. Causa: sus dos torres (2040x1612 y 2420x1612) se cortaban en 234 pedazos y por cada pedazo el navegador volvía a descomprimir la torre completa; eso bloqueaba todo antes de la pantalla previa. Ahora cada torre se descomprime una sola vez, se corta y se libera de la memoria. Pasaba solo cuando la escala de pantalla era par (celulares, ventana de 1280x720).
+2) FIN DE LA DEMO con oferta: 3 niveles por descubrir, precio de preventa ($199 tachado, $179.10 MXN, sello PREVENTA -10%), COMPRAR como botón principal, YA TENGO CÓDIGO (abre la ventana de siempre, con REGRESAR) y VOLVER AL MENÚ. COMPRAR no responde los primeros 0.9 s para que nadie abra la tienda por venir golpeando. El precio se cambia en un solo lugar: PRECIO272 (fuentes, r272_demo.py); con desc:0 se quita la preventa.
+3) ORBE POR POZO: vencer a un enemigo tirándolo a un pozo, al agua, al ácido, al fuego, a la energía oscura o al vacío da 1 orbe directo ("+1 ORBE"). No da si la energía ya está llena ni durante la transformación. El botín del enemigo se sigue perdiendo.
+4) Los enemigos lanzados en la orilla del mapa ya no se salen de él.
+5) Los textos flotantes (puntos, avisos de golpe) ya no se cortan en las orillas de la pantalla.
+6) Selector de niveles: las flechas apuntan hacia afuera.
+7) Botones de las ventanas de licencia y fin de demo sin el texto negro encimado.
+Cambian: index.html y sw.js. No hay imágenes ni sonidos nuevos ni archivos por borrar. Nivel 6: conservada la corrección de la puerta secreta (y -2716).
+
+SUPUESTOS
+- $199 con 10% de descuento = $179.10, sin redondear.
+- El aviso "LA PREVENTA SE ABRE EL DÍA DEL LANZAMIENTO" se puso porque así lo dice comprar.html.
+- comprar.html toma su precio del servidor de la tienda: hay que confirmar que cobre $179.10.
+
+PROBADO
+- En los archivos finales: Carranza llega a la pantalla previa en 0.33 s (PWA, PC), 0.30 s (PWA, celular simulado) y 0.27 s (HTML único); en R271 eran 17.6 s y 16.4 s.
+- Fin de la demo desde el menú real en PWA y HTML único; en la PWA también en 1280x720, 640x360, celular horizontal y vertical: textos dentro de su recuadro, COMPRAR, código, regresar, volver, flechas del teclado y Escape.
+- Orbe por pozo: niveles 9 y 16 en WEBGL y CLÁSICO (Koatl y Julián, energía media, llena y en transformación); niveles 4, 7 y 13 en WEBGL.
+- En el taller, antes de armar: pedazos de las torres idénticos a R271 (0 píxeles distintos, WEBGL y CLÁSICO), 27 enemigos lanzados en las orillas (0 fuera), textos flotantes en ambas orillas, flechas del selector, ventana normal de licencia idéntica a R271.
+
+NO PROBADO
+- Celular real, sonido de oído, control (gamepad) en el fin de la demo, compra real, partida completa jugada a mano y la regresión completa de versiones anteriores.
+- El orbe en la Torre de Ingeniería (nivel 15): la prueba no encontró un enemigo junto a un hueco.
