@@ -1,0 +1,25 @@
+KOATL CAOS URBANO R275 - Menús: CONTINUAR, tarjetas de partida y punto de control a la vista (sobre R274)
+
+CAMBIOS
+1) MENÚ PRINCIPAL: CONTINUAR es la primera opción cuando hay una partida. Entra directo al último punto de control de la última partida jugada (si esa partida ya está completada, abre sus niveles). Debajo dice qué partida y nivel es.
+2) SELECCIONA PARTIDA: cada tarjeta muestra miniatura y nombre del nivel, punto de control, dinero, vidas y tiempo.
+3) El aviso "tu navegador podría borrar tu partida" ya no flota sobre los menús: es un renglón de la pantalla de partidas y sale mientras el navegador no garantice el guardado.
+4) ELIGE NIVEL: un nivel a medias dice "PUNTO 7 DE 11". Al elegirlo pregunta CONTINUAR o DESDE EL INICIO (borra ese punto; se conservan dinero y objetos).
+5) La Ñ de los menús ya lleva su tilde (GARDUÑA).
+Cambian index.html y sw.js. Sin imágenes ni audios nuevos. Nivel 6: conservada la corrección de la puerta secreta (y -2716).
+
+SUPUESTOS
+- En las tarjetas, algunos nombres largos van cortos: EL TEATRO, LAS AZOTEAS, LOS RÍOS, ALCANTARILLAS.
+- Los puntos guardados con R274 dicen solo "PUNTO 7", sin el total, hasta que el juego vuelva a guardar en ese nivel.
+
+PROBADO (en los archivos armados)
+- Menús en PC con teclado, con un control simulado y en celular simulado con toques. Textos dentro de su espacio en las tarjetas de los 17 niveles (en el taller, antes de armar).
+- CONTINUAR llega al punto de control en el HTML único (PC y celular simulado). DESDE EL INICIO borra solo el punto de ese nivel.
+- COPIAR, BORRAR y RESTAURAR en su nueva posición.
+- Guardar y volver desde los puntos de control de los 17 niveles, y todos los niveles arrancan en WEBGL sin errores. Fin de la demo en PWA y HTML único.
+
+NO PROBADO
+- Celular real y control real.
+- EXPORTAR e IMPORTAR (su código no cambió, solo su posición).
+- Modo CLÁSICO en esta versión (los cambios son de los menús, que no lo usan).
+- Que la tienda cobre $179.10.
