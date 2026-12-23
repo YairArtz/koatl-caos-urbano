@@ -1,0 +1,27 @@
+KOATL CAOS URBANO R273 - Final de la historia: Titán Omega, nivel 17 (la azotea) y combate final contra Tlahuetek (sobre R272)
+
+CAMBIOS
+1) NIVEL 16, final nuevo: mensajes accidentales de la doctora ("MICRÓFONO ABIERTO") durante el recorrido; combate contra TITÁN OMEGA mientras Malinali se transforma dentro de un tanque; aparece Tlahuetek y escapa por el techo. Usa la carcajada de Malinali y una versión metálica para Tlahuetek. Tres enemigos que estaban en ese cuarto pasaron a antes de la sala.
+2) NIVEL 17 nuevo, ZONA UNIVERSITARIA: LA AZOTEA: panorámica de San Luis hecha por el autor, tormenta, máquina del ritual y cielo que cambia en cada fase. Al llegar solo se oye la tormenta.
+3) COMBATE FINAL, TLAHUETEK (3 fases): levita y se teletransporta. Desde la fase 2 aprende el ataque más repetido y casi lo anula (MAPEADO); con 2 ataques distintos queda aturdida 3 s (ERROR DE CÁLCULO). Solo se le vence con la Explosión Ancestral. Final: vuelve a ser Malinali, amanece y hablan. Música "Tlahuetek Boss Battle v2" desde que inicia la pelea.
+4) Al terminar el nivel 17 sale "FIN - HISTORIA COMPLETA" (antes "PRÓXIMAMENTE").
+5) Selector: nivel 17 con miniatura. El fin de la demo ahora dice 15 niveles más (se cuenta solo).
+6) CARRANZA (nivel 4): se quitaron los restos de gráficos flotando.
+7) Celular: los botones se ocultan durante los diálogos nuevos de los niveles 16 y 17.
+8) El puntaje final ya no lleva decimales.
+Cambian index.html y sw.js; hay imágenes y un audio nuevos (r273). POR BORRAR en el repo: assets/fondos/carranza_capa2_r142.webp. Nivel 6: conservada la corrección de la puerta secreta (y -2716).
+
+SUPUESTOS
+- Quien ya terminó el nivel 16 en R272 debe volver a pasarlo para abrir el 17 (su final es nuevo).
+- Vida de Tlahuetek (800) y de Titán Omega (215) puestas con pruebas de un bot.
+
+PROBADO (en los archivos armados)
+- PWA y HTML único: arrancan en R273 y llegan al fin de la demo sin errores.
+- Los 17 niveles arrancan, corren 4 s y se dibujan sin errores, en WEBGL y CLÁSICO; el paso del nivel 16 al 17 y el selector (PC y celular simulado).
+- Combate final completo jugado por un bot: WEBGL y CLÁSICO en PC, WEBGL en celular simulado, hasta la pantalla de FIN. Diálogo final con Koatl pegado a ella en 4 posiciones: no la tapa.
+- Titán Omega, transformación y escape: WEBGL y CLÁSICO en PC; el Cyber Reo Titán del nivel 14 sigue igual al iniciar.
+
+NO PROBADO
+- Celular real, sonido de oído, control (gamepad) en los combates nuevos, y la dificultad con una persona jugando (al bot se le reponía la vida).
+- Los niveles 16 y 17 jugados de corrido a mano y la regresión completa de versiones anteriores.
+- Que la tienda cobre $179.10.
