@@ -1,0 +1,17 @@
+KOATL EL DEFENSOR: CAOS URBANO · R270 (22 dic 2026)
+Base: R269. Pedido del autor: "al llegar a la zona de agua después del nahual hay que agregar un muro para delimitar un poco el agua y que no solo esté flotando la alberca ahí". Aprobado con capturas ("Queda así"). Pidió: "arma 270 y sube al repo".
+
+CAMBIOS
+1. NIVEL 16 · sala inundada (criogenia, tras el Nahual): la alberca ya no flota en su orilla derecha. Un muro del laboratorio la cierra desde 8 px sobre la superficie del agua hasta el fondo de la alberca, y 2 repisas del lado del piso llevan a lo alto del muro para entrar al agua o salir de ella. El agua termina en el muro (2,070 px de ancho en vez de 2,080).
+2. Menú: versión R270.
+
+ARCHIVOS DE LA PWA
+Cambian index.html y sw.js. No hay archivos nuevos ni borrados.
+
+PROBADO (sobre Koatl_Caos_Urbano_R270.html final, en WEBGL y en CLÁSICO)
+- Armado: 377 archivos incrustados, ninguno faltante.
+- t270_muro (nueva): caminando por el piso el muro detiene a Koatl; con saltos sube por las 2 repisas, llega a lo alto del muro y entra al agua; desde el agua sale hacia la derecha y baja al piso.
+- Pruebas del laboratorio y de menús: t263_v3, t263b_caminata, menu16, t265_malexo, t267_tiles, t267_menus, t268_menus, t257_niveles y t269_exo, sin errores de la página (20 de 20 en los dos modos).
+NO PROBADO
+- Subir al muro con Julián (solo se probó con Koatl).
+- Teléfonos reales, otros navegadores; partida completa jugada por una persona.
