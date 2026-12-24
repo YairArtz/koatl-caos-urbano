@@ -1,0 +1,24 @@
+KOATL CAOS URBANO R276 - Luz en los personajes de todos los niveles, fondos limpios y plataformas altas (sobre R275)
+
+CAMBIOS
+1) LUZ PIXELADA EN LOS PERSONAJES en los 17 niveles (antes solo Carretera 57, La Fábrica y la Calzada). La dan las llamas, faroles, antorchas, portales, chorros de baba, luna y relámpagos de cada escenario. Solo en modo WEBGL.
+2) NIVEL 1: fondo de casas limpio (sin recuadros junto a las llamas, sin el hoyo en un techo y sin cortes rectos). La imagen pesa la cuarta parte.
+3) CARRANZA: sin manchas negras detrás de los árboles, muros limpios, nubes sin corte y sin el hueco entre los árboles del fondo.
+4) 11 PLATAFORMAS ALTAS con cofre en los niveles 2, 5, 6, 8, 10 (dos en cada uno) y 12 (una). No se alcanzan saltando: son para volver con las plataformas de Kos-Kalt. Su cofre no cuenta en el marcador del parque.
+Cambian index.html, sw.js y 5 imágenes de assets/fondos (nuevas _r276; se retiran las anteriores). Nivel 6: conservada la corrección de la puerta secreta (y -2716).
+
+SUPUESTOS
+- La luz de luna en Azoteas, Carranza y Teatro es muy tenue y sale de su lugar aproximado en el cielo.
+- Donde no hay una fuente de luz cerca (parque de día, exteriores de la universidad, partes del 5 y del 7) los personajes se ven como antes.
+- Niveles 1 y 3 sin plataforma alta: su cámara no sube.
+
+PROBADO
+- Los 17 niveles corren sin errores en WEBGL y CLÁSICO.
+- Plataformas altas: unas 18 mil pruebas de salto sin el arma, ninguna llega; con el arma, Koatl llega a las 11. Los cofres abren y quedan guardados.
+- Guardado en los puntos de control de los 17 niveles: igual que en R275.
+- Fin de la demo en PWA y HTML único. La PWA se instala con sus 405 archivos y abre sin conexión.
+
+NO PROBADO
+- Celular real y control real.
+- Recorrer los niveles completos jugando a mano.
+- Que la tienda cobre $179.10.
