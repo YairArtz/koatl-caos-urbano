@@ -1,0 +1,38 @@
+KOATL CAOS URBANO R280 - Rutas secretas como extensión de su nivel, música vigilada y limpieza (sobre R279)
+
+CAMBIOS
+1) RUTAS SECRETAS QUE CONTINÚAN SU NIVEL
+   - Sótano del Teatro: rehecho con el arte del propio Teatro (camerinos, vestuario, bodegas, foso bajo el escenario, sala de ensayos).
+     Ya no usa piezas del Cuartel. Enemigos del Teatro en lugar de monjes y espectros. Peligros: chispas de escena y agua con cables.
+   - Túnel de Servicio: son los sótanos de los edificios de la Universidad (pasillos, salones, bibliotecas, cuarto de calderas).
+     Fuera láseres, prensas y bandas del Laboratorio; en su lugar, vapor.
+   - Mismo recorrido, cofres y zonas de plataformas. Miniaturas y pantallas previas nuevas en las dos.
+2) PUERTAS SECRETAS más altas que Koatl (de 46 a 68 px), también la del nivel 6 (de 56 a 68).
+   En la Universidad ocupa el lugar exacto de una puerta de la fachada.
+3) CENTRO HISTÓRICO: la entrada a la Calzada tiene flecha grande, luz en el piso y letrero PRESIONA ARRIBA.
+4) MÚSICA
+   - Al entrar a pie a una ruta secreta ya suena la música de esa ruta (antes seguía la del nivel).
+   - Si algo externo detiene la canción, el juego la reanuda en unos 2 segundos.
+   - La música ya no puede quedarse baja si un sonido entra justo al reanudar.
+5) LIMPIEZA: menos imágenes cargadas al arrancar (la memoria baja de 135 a 77 MB si se abren todas), sin peticiones a archivos que no existen,
+   23 funciones sin uso eliminadas.
+6) ESCRITORIO (.exe): las teclas multimedia ya no deben pausar la música y el audio se lee por trozos, como en la web.
+Cambian index.html y sw.js. Sin imágenes ni audios nuevos. Nivel 6: conservada la corrección de la puerta secreta (y -2716).
+
+SUPUESTOS
+- El Sótano usa la música del Teatro, para que se sienta parte del nivel.
+- Azoteas de Carranza se quedan con sus colores.
+
+PROBADO
+- En los archivos armados: 17 niveles sin errores en WEBGL y CLÁSICO; entrada a pie, subjefe y salida de las rutas 3 a 7;
+  música cortada a propósito (vuelve sola, y se queda callada en pausa, sin sonido y tras vencer a un jefe);
+  actualización desde R279; 405 archivos guardados y arranque sin conexión; HTML único sin pedir archivos externos.
+- En el .exe (mismo paquete, abierto en Linux): en los niveles 5 y 6, que usan la canción de Ríos, dio la vuelta completa jugando,
+  siguió después de pausar y volvió tras un corte provocado. En Ríos mismo el personaje cayó antes de terminar la vuelta.
+- En el taller: 96 escenas comparadas con la R279 publicada; solo cambian las dos rutas y las puertas. Las dos rutas se ven bien en CÓMIC,
+  GAME BOY y 8 BITS. Puerta del nivel 6: cerrada detiene, con llave abre y lleva a las Catacumbas.
+
+NO PROBADO
+- La causa de que la música de Ríos se detuviera a medio nivel en el .exe: no se logró reproducir. Quedó una protección, no una causa confirmada.
+- Las dos rutas rehechas jugadas completas a mano, y su dificultad. Celular real.
+- El .exe de la R280 en Windows (se probó el mismo paquete en Linux). Control real.
