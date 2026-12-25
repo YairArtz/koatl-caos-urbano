@@ -1,0 +1,31 @@
+KOATL CAOS URBANO R277B - Rendimiento de Ríos Subterráneos (sobre R277)
+
+QUÉ ENCONTRÉ
+- No es la luz de los personajes (R276): Túneles Perdidos tiene la misma luz y corre bien. Lo que solo pasa en Ríos es esto:
+  1) WEBGL: el fondo de 9 capas se armaba en un lienzo aparte en CADA cuadro y ese lienzo se volvía a subir a la tarjeta
+     gráfica en cada cuadro (unos 340 KB por cuadro, todo el nivel). Ningún otro nivel hace eso.
+  2) WEBGL y CLÁSICO: los trozos de roca del nivel (160x160) se generan con cálculos pesados al llegar a una zona nueva.
+     Al empezar el nivel se arman 4 de golpe y luego uno por cuadro alrededor: eso es la caída del arranque.
+
+CAMBIOS
+1) WEBGL: las 9 capas del fondo se dibujan directo con la tarjeta gráfica (la imagen ya está en ella), solo los cuadros
+   de 48x30 que tienen dibujo y caen en pantalla. Ya no se sube nada al fondo en cada cuadro. CLÁSICO y WEBGL SW
+   siguen con el lienzo de antes.
+2) Trozos de roca entre 35 y 40 % más rápidos de generar (promedio de los 456 trozos del nivel), sin cambiar un solo
+   pixel: se dejan de revisar las celdas de roca que están demasiado lejos para afectar el muro de fondo y el engorde
+   de 2 px se hace en dos pasadas.
+3) Etiqueta del menú R277B; caché nueva en sw.js.
+Cambian index.html y sw.js. Sin imágenes ni audios nuevos. Nivel 6: conservada la corrección de la puerta secreta (y -2716).
+
+PROBADO (en los archivos finales R277B)
+- Los 456 trozos de roca del nivel salen idénticos pixel por pixel a los de R277.
+- Fondo en WEBGL contra R277 en 6 lugares del nivel: igual salvo diferencias de 1 a 3 tonos en algunas mezclas
+  (no se notan) y lo que ya se mueve solo (partículas). CLÁSICO igual a R277.
+- Nivel 7 y la Cueva Sumergida corren sin errores en WEBGL y CLÁSICO.
+- Ya no hay subida del fondo en cada cuadro en WEBGL (antes 1 por cuadro).
+
+NO PROBADO
+- Tarjeta gráfica real: aquí solo hay WebGL emulado por el procesador, donde el cambio 1 sale más lento (el emulador
+  es lento para pintar y rápido para copiar; una tarjeta real es lo contrario). Hay que compararlo en tu PC y celular.
+- Celular real y control real.
+- La caída del arranque solo bajó en parte: sigue habiendo una pausa breve al entrar, como en los demás niveles.
