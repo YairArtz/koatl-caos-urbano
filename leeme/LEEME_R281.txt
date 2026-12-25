@@ -1,0 +1,30 @@
+KOATL CAOS URBANO R281 - Tlahuetek: energía dorada, tamaño y orientación, y la doctora sin lentes en la derrota (sobre R280)
+
+CAMBIOS
+1) COLOR DE SU ENERGÍA (nivel 17): todos sus ataques son dorados (orbes, sellos, misiles, rayo, drones, coloso, domo y chispas).
+   Siguen con su color: el escaneo de MAPEADO (turquesa), el aviso previo al rayo (rojo) y la barra de vida por fase.
+2) TAMAÑO: transformada queda a la altura de Koatl y ya no cambia de tamaño entre ataques.
+   El alcance de sus golpes se ajustó a la nueva medida. También en el tanque y la salida del nivel 16.
+3) ORIENTACIÓN: al recibir golpes y en ERROR DE CÁLCULO ya mira hacia donde debe.
+4) DERROTA: la doctora pierde los lentes al romperse el casco y no vuelven a aparecer, ni en los cuadros ni en los retratos del diálogo.
+   La ropa rasgada se mantiene en toda la escena.
+5) PISO: al ser vencida, Tlahuetek y la doctora flotaban de 1 a 3 px. Ya quedan apoyadas en cada pose, con sombra a la medida del cuerpo.
+6) LUZ DE LA AZOTEA: la luz del reactor sobre los personajes era naranja y muy fuerte, y dejaba blanca la piel azul de Tlahuetek (modo WEBGL).
+   Ahora es magenta, como el reactor, y más suave.
+Cambian index.html y sw.js. Seis imágenes nuevas en assets/sprites: tla-pelea-r281, tla-orbe-r281 y pfx-columna, mana, plasma y emp -oro-r281.
+tla-pelea-r273.webp ya no se usa. Nivel 6: conservada la corrección de la puerta secreta (y -2716).
+
+SUPUESTOS
+- Se eligió el dorado porque es el color de su visor y su armadura.
+- Se quitaron los lentes (en lugar de ponerlos en todos los cuadros) porque el casco se rompe en esa escena.
+
+PROBADO (en los archivos armados)
+- 17 niveles sin errores en WEBGL y CLÁSICO.
+- 18 poses de ataque y la escena de derrota completa, revisadas en captura en los dos modos. Tanque y salida del nivel 16, en WEBGL.
+- Derrota mirando a los dos lados: rodillas, manos y pies sobre el piso; el diálogo no tapa a los personajes.
+- Garra, doble, gancho, orbes, sello, misiles, rayo, drones y coloso le pegan a Koatl por los dos lados; Koatl la alcanza a puño.
+- Actualización desde R280; 411 archivos guardados y arranque sin conexión; HTML único sin pedir archivos externos.
+
+NO PROBADO
+- La pelea completa jugada a mano con la nueva medida: puede sentirse algo más fácil.
+- Celular real. El .exe en Windows.
