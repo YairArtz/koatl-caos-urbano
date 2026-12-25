@@ -1,0 +1,32 @@
+KOATL CAOS URBANO R279 - Llaves secretas, roca de la Cueva Sumergida y rendimiento (sobre R278)
+
+CAMBIOS
+1) LLAVES SECRETAS en tres rutas (la llave está escondida en el nivel anterior):
+   - Cueva Sumergida (puerta en el nivel 7): llave en el nivel 6, gruta de los picos morados.
+   - Sótano del Teatro (puerta en el nivel 10): llave en el nivel 9, al fondo del Lago, junto a una columna.
+   - Túnel de Servicio (puerta en el nivel 14): llave en el nivel 13, rincón más hondo de la cisterna.
+   Azoteas de Carranza y Los Ductos siguen abiertas: ya piden las plataformas de Kos-Kalt.
+   Quien ya había hallado una ruta la conserva abierta.
+2) CUEVA SUMERGIDA: 122 bloques chocaban pero no se veían. Ya tienen su roca.
+3) RÍOS SUBTERRÁNEOS: nueve medusas en las pozas anchas.
+4) Medusas, manómetros y cápsulas estaban dibujados corridos de su lugar (la medusa, unos 11 px de donde pica). Centrados.
+5) RENDIMIENTO
+   - Teatro: el aura de Malinali ya no sube la pantalla completa en cada cuadro.
+   - Lago: el fondo bajo el agua se arma en la tarjeta y su degradado se hace una sola vez (peor punto: de 17 a 12 pantallas).
+   - Azotea: velos de color unidos en uno (de 13.4 a 10.4 pantallas).
+   - Todos los niveles: el destello del número de combo ya no sube la pantalla completa en cada golpe.
+Cambian index.html y sw.js. Sin imágenes ni audios nuevos. Nivel 6: conservada la corrección de la puerta secreta (y -2716).
+
+SUPUESTOS
+- La trama y el tono del agua del Lago cambian apenas, porque el degradado ya no se rehace al mover la cámara.
+
+PROBADO
+- En los archivos armados: 17 niveles sin errores en WEBGL y CLÁSICO; las tres puertas (cerrada, tomar llave, recargar partida, abrir, entrar);
+  entrada, subjefe y salida de las 5 rutas; cero bloques invisibles en la Cueva, Catacumbas y niveles 6 y 7; aura de Malinali;
+  fin de la demo; actualización desde R278; 405 archivos y arranque sin conexión.
+- En el taller: las llaves se alcanzan sin armas y hay regreso; la Cueva se termina con los dos héroes, sin lugares sin salida;
+  misma imagen que R278 en Teatro, Azotea, Universidad y Torre; CÓMIC, GAME BOY y 8 BITS iguales en 5 niveles (antes de agregar las llaves).
+
+NO PROBADO
+- Dificultad de Ríos con medusas, jugada a mano.
+- FPS del Lago, el Teatro y la Azotea en un celular real. Control real.
