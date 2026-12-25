@@ -1,0 +1,27 @@
+KOATL CAOS URBANO R278 - Rendimiento del dibujo WEBGL (sobre R277B)
+
+QUÉ PASABA
+- Ríos iba a 15-25 FPS en celular aunque el juego solo tardaba 7-10 ms por cuadro: el atasco estaba en la tarjeta gráfica.
+- Cada cristal y cada pico se pintaba como figura suelta con máscara (unos 122 dibujos por cuadro). La R277 alargó el programa
+  que pinta cada pixel en todos los niveles y la R277B casi duplicó los pixeles del fondo.
+
+CAMBIOS
+1) Triángulos, círculos y figuras simples se pintan directo, sin máscara. Ríos: de 122 a 28 dibujos por cuadro y de 101 cambios
+   de máscara a 0. Mejora también los demás niveles que usan esas figuras.
+2) El escenario usa un programa ligero; el de luz y paleta queda para los personajes y las rutas secretas.
+3) Ríos y Cueva Sumergida: las 9 capas del fondo se arman en chico dentro de la tarjeta y se amplían una vez
+   (de 11.7 a 7.5 pantallas de pixeles por cuadro).
+4) Cada envío a la tarjeta estrena su espacio de memoria en vez de reescribir uno en uso.
+5) La roca del subsuelo se prepara repartida (un bloque cada 5 cuadros al caminar) y no en ráfagas.
+Cambian index.html y sw.js. Sin imágenes ni audios nuevos. Nivel 6: conservada la corrección de la puerta secreta (y -2716).
+
+PROBADO
+- 96 escenas (17 niveles y 7 rutas) contra R277B: 81 iguales; las otras 15 son los niveles 14, 15 y 17, con efectos al azar,
+  y la Cueva Sumergida, que quedó casi idéntica a la R277.
+- CÓMIC, GAME BOY y 8 BITS: iguales en 5 niveles.
+- En los archivos armados: 17 niveles sin errores en WEBGL y CLÁSICO; entrada, subjefe y salida de las 5 rutas nuevas (WEBGL);
+  fin de la demo; actualización desde R277 y R277B; 405 archivos y arranque sin conexión.
+
+NO PROBADO
+- Los FPS en celular y tarjeta gráfica reales: aquí se mide cuánto trabajo recibe la tarjeta, no su velocidad.
+- Control real.
