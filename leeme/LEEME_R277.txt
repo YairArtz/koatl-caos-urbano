@@ -1,0 +1,26 @@
+KOATL CAOS URBANO R277 - Cinco rutas secretas nuevas (sobre R276)
+
+CAMBIOS
+1) CINCO RUTAS SECRETAS NUEVAS, cada una con su paleta de color, obstáculos y subjefe:
+   - AZOTEAS DE CARRANZA: nivel 4, repisa en la torre (se llega con las plataformas de Kos-Kalt). Subjefe C-427.
+   - CUEVA SUMERGIDA: nivel 7, detrás de una cascada. Subjefe Nahual Oscuro.
+   - SÓTANO DEL TEATRO: nivel 10, puerta en el vestíbulo del teatro. Subjefe Cyber Mágico.
+   - LOS DUCTOS: nivel 12, plataforma alta (se llega con las plataformas de Kos-Kalt). Subjefe Cyber Reo Rojo.
+   - TÚNEL DE SERVICIO: nivel 14, una puerta entre las del edificio. Subjefe Cyber Reo Max.
+   Se entra con ARRIBA. Al hallarlas aparecen en ELIGE NIVEL. Para salir hay que vencer al subjefe.
+2) SEGUNDA VUELTA: cada ruta tiene una zona alta con dos cofres, monedas y vida extra que solo se alcanza con las plataformas de Kos-Kalt.
+3) ELEMENTOS NUEVOS: viento que empuja, medusas, estalactitas, costales y tubos que caen (tiemblan y marcan el piso antes), papel picado, neones, palomas, telones, candilejas, ventiladores, balizas y cápsulas.
+Cambian index.html y sw.js. Sin imágenes ni audios nuevos. Nivel 6: conservada la corrección de la puerta secreta (y -2716).
+
+SUPUESTOS
+- La paleta cambia solo el escenario; personajes, monedas y marcador conservan su color. En CLÁSICO el tinte es de un solo tono.
+- Las marionetas del Sótano se quitaron a pedido del autor.
+
+PROBADO
+- En los archivos armados: entrada, subjefe y salida de las 5 rutas en WEBGL y CLÁSICO; elegirlas desde el selector en el HTML único (PC, y el Sótano también en celular simulado); los 17 niveles sin errores en WEBGL y CLÁSICO; fin de la demo; la PWA se instala con sus 405 archivos y abre sin conexión.
+- En el taller: las 5 rutas se pueden terminar con los dos héroes y no tienen lugares sin salida; las zonas altas no se alcanzan sin el arma y sí con ella; emboscadas y puntos de control.
+
+NO PROBADO
+- Jugarlas a mano de principio a fin: la dificultad está sin calibrar (viento y medusas sobre todo).
+- Celular real y control real.
+- Que la tienda cobre $179.10.
