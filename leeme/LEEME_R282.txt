@@ -1,0 +1,31 @@
+KOATL CAOS URBANO R282 - Monitor CRT opcional, niveles 14 y 15 más ligeros y limpieza de imágenes (sobre R281)
+
+CAMBIOS
+1) MONITOR CRT (nuevo, apagado de origen): en OPCIONES y en los AJUSTES de la pausa.
+   - SUAVE: líneas de tele y esquinas un poco oscuras. Es la más ligera.
+   - ARCADE: además curva, fósforo, resplandor y una leve separación de color.
+   Se combina con NORMAL, CÓMIC, RETRO BOY y 8 BITS. Sin parpadeo. En dibujo CLÁSICO y en el menú: solo líneas y esquinas oscuras.
+2) RENDIMIENTO de los niveles 14 y 15: la lluvia y el fondo lejano se arman en una capa y se amplían una vez.
+   Pantallas pintadas por cuadro en el peor punto (a 3x): nivel 14 de 16.8 a 8.6; nivel 15 de 13.2 a 9.2. Se ve igual.
+3) PAUSA > AJUSTES: izquierda o derecha sobre PANTALLA COMPLETA ya no cambia CAMBIO RÁPIDO.
+4) MENÚ OPCIONES en PC: el aviso de F11 ocupa la línea de ayuda para dar lugar a la fila nueva.
+5) LIMPIEZA: fuera 17 imágenes que nada usaba (13 versiones viejas y 4 fondos), cerca de 1.9 MB.
+6) FUENTES organizadas por tema con un solo constructor (LEEME_FUENTES.md, en el zip de fuentes).
+Cambian index.html y sw.js. Sin imágenes ni audios nuevos. Nivel 6: conservada la corrección de la puerta secreta (y -2716).
+
+BORRAR DEL REPOSITORIO (el juego ya no las pide)
+  assets/fondos: calzada_casas_r251 a r256, carranza_ciudad_r53, carranza_torres_b_lejos_r53, tangamanga_inicio-r111, tangamanga-cielo-r114
+  assets/sprites: latigo-koskalt-r258, pfx-cinta-r253, pfx-cintaL-r253, pfx-cintaA-r254, pfx-cintaJ-r254, pfx-cintaO-r254, tla-pelea-r273
+
+SUPUESTOS
+- El CRT queda apagado hasta que el jugador lo elija, y se recuerda.
+
+PROBADO
+- 17 niveles sin errores en WEBGL y CLÁSICO. Niveles 14 y 15 en los cuatro modos visuales.
+- 40 cuadros de los niveles 14 y 15 comparados con la R281: cambian gotas y algunos bordes lejanos por menos de un pixel.
+- CRT en los cuatro modos visuales, en CLÁSICO, en el menú, en la pausa y en tamaño de celular simulado.
+- Actualización desde R281; 406 archivos guardados y arranque sin conexión; HTML único sin pedir archivos externos.
+- Fuentes nuevas: antes de cambiar nada, el resultado salió idéntico byte a byte al de la cadena anterior.
+
+NO PROBADO
+- FPS en un celular real, sobre todo con CRT ARCADE. El .exe en Windows.
