@@ -1,0 +1,32 @@
+KOATL CAOS URBANO R284 - créditos, menús más claros y arreglo del C-509 (sobre R283)
+
+CAMBIOS
+1) CRÉDITOS nuevos: fondo negro, texto blanco y los tres logos a color. Salen también al terminar el juego:
+   diálogos de Tlahuetek -> NIVEL SUPERADO -> HISTORIA COMPLETA -> créditos -> menú principal.
+2) C-509: vuelven a verse las chispas y la luz azul de sus ataques.
+3) Menú principal: sin SALIR en la web (en escritorio se queda y cierra el juego).
+4) Tienda: sin EXTRAS Y DLC. Con el juego comprado solo aparece MI LICENCIA.
+5) OPCIONES: de 11 filas a 8. DIBUJO, MEDIDOR FPS, MANDOS TÁCTILES y ACTUALIZACIÓN pasan a AVANZADO, con explicación.
+   En celular, CONTROLES solo aparece si hay teclado o mando.
+6) PARTIDAS: exportar, importar y restaurar quedan dentro de RESPALDO.
+7) CÓMO JUGAR: 3 páginas en vez de 2.
+8) Volumen en celular: tocar la flecha izquierda ahora lo baja (antes lo subía).
+9) Año 2014-2027 y 13 AÑOS en las pantallas de inicio. La tilde de la Ñ va separada de la letra.
+Cambian index.html y sw.js. Sin imágenes ni audios nuevos. Nada que borrar del repositorio.
+
+SUPUESTOS
+- En el sitio sigue el candado de demo: para ver el final y sus créditos hace falta un código o la versión de escritorio.
+- Las opciones y partidas guardadas de versiones anteriores se conservan.
+
+PROBADO (navegador Chrome de escritorio y celular simulado)
+- 17 niveles y 7 rutas secretas contra la R283, mismo azar, reloj y teclas, en WEBGL y CLÁSICO: 744 comparaciones iguales en estado y pixeles.
+- Menús con teclas y toques: opciones, avanzado, controles, cómo jugar, volumen, exportar, importar, borrar y restaurar. Sin errores.
+- Final completo hasta los créditos y regreso al menú; la partida queda completada. La derrota se provocó por código, no jugando la pelea.
+- Créditos desde el menú en el index.html minificado.
+- C-509: chispas y luz en WEBGL; chispas en CLÁSICO (ese modo no usa luces).
+- Candado de demo en el nivel 5. PWA sin conexión (406 archivos). Actualización desde R282 y R283. HTML único.
+- Escritorio en Linux: abre, juega el nivel 1, conserva el guardado y SALIR cierra.
+
+NO PROBADO
+- Celular real, Safari y Firefox. Mando físico. Activar un código real.
+- El .exe en Windows. El final con mandos táctiles o en CLÁSICO. Una partida completa de principio a fin.

@@ -1,0 +1,26 @@
+KOATL CAOS URBANO R283 - index.html minificado al armar (sobre R282)
+
+CAMBIOS
+1) El constructor genera index.html (y el HTML único) sin comentarios y con los nombres locales acortados: de 2.70 a 2.21 MB (18 % menos).
+   fuente/ no se modifica.
+2) No cambia propiedades, textos, claves de guardado, globales de window ni marcas. En cada armado se compara el código normal con el
+   minificado; si algo más cambió, el constructor se detiene.
+3) Opción nueva: python3 construir.py R283 --sin-minificar (resultado de antes). Hace falta para escritorio/preparar.py y para pruebas/.
+4) El constructor ahora necesita Node.js además de Python 3. Las librerías ya van en herramientas/minificar.
+El juego no cambia. Cambian index.html y sw.js. Sin imágenes ni audios nuevos. Nada que borrar del repositorio.
+
+SE QUEDAN IGUAL A PROPÓSITO
+- La lista KOATL_ASSETS (el menú la lee como texto) y un comentario corto dentro de un shader (es parte de un texto del juego).
+- sw.js y comprar.html conservan sus comentarios.
+
+PROBADO (normal contra minificado, mismo azar, reloj y teclas; se comparan pixeles, puntos, vida, azar y sonidos)
+- 17 niveles y 7 rutas secretas en WEBGL y CLÁSICO: inicio jugado y saltos a los puntos de control y a varias zonas hasta el final del mapa. Todo igual.
+- Menú, las 11 opciones, cómo jugar, tienda, créditos, pausa e inventario. Licencias: código mal escrito, firma falsa, otro equipo, preventa,
+  válida, quitar y candado de demo (respuesta del servidor simulada).
+- CRT NO, SUAVE y ARCADE con los cuatro modos visuales, en niveles 2 y 15, WEBGL y CLÁSICO.
+- PWA: 406 archivos guardados, arranque sin conexión (niveles 1 y 17), actualización desde R282. HTML único.
+- --sin-minificar con R282 da index.html y sw.js idénticos byte a byte a los de la R282.
+
+NO PROBADO
+- Celular real, Safari y Firefox. Mandos táctiles. Partidas completas de principio a fin ni todas las fases de cada jefe.
+- Activar un código real contra el servidor. El .exe en Windows (solo se preparó su carpeta).
