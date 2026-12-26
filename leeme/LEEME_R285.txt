@@ -1,0 +1,28 @@
+KOATL CAOS URBANO R285 - logros, 45 portadas del cómic, objetos clave y créditos cortos (sobre R284)
+
+CAMBIOS
+1) LOGROS: 53, con pantalla propia en el menú principal. Aviso abajo a la derecha con sonido nuevo, también en NIVEL SUPERADO.
+   Suman todas las partidas del equipo. Una partida ya avanzada recibe sus logros comprobables en un solo aviso.
+2) PORTADAS: 45 portadas del cómic en pixel art, repartidas en los 17 niveles y las 7 rutas secretas. Cada una da 500 puntos.
+3) Pestaña CLAVE en la pausa: llaves secretas, objetos clave del nivel (llaves doradas, sellos o credenciales) y portadas.
+   Las portadas que tienes se ven en grande; las que faltan dicen dónde buscarlas.
+4) Nivel 16: la credencial B abre un pasillo nuevo al fondo de la sala de vapor, con monedas, comida, una portada y un cofre.
+5) CRÉDITOS cortos en el menú. Los largos salen al terminar el juego y, con una partida terminada, también desde el menú.
+Cambian index.html y sw.js. Archivos nuevos: assets/portadas/ (46) y assets/audio/logro-r285.mp3. Nada que borrar del repositorio.
+
+SUPUESTOS
+- Quien tenga un punto de control en el nivel 16 empieza ese nivel de nuevo, porque cambió su mapa. No pierde nada más.
+- Los logros se guardan en cada equipo; RESPALDO (exportar partida) todavía no los incluye.
+- El conteo de enemigos vencidos empieza en cero para todos.
+
+PROBADO (navegador Chrome de escritorio y celular simulado)
+- 17 niveles y 7 rutas secretas contra la R284 en WEBGL, con las portadas ya tomadas: mismos pixeles y mismo combate. Única diferencia:
+  un enemigo del nivel 16 recorre 3 pixeles menos por la puerta nueva.
+- Las 45 portadas aparecen y se pueden tomar en su mapa. Se colocó al héroe junto a cada una; no se jugaron los niveles completos.
+- Pasillo de la credencial B: puerta cerrada sin credencial, abierta con ella, comida, portada, cofre y guardado.
+- Pestaña CLAVE y pantalla LOGROS con teclas y toques. Créditos cortos y largos. Final completo hasta los créditos.
+- Contadores: vencidos, combo, desvío, jefe con y sin daño, rescates, cofres, botes, enchiladas, caída y fin de nivel, provocados por código.
+- Aviso en WEBGL, CLÁSICO y con mandos táctiles. PWA sin conexión, HTML único y actualización desde la versión anterior.
+
+NO PROBADO
+- Los 53 logros uno por uno jugando. Celular real, Safari y Firefox. Mando físico. El .exe en Windows.
