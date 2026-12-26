@@ -1,0 +1,24 @@
+KOATL CAOS URBANO R286 - portadas en rincones, una vida cada 100 monedas y textos de logros (sobre R285)
+
+CAMBIOS
+1) VIDAS: una cada 100 monedas (antes 50). La cantidad de monedas de los niveles no cambia.
+2) PORTADAS: 43 de las 45 cambian de lugar. Del penal en adelante van en rincones, finales de pasillo y huecos altos, fuera de la
+   fila de monedas. Siete piden las plataformas de Kos-Kalt: niveles 8 y 10, Catacumbas (dos), Sótano, Ductos y Túnel de Servicio.
+3) KOATL 1 es ahora la primera que se encuentra y la primera de la lista. Su descripción dice "NÚMERO 1, PRIMER TIRAJE".
+4) LOGROS: el de las 45 portadas se llama COMIQUERO. "De un jalón" salía sin espacios; su descripción es más corta y ya cabe.
+Cambian index.html y sw.js. Sin archivos nuevos ni nada que borrar.
+
+SUPUESTOS
+- Una partida empezada conserva sus vidas, sus portadas y sus logros. Para sentir el cambio de vidas conviene una partida nueva.
+- Los subjefes y los corazones escondidos siguen dando una vida cada uno.
+
+PROBADO (navegador Chrome de escritorio y celular simulado)
+- Alcance de las portadas con la física real, saltando desde una zona cercana, y con las plataformas de Kos-Kalt en las siete que las piden.
+  La del pasillo de la credencial B y la de la azotea no cambiaron de lugar.
+- Capturas de las 45: ninguna fuera de cámara ni tapada por el marcador.
+- La vida cae en las monedas 100 y 200.
+- Las 53 descripciones y nombres de logros caben completos, con espacios.
+- PWA sin conexión, HTML único y actualización desde la versión anterior.
+
+NO PROBADO
+- Recorrer los niveles completos buscándolas. Celular real, Safari y Firefox. Mando físico. El .exe en Windows.
