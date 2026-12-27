@@ -1,0 +1,25 @@
+KOATL CAOS URBANO R289 - Azoteas de Carranza renovada (sobre R288)
+
+CAMBIOS (ruta secreta AZOTEAS DE CARRANZA)
+1) Sin papel picado ni letreros neón. También se cambió su miniatura en el selector.
+2) ESPECTACULARES: 9, con estructura metálica y reflectores. Se puede subir a la pasarela, a las repisas y a la
+   parte de arriba. Anuncios: Choque de Héroes, Koatl the Defender ULTIMATE 2027, Yair Artz, Nexotlán, Mostroscopy,
+   Dra. Malinali Galván (huella biométrica), Se renta, Dr. Sitho y Lee el cómic.
+3) TENDEDEROS con postes hasta el piso y ropa que se mueve con el viento. TINACOS más grandes, donde te puedes subir.
+4) RECORRIDO casi 50 % más largo y con altura: dos edificios altos, elevadores, rejas fijas al muro y camino por arriba
+   o por abajo. 267 monedas (antes 159), más cofres y orbes.
+5) Las dos portadas de la ruta cambiaron de lugar. Una pide las plataformas de Kos-kalt. Si ya las tenías, las conservas.
+6) La luz de los reflectores y la baliza de las torres son de pixelfx, animadas.
+Cambian index.html y sw.js.
+Archivos nuevos en assets/sprites/: carranza-azotea-r289.webp, pfx-reflector-r289.webp, pfx-reflector-falla-r289.webp
+y pfx-baliza-r289.webp.
+BORRAR del repositorio: nada.
+
+PROBADO (navegador Chrome de escritorio)
+- Todos los saltos del camino con Julián y el recorrido automático hasta C-427.
+- Dibujo en WEBGL, CLÁSICO y pantalla de celular simulada.
+- PWA sin conexión, HTML único y actualización desde la R288.
+
+NO PROBADO
+- La dificultad jugando la ruta completa a mano ni la pelea completa con C-427 en esta versión.
+- Celular real, Safari y Firefox. Mando físico. El .exe en Windows.
