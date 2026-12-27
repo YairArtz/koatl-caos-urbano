@@ -1,0 +1,26 @@
+KOATL CAOS URBANO R288 - Torbellino Huasteco (sobre R287)
+
+CAMBIOS
+1) TORBELLINO HUASTECO I, II y III: combo nuevo de Julián, se compra con el Dr. Sitho (300, 650 y 1100 monedas;
+   desde los niveles 4, 6 y 8). ABAJO + golpe: giro a ras de suelo; golpe: puño; golpe: caída con onda.
+   Sin comprarlo, ABAJO + golpe sigue siendo el barrido.
+2) REGRESO DE KOATL: cae ya como Julián, queda tendido y se levanta, como antes, con los dibujos nuevos.
+3) PATADA ASCENDENTE de Julián y su remate en el aire: ya no usan los dibujos de nadar.
+4) CONTROLES (pausa): tercera página con los combos del Dr. Sitho. Los no comprados dicen SE COMPRA CON DR. SITHO.
+5) TIENDA: los precios de 4 cifras ya no tocan la moneda.
+6) RESPALDO: EXPORTAR guarda también los logros. Al IMPORTAR se juntan con los del equipo: se queda el conteo
+   mayor y no se pierde ninguno. Los archivos viejos, sin logros, se siguen importando.
+7) MAESTRO DEL COMBO pide ahora los 19 combos, porque hay 3 más.
+Cambian index.html y sw.js.
+Archivos nuevos: assets/sprites/julian-r288.webp y assets/ui/mejoras-iconos-r288.webp.
+BORRAR del repositorio (ya no se usan): assets/sprites/julian-r287.webp y assets/ui/mejoras-iconos-r215.webp.
+
+PROBADO (navegador Chrome de escritorio)
+- Torbellino I, II y III contra grupos y contra el capitán, y en 10 niveles sin atorarse ni meterse en muros. Compra en la tienda.
+- Patada ascendente con remate en WEBGL y CLÁSICO. CONTROLES en PC y en pantalla de celular simulada.
+- Exportar e importar con logros, sobre partida vacía y ocupada, y un archivo viejo sin logros.
+- PWA sin conexión, HTML único y actualización desde la R287.
+
+NO PROBADO
+- Partida completa en niveles avanzados ni jefes finales con el Torbellino. Celular real, Safari y Firefox.
+- Mando físico. El .exe en Windows.
