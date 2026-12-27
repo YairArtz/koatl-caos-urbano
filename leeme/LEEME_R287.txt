@@ -1,0 +1,21 @@
+KOATL CAOS URBANO R287 - Julián con sus movimientos nuevos y transformación renovada (sobre R286)
+
+CAMBIOS
+1) JULIÁN: agachado, giro, golpe en el aire, daño, caída y guardia con la hoja nueva del 27 de diciembre.
+   Ya no usa ningún dibujo de su primera versión.
+2) BARRIDO: ABAJO + golpe ahora se dibuja como barrido. Mismo daño y mismo alcance que antes.
+3) TRANSFORMACIÓN Y REGRESO: Julián y Koatl con sus poses nuevas y fuego sin orilla negra. Duran lo mismo.
+4) CAÍDA: el impacto sale al tocar el piso y Julián queda tendido.
+5) EMBESTIDA: sin orillas verdes ni polvo rosa.
+Cambian index.html y sw.js.
+Archivos nuevos en assets/sprites/: heroes-r287.webp, julian-r287.webp y julian-embestida-r287.webp.
+BORRAR del repositorio (ya no se usan): assets/sprites/heroes-r171.webp, julian-r221e.webp y julian-embestida-r121.webp.
+
+PROBADO (navegador Chrome de escritorio)
+- Cada movimiento de Julián, la transformación y el regreso, en WEBGL y CLÁSICO, sin errores.
+- Barrido contra un enemigo: le hace daño. GAME OVER con el dibujo nuevo.
+- Regreso con el macahuitl, el quetzal, el escudo y el látigo equipados, sin errores. Iconos de armas en OBJETOS.
+- PWA sin conexión, HTML único y actualización desde la R286.
+
+NO PROBADO
+- Niveles completos. Celular real, Safari y Firefox. Mando físico. El .exe en Windows.
