@@ -1,0 +1,34 @@
+KOATL CAOS URBANO R290 - Dificultades y balance (sobre R289)
+
+CAMBIOS
+1) DIFICULTAD: FÁCIL, NORMAL y DIFÍCIL. Se elige en una pantalla nueva al empezar una partida, antes de la cinemática.
+                               FÁCIL      NORMAL     DIFÍCIL
+   Daño que recibes            -35 %      igual      +30 %
+   Vida de los enemigos        -15 %      igual      +10 %
+   Vida de los jefes           -20 %      igual      +15 %
+   Pausa entre ataques         +25 %      igual      -15 %
+   Inmunidad tras un golpe     1.5 s      1.05 s     0.9 s
+   Vidas                       5          3          3
+   Las partidas y archivos anteriores son NORMAL.
+2) La dificultad se puede BAJAR a media partida en PAUSA > AJUSTES (pide confirmación). Nunca se puede subir.
+   Se ve en cada tarjeta de partida y en la pausa. Copiar, exportar, importar y restaurar la conservan.
+3) LOGRO nuevo: VERDADERO DEFENSOR (termina el juego en DIFÍCIL). Se pierde en esa partida si se baja la dificultad.
+   Son 54 en total.
+4) FUERZA I a V ahora da 10, 20, 30, 40 y 50 % (antes 12 % por nivel). Mismos precios.
+5) JEFES: la Fuerza, el contraataque y el chile se suman en lugar de multiplicarse.
+   Contra Tlahuetek, el ERROR DE CÁLCULO da 50 % extra la primera vez en cada fase y 25 % las siguientes.
+6) La letra del juego ya tiene los signos % ( ). Antes faltaban en algunos textos de la tienda y de la pausa.
+Cambian index.html y sw.js.
+Archivos nuevos en assets/: ninguno (los cascos de la pantalla van dentro de index.html).
+BORRAR del repositorio: nada.
+
+PROBADO (navegador Chrome de escritorio)
+- Partida nueva en cada dificultad, valores de vida, daño, pausa e inmunidad, y vida de los jefes.
+- Bajar la dificultad, partidas anteriores, copiar, importar, exportar y restaurar.
+- El logro nuevo, los daños contra jefes y el ERROR de Tlahuetek.
+- Los 17 niveles y 4 rutas secretas sin errores en WEBGL (FÁCIL y DIFÍCIL); los 17 niveles también en CLÁSICO (DIFÍCIL).
+- La pantalla nueva y la pausa en celular simulado. PWA sin conexión, HTML único y actualización desde la R289.
+
+NO PROBADO
+- Una partida completa a mano en cada dificultad.
+- Celular real, Safari y Firefox. Mando físico. El .exe en Windows.
